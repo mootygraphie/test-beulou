@@ -83,7 +83,8 @@ const CH=[
 {t:'Créer une session',l:'Une session, c\'est une soirée blind test.',s:[
  'Touche <em>+ Nouvelle session</em>.',
  'Donne un <b>nom</b> (pour toi), un <b>titre</b> (vu par les équipes) et la <b>date</b>.',
- 'Choisis le <b>thème graphique</b> que verront les joueurs : TV Glitch, Années 90, Sombre, Soul, Scolaire, Disco, Plateau télé, Radio ou Festival.',
+ 'Choisis le <b>thème graphique</b> que verront les joueurs : TV Glitch, Années 90, Sombre, Soul, Scolaire, Disco, Plateau télé, Radio, Festival, Cinéma, Sport ou Art.',
+ 'Tu peux aussi le changer pour <b>une manche</b> (sous son nom, dans Préparer) ou pour <b>un thème</b> (dans son réglage). Par défaut, c\'est celui de la soirée partout.',
  'Touche <em>Créer la session</em>.'],
  tip:'Tu ne vois que <b>tes</b> sessions : chaque compte a sa propre liste. La plus récente est en haut. Le champ de recherche trouve aussi les sessions archivées. Le bouton copie <b>duplique</b> une session (avec ses questions, sans la date).',img:['sessions','nouvelle-session']},
 {t:'Archives',l:'Une session dont la date est passée part toute seule dans les archives.',s:[
@@ -99,6 +100,7 @@ const CH=[
  '<b>2. L\'affichage</b> Musique : l\'extrait, ou la <b>pochette floutée</b> qui devient nette en 30 s. Pour l\'extrait, tu peux ajouter un <b>effet</b> : ralenti, voix aiguë ou à l\'envers. Image : toutes d\'un coup, carrousel (une à la fois), progressif (se dévoile par cases) ou floutée. Texte libre : <b>suite des paroles</b> (tu donnes un vers, les équipes écrivent la suite) ou <b>question</b>.',
  '<b>3. La réponse</b> <b>Champs</b> : coche Artiste, Titre et / ou Bonus. Le bonus seul suffit, avec le libellé de ton choix : Année, Artiste original, Film… Ou <b>QCM</b> : 2 ou 4 réponses au choix. Ou <b>Buzzer</b> : la première équipe qui buzze répond à voix haute. En texte libre, c\'est une réponse écrite ou un QCM.',
  '<b>Le chrono</b> « Temps par question » : aucun, 15, 20, 30, 45 ou 60 s (30 s conseillé).',
+ '<b>Thème graphique</b> « Comme la manche » par défaut, ou un autre rien que pour ce thème.',
  '<b>Les points</b> 1 pt par case trouvée. Progressif et floutée : 10, 5, 3 ou 1 pt par case, selon le moment où l\'équipe verrouille. QCM : 1 pt par bonne réponse. Réponse écrite en texte libre : 2 pts. Buzzer : 2 pts.',
  '<b>Exemples</b> Un carrousel de pochettes avec Artiste + Titre. Une image en QCM. Un extrait avec seulement « Bonus : Année ». Un extrait à l\'envers en buzzer. Une suite des paroles : « Allez venez Milord… ».'],
  tip:'Les options du thème : le <b>thème mystère</b> à deviner (+30 pts) et le <b>x2</b>, que chaque équipe place sur un thème de la manche pour doubler ses points.',img:['genres','options']},
@@ -161,7 +163,8 @@ const CH=[
  'Elle suit la soirée toute seule : QR code, question, image, compte à rebours, classement, podium.',
  'Le chrono de la question est un anneau en haut à droite. Il devient rouge et grossit sur les 5 dernières secondes.',
  'Quand la musique passe, l\'égaliseur prend le style du thème graphique : néon, Memphis, vu-mètre, vinyle, stylo, colonnes de lumière, tableau de score ou mur de LED.',
- 'Disco, Plateau télé, Radio et Festival ont un <b>décor animé</b> : boule à facettes et piste lumineuse, projecteurs et ampoules, voyant ON AIR et cadran FM, coucher de soleil et foule qui danse.'],
+ 'Disco, Plateau télé, Radio, Festival, Cinéma, Sport et Art ont un <b>décor animé</b> : boule à facettes, projecteurs et ampoules, voyant ON AIR, foule qui danse, rideaux rouges, stade de nuit, galerie et formes découpées.',
+ 'Si une manche ou un thème a son propre thème graphique, l\'écran change tout seul quand il commence.'],
  tip:'Elle n\'affiche jamais les réponses avant les corrections. Pour une vidéo, touche une fois « Activer le son ».',img:['projection'],wide:1},
 {t:'En cas de souci',l:'Les réponses aux questions les plus courantes.',s:[
  '<b>Coupure ou téléphone verrouillé</b> : rouvre l\'app, tu reviens au même endroit. Rien n\'est perdu.',
