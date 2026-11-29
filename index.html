@@ -1114,6 +1114,7 @@ body:not(.tvm) .sd-floorw{height:5%}
 .pd .medal{font-size:40px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));animation:flt 2.4s ease-in-out infinite}.pd.p2 .medal{animation-delay:-.8s}.pd.p3 .medal{animation-delay:-1.6s}
 body.tvm .pd .medal{font-size:5cqi}
 body.sk-sport .pd .bl{display:none}
+body.sk-sport .pd .cr{order:-2;margin-bottom:-6px}body.tvm.sk-sport .pd .cr{width:6cqi;height:auto;margin-bottom:-1cqi}
 body.sk-sport .pod{align-items:flex-end}
 body.sk-sport .pd{gap:4px}
 body.sk-sport .pd .medal{font-size:64px;order:-1}body.sk-sport .pd.p1 .medal{font-size:88px}body.sk-sport .pd.p1{margin-bottom:28px}
@@ -1298,7 +1299,7 @@ async function shareRank(){const P=place(FI()),cs=getComputedStyle(document.body
  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Classement final'});return}catch(e){if(e.name==='AbortError')return}}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 function podium(){const P=place(FI()).slice(0,3),o=[P[1],P[0],P[2]],cl=['p2','p1','p3'];
- return`<div class="pod">${o.map((x,i)=>x?`<div class="pd ${cl[i]} ${x.id===me?'me':''}">${document.body.classList.contains('sk-sport')?`<span class="medal">${['🥇','🥈','🥉'][Math.min(2,x.pos-1)]}</span>`:i===1?CROWN:''}<span class="nm">${esc(x.name)}</span><span class="sc">${x.sc} pts</span><div class="bl">${x.pos}</div></div>`:'<div></div>').join('')}</div>`}
+ return`<div class="pod">${o.map((x,i)=>x?`<div class="pd ${cl[i]} ${x.id===me?'me':''}">${document.body.classList.contains('sk-sport')?(i===1?CROWN:'')+`<span class="medal">${['🥇','🥈','🥉'][Math.min(2,x.pos-1)]}</span>`:i===1?CROWN:''}<span class="nm">${esc(x.name)}</span><span class="sc">${x.sc} pts</span><div class="bl">${x.pos}</div></div>`:'<div></div>').join('')}</div>`}
 const rankHtml=()=>{const i=rankInner();return i?`<div class="c">${i}</div>`:''};
 const GB='<div class="gbg"><b></b><b></b><b></b><b></b><b></b><b></b><div class="nz"></div></div>';
 const GC=(t,sub)=>`<div class="gm"><h2>${t}</h2>${sub?`<p>${sub}</p>`:''}</div>`;
