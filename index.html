@@ -1399,6 +1399,23 @@ function skDeco(sk){const tv=TVM,key=sk+(tv?'|tv':'|p');if(key===SKD)return;SKD=
  else if(sk==='art')h=`<div class="sd-spot" style="--x:18%"></div><div class="sd-spot" style="--x:50%"></div><div class="sd-spot" style="--x:82%"></div>${N(tv?7:4,i=>`<i class="sd-blob" style="--c:${['#e63946','#f4d35e','#2a9d8f','#457b9d','#f4a261','#ef476f','#06d6a0'][i%7]};left:${[4,78,12,86,40,62,26][i]}%;top:${[8,12,62,58,74,30,40][i]}%;--s:${R(7,15).toFixed(0)}cqmin;--d:${R(9,16).toFixed(0)}s;--dl:${R(-16,0).toFixed(0)}s"></i>`)}<div class="sd-floorw"></div>`;
  else if(sk==='fest')h=`<div class="sd-sun"></div>${lasers(tv?7:4)}${confetti(tv?30:12)}${crowd(tv?34:12,tv?600:400)}`;
  el.className='sd-'+sk;el.innerHTML=h}
+/* mise à jour de l'écran sans tout remplacer : seuls les morceaux qui changent sont touchés.
+   La case où quelqu'un tape n'est jamais remplacée (sinon, à chaque réponse d'une autre équipe,
+   le clavier du téléphone se fermait et le curseur sautait). */
+function morphNode(a,b){
+ if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName||(a.nodeType===1&&(a.getAttribute('data-k')!==b.getAttribute('data-k')||a.id!==b.id))){a.replaceWith(b);return}
+ if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+ for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);
+ for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
+ const foc=a===document.activeElement;
+ if(a.nodeName==='INPUT'){if(!foc){if(a.type==='checkbox'||a.type==='radio')a.checked=b.hasAttribute('checked');else{const v=b.getAttribute('value')??'';if(a.value!==v)a.value=v}}return}
+ if(a.nodeName==='TEXTAREA'){if(!foc&&a.value!==b.value)a.value=b.value;return}
+ morphKids(a,b);
+ if(a.nodeName==='SELECT'&&!foc){const o=b.querySelector('option[selected]');const v=o?o.value:(a.options[0]?.value??'');if(a.value!==v)a.value=v}}
+function morphKids(a,b){const A=[...a.childNodes],B=[...b.childNodes];
+ for(let i=0;i<B.length;i++){if(i<A.length)morphNode(A[i],B[i]);else a.appendChild(B[i])}
+ for(let i=B.length;i<A.length;i++)A[i].remove()}
+function morphApp(h){const t=document.createElement('div');t.innerHTML=h;if(!app.firstChild){app.innerHTML=h;return}morphKids(app,t)}
 function render(){
  if(drg)return; // pas de rendu pendant un glisser-déplacer
  if(ADMIN&&!sready)return;
@@ -1409,7 +1426,7 @@ function render(){
  else if(TVM)h=tvScreen();
  else h=team()+(zoomId!=null?`<div class="izo"><div class="izo-i">${pic(zoomId,'full')}</div><button class="btn blk" data-a="zoomx">Fermer</button></div>`:'');
  if(!ADMIN){const k='sk-'+curSk();if(!document.body.classList.contains(k)){[...document.body.classList].filter(c=>c.startsWith('sk-')).forEach(c=>document.body.classList.remove(c));document.body.classList.add(k)}skDeco(curSk())}
- const sy=window.scrollY;app.innerHTML=h;if(!topNext&&Math.abs(window.scrollY-sy)>1)window.scrollTo(0,sy);topNext=0;
+ const sy=window.scrollY;morphApp(h);if(!topNext&&Math.abs(window.scrollY-sy)>1)window.scrollTo(0,sy);topNext=0;
  if(!ADMIN)cheer();
  if(k){const e=document.querySelector(`[data-k="${k}"]`);if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}}
 }
