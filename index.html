@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Beulou Test">
 <title>Beulou Test</title>
-<link href="https://fonts.googleapis.com/css2?family=Protest+Riot&family=Bungee&family=Monoton&family=Bowlby+One+SC&family=Limelight&family=Teko:wght@500;700&family=Abril+Fatface&family=Bebas+Neue&family=Anton&family=VT323&family=Big+Shoulders+Display:wght@700;900&family=Syne:wght@700;800&family=Gochi+Hand&family=Caveat:wght@600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Protest+Riot&family=Bungee&family=Monoton&family=Bowlby+One+SC&family=Limelight&family=Mountains+of+Christmas:wght@700&family=Righteous&family=Unbounded:wght@700;900&family=Teko:wght@500;700&family=Abril+Fatface&family=Bebas+Neue&family=Anton&family=VT323&family=Big+Shoulders+Display:wght@700;900&family=Syne:wght@700;800&family=Gochi+Hand&family=Caveat:wght@600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--p:#ff0a8c;--c:#00e8ff;--y:#ffe600;--n:#0a0f3a;--n2:#10164a;--n3:#1a2270;--g:#3dffa5;--cream:#fff3dc;--mut:rgba(255,255,255,.68);--line:rgba(255,255,255,.13);
 --fb:'Poppins',sans-serif;--fh:'Poppins',sans-serif;--ff:'Protest Riot',cursive;--fw:900;
@@ -1032,8 +1032,8 @@ body.sk-fest:not(.tvm){background:linear-gradient(180deg,#3b1d5e 0%,#5b3ba8 42%,
 @media (prefers-reduced-motion:reduce){#skdeco *,#skdeco *::before,#skdeco *::after,.tv-eq .vu b{animation:none!important}}
 
 /* ============ THÈMES CINÉMA, SPORT, ART ============ */
-body:not(.sk-disco):not(.sk-plateau):not(.sk-radio):not(.sk-fest):not(.sk-cine):not(.sk-sport):not(.sk-art) #skdeco{display:none}
-body.sk-disco #skdeco,body.sk-plateau #skdeco,body.sk-radio #skdeco,body.sk-fest #skdeco,body.sk-cine #skdeco,body.sk-sport #skdeco,body.sk-art #skdeco{display:block}
+body:not(.sk-disco):not(.sk-plateau):not(.sk-radio):not(.sk-fest):not(.sk-cine):not(.sk-sport):not(.sk-art):not(.sk-chalet):not(.sk-feux):not(.sk-violet) #skdeco{display:none}
+body.sk-disco #skdeco,body.sk-plateau #skdeco,body.sk-radio #skdeco,body.sk-fest #skdeco,body.sk-cine #skdeco,body.sk-sport #skdeco,body.sk-art #skdeco,body.sk-chalet #skdeco,body.sk-feux #skdeco,body.sk-violet #skdeco{display:block}
 .a-sksel{display:flex;align-items:center;gap:8px;font:700 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .a-sksel select{width:auto;min-width:0;margin:0;padding:6px 10px;font-size:13px;text-transform:none;letter-spacing:0}
 .g-grp select.in{margin:0}
@@ -1120,6 +1120,70 @@ body.sk-sport .pd{gap:4px}
 body.sk-sport .pd .medal{font-size:64px;order:-1}body.sk-sport .pd.p1 .medal{font-size:88px}body.sk-sport .pd.p1{margin-bottom:28px}
 body.tvm.sk-sport .pd .medal{font-size:11cqi}body.tvm.sk-sport .pd.p1 .medal{font-size:12.5cqi}body.tvm.sk-sport .pd.p1{margin-bottom:3cqi}body.tvm.sk-sport .pod{margin-top:3cqi}
 body.sk-sport .pd .nm{font-size:16px}body.tvm.sk-sport .pd .nm{font-size:2.4cqi}body.tvm.sk-sport .pd .sc{font-size:1.8cqi}
+
+/* ============ THÈMES CHALET DE NOËL, FEU D'ARTIFICE, VIOLET ============ */
+/* Chalet de Noël */
+body.sk-chalet{--n:#2a1810;--n2:#311d13;--n3:#4a2a1a;--p:#b3202a;--c:#3bd16f;--y:#ffd23f;--g:#9cff57;--card:rgba(48,28,18,.95);--card2:#34200f;--bar:rgba(42,24,16,.96);--deep2:#1f120b;--line3:#5a3a24;--tl1:#4a2a1a;--tl2:#b3202a;--tl3:#ffd23f;--ff:'Mountains of Christmas','Poppins',cursive;
+ background:repeating-linear-gradient(90deg,#2a1810 0 7%,#311d13 7% 7.4%,#2a1810 7.4% 14%) fixed,#2a1810}
+body.sk-chalet .gm h2,body.sk-chalet .st,body.sk-chalet .du-h h2,body.sk-chalet .tbl-h{font-family:var(--ff);font-weight:700;letter-spacing:.01em;-webkit-text-stroke:0;color:#ffd23f;text-shadow:0 3px 0 #8a1620,0 0 14px rgba(255,210,63,.4);animation:none}
+body.sk-chalet .st{font-size:calc(var(--t1) * 1.15)}
+body.sk-chalet .gm{background:#34200f;border:3px solid #b3202a;border-radius:18px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.06)}
+body.sk-chalet .rb{background:repeating-linear-gradient(90deg,#b3202a 0 16px,#8a1620 16px 20px,#b3202a 20px 36px,#1f5c3a 36px 40px),#b3202a;box-shadow:none}
+body.sk-chalet .dw.open{background:#311d13}
+body.sk-chalet .du-t.a{background:linear-gradient(135deg,#b3202a,#4a0a10)}body.sk-chalet .du-t.b{background:linear-gradient(135deg,#1f5c3a,#0b2a18)}body.sk-chalet .du-t.c{background:linear-gradient(135deg,#ffd23f,#6b5a10)}
+body.sk-chalet .tv-h,body.sk-chalet .tv-big h1{font-weight:700;color:#ffd23f;text-shadow:0 .4cqi 0 #8a1620,0 0 1.6cqi rgba(255,210,63,.45)}
+body.sk-chalet .pd.p1 .bl{background:#ffd23f}body.sk-chalet .pd.p2 .bl{background:#b3202a;color:#fff}body.sk-chalet .pd.p3 .bl{background:#1f5c3a;color:#fff}
+body.sk-chalet .tv-eq{gap:.9cqi}
+body.sk-chalet .tv-eq i{width:1.7cqi;border-radius:1cqi 1cqi .2cqi .2cqi;box-shadow:none;-webkit-mask:none;mask:none;background:repeating-linear-gradient(-45deg,#e8202e 0 .7cqi,#fff .7cqi 1.4cqi)}
+.sd-frost{position:absolute;inset:0;background:radial-gradient(ellipse at 0 0,rgba(220,240,255,.28),transparent 30%),radial-gradient(ellipse at 100% 0,rgba(220,240,255,.28),transparent 30%),radial-gradient(ellipse at 0 100%,rgba(220,240,255,.22),transparent 28%),radial-gradient(ellipse at 100% 100%,rgba(220,240,255,.22),transparent 28%)}
+.sd-snow i{position:absolute;top:-3%;width:var(--s);height:var(--s);min-width:3px;min-height:3px;border-radius:50%;background:#fff;opacity:.85;animation:sdsnow var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes sdsnow{to{transform:translate(var(--dx),110cqh)}}
+.sd-garl{position:absolute;left:0;right:0;top:0;height:10cqmin}.sd-garl svg{position:absolute;inset:0;width:100%;height:100%}
+.sd-garl b{position:absolute;width:1.6cqmin;height:2.3cqmin;translate:-50% 0;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 1.8cqmin var(--c);animation:sdblink 1.2s steps(1) infinite;animation-delay:var(--dl)}
+body:not(.tvm) .sd-garl{height:7cqmin}body:not(.tvm) .sd-garl b{width:2.6cqmin;height:3.6cqmin}
+@keyframes sdblink{50%{opacity:.25;box-shadow:none}}
+body.tvm.sk-chalet .tv-top{padding-top:7cqi}body.tvm.sk-chalet .tv-ck{top:12cqi}
+/* Feu d'artifice */
+body.sk-feux{--n:#070b24;--n2:#0b1240;--n3:#1a1f5a;--p:#ff4f9a;--c:#5fe3ff;--y:#ffd23f;--g:#9cff57;--card:rgba(14,20,58,.94);--card2:#0e143a;--bar:rgba(7,11,36,.95);--deep2:#03051a;--line3:#2a3080;--tl1:#1a1f5a;--tl2:#ff4f9a;--tl3:#5fe3ff;--ff:'Righteous','Poppins',sans-serif;
+ background:linear-gradient(180deg,#03051a,#0b1240 70%,#1a1f5a) fixed,#070b24}
+body.sk-feux .gm h2,body.sk-feux .st,body.sk-feux .du-h h2,body.sk-feux .tbl-h{font-family:var(--ff);font-weight:400;-webkit-text-stroke:0;color:#fff;text-shadow:0 0 8px #ff4f9a,0 0 20px #c77dff;animation:none}
+body.sk-feux .gm{background:#0e143a;border:1.5px solid #c77dff;border-radius:18px;box-shadow:0 0 24px rgba(199,125,255,.35)}
+body.sk-feux .rb{background:linear-gradient(90deg,#ff4f9a,#c77dff,#5fe3ff);box-shadow:0 0 24px rgba(199,125,255,.4)}
+body.sk-feux .dw.open{background:#0e143a}
+body.sk-feux .du-t.a{background:linear-gradient(135deg,#ff4f9a,#5a0f35)}body.sk-feux .du-t.b{background:linear-gradient(135deg,#5fe3ff,#0f4a5a)}body.sk-feux .du-t.c{background:linear-gradient(135deg,#ffd23f,#6b5a10)}
+body.sk-feux .tv-h,body.sk-feux .tv-big h1{color:#fff;text-shadow:0 0 .8cqi #ff4f9a,0 0 2cqi #c77dff}
+body.sk-feux .pd.p1 .bl{background:#ffd23f}body.sk-feux .pd.p2 .bl{background:#5fe3ff}body.sk-feux .pd.p3 .bl{background:#ff4f9a;color:#fff}
+body.sk-feux .tv-eq{gap:1cqi}
+body.sk-feux .tv-eq i{width:.6cqi;border-radius:.3cqi;-webkit-mask:none;mask:none;background:linear-gradient(0deg,rgba(255,79,154,0),#ff4f9a 40%,#fff);box-shadow:0 0 1cqi #ff4f9a}
+body.sk-feux .tv-eq i:nth-of-type(3n){background:linear-gradient(0deg,rgba(95,227,255,0),#5fe3ff 40%,#fff);box-shadow:0 0 1cqi #5fe3ff}
+body.sk-feux .tv-eq i:nth-of-type(3n+1){background:linear-gradient(0deg,rgba(255,210,63,0),#ffd23f 40%,#fff);box-shadow:0 0 1cqi #ffd23f}
+.sd-stars i{position:absolute;width:.5cqmin;height:.5cqmin;min-width:2px;min-height:2px;border-radius:50%;background:#fff;box-shadow:0 0 1cqmin #fff;animation:sdtw var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes sdtw{50%{opacity:.2;transform:scale(.6)}}
+.sd-fw span{position:absolute;width:0;height:0}
+.sd-fw i{position:absolute;left:0;top:0;width:.6cqmin;height:12cqmin;transform-origin:50% 0;rotate:var(--a);background:linear-gradient(180deg,transparent,var(--c));border-radius:1cqmin;opacity:0;animation:sdburst var(--d) ease-out infinite;animation-delay:var(--dl);box-shadow:0 0 1.4cqmin var(--c)}
+@keyframes sdburst{0%{opacity:0;transform:scaleY(.1)}10%{opacity:1}60%{opacity:.9;transform:scaleY(1) translateY(2cqmin)}100%{opacity:0;transform:scaleY(1.1) translateY(4cqmin)}}
+.sd-city{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#03051a,#03051a) 0 100%/100% 35% no-repeat,linear-gradient(#03051a,#03051a) 4% 100%/6% 70% no-repeat,linear-gradient(#03051a,#03051a) 13% 100%/4% 95% no-repeat,linear-gradient(#03051a,#03051a) 20% 100%/8% 60% no-repeat,linear-gradient(#03051a,#03051a) 31% 100%/3% 100% no-repeat,linear-gradient(#03051a,#03051a) 38% 100%/9% 75% no-repeat,linear-gradient(#03051a,#03051a) 52% 100%/5% 88% no-repeat,linear-gradient(#03051a,#03051a) 60% 100%/7% 65% no-repeat,linear-gradient(#03051a,#03051a) 70% 100%/4% 100% no-repeat,linear-gradient(#03051a,#03051a) 77% 100%/9% 72% no-repeat,linear-gradient(#03051a,#03051a) 89% 100%/6% 90% no-repeat,linear-gradient(#03051a,#03051a) 97% 100%/5% 66% no-repeat}
+.sd-city::after{content:"";position:absolute;inset:40% 0 0;background:radial-gradient(circle,#ffd86b 0 .25cqmin,transparent .35cqmin) 0 0/3cqmin 3.2cqmin;opacity:.6}
+body:not(.tvm) .sd-city{height:9%}
+body.tvm.sk-feux .tv-m{padding-bottom:10cqi}
+/* Violet */
+body.sk-violet{--n:#1b0f33;--n2:#24144a;--n3:#3a1d6b;--p:#b06bff;--c:#c0c6d6;--y:#ffd23f;--g:#9cff57;--card:rgba(36,20,68,.94);--card2:#24144a;--bar:rgba(27,15,51,.95);--deep2:#120a24;--line3:#4a2a8a;--tl1:#3a1d6b;--tl2:#b06bff;--tl3:#ffd23f;--ff:'Unbounded','Poppins',sans-serif;
+ background:radial-gradient(ellipse at 50% 30%,#3a1d6b 0,#1b0f33 65%) fixed,#1b0f33}
+body.sk-violet .gm h2,body.sk-violet .st,body.sk-violet .du-h h2,body.sk-violet .tbl-h{font-family:var(--ff);font-weight:900;text-transform:uppercase;letter-spacing:.02em;-webkit-text-stroke:0;color:#fff;text-shadow:0 0 14px rgba(176,107,255,.8);animation:none}
+body.sk-violet .gm{background:#24144a;border:1.5px solid #b06bff;border-radius:18px;box-shadow:0 0 24px rgba(176,107,255,.3)}
+body.sk-violet .rb{background:linear-gradient(90deg,#c0c6d6,#ffffff,#c0c6d6);color:#1b0f33;box-shadow:none}body.sk-violet .rb *{color:#1b0f33;text-shadow:none;-webkit-text-stroke:0}
+body.sk-violet .dw.open{background:#24144a}
+body.sk-violet .du-t.a{background:linear-gradient(135deg,#b06bff,#3a1d6b)}body.sk-violet .du-t.b{background:linear-gradient(135deg,#c0c6d6,#4a4f60)}body.sk-violet .du-t.c{background:linear-gradient(135deg,#ffd23f,#6b5a10)}
+body.sk-violet .tv-h,body.sk-violet .tv-big h1{font-weight:900;text-transform:uppercase;color:#fff;text-shadow:0 0 1.4cqi rgba(176,107,255,.8);letter-spacing:.02em}
+body.sk-violet .pd.p1 .bl{background:#ffd23f}body.sk-violet .pd.p2 .bl{background:#c0c6d6}body.sk-violet .pd.p3 .bl{background:#b06bff;color:#fff}
+body.sk-violet .tv-eq{gap:.7cqi}
+body.sk-violet .tv-eq i{width:1.6cqi;border-radius:.3cqi;box-shadow:none;-webkit-mask:none;mask:none;background:radial-gradient(circle,#fff 0 .3cqi,transparent .38cqi) 0 0/.8cqi .8cqi,linear-gradient(0deg,#b06bff,#c0c6d6)}
+.sd-seq{position:absolute;inset:0;background:radial-gradient(circle,rgba(192,198,214,.35) 0 .3cqmin,transparent .4cqmin) 0 0/2.2cqmin 2.2cqmin,radial-gradient(circle,rgba(176,107,255,.35) 0 .3cqmin,transparent .4cqmin) 1.1cqmin 1.1cqmin/2.2cqmin 2.2cqmin;-webkit-mask:linear-gradient(180deg,transparent,#000 70%);mask:linear-gradient(180deg,transparent,#000 70%);animation:sdseq 3s ease-in-out infinite alternate}
+@keyframes sdseq{to{opacity:.5}}
+.sd-vglow{position:absolute;inset:0;background:radial-gradient(circle at 15% 25%,rgba(176,107,255,.18),transparent 35%),radial-gradient(circle at 85% 70%,rgba(192,198,214,.12),transparent 35%);animation:sdseq 5s ease-in-out infinite alternate}
+.a-skp.sk-chalet{background:repeating-linear-gradient(90deg,#2a1810 0 10px,#311d13 10px 11px),#2a1810;box-shadow:inset 0 3px 0 #b3202a}.a-skp.sk-chalet em{font:700 20px 'Mountains of Christmas';color:#ffd23f;text-shadow:0 2px 0 #8a1620}
+.a-skp.sk-feux{background:radial-gradient(circle at 25% 30%,#ff4f9a 0 2px,transparent 3px),radial-gradient(circle at 75% 25%,#5fe3ff 0 2px,transparent 3px),linear-gradient(180deg,#03051a,#1a1f5a)}.a-skp.sk-feux em{font:400 19px Righteous;color:#fff;text-shadow:0 0 6px #ff4f9a,0 0 14px #c77dff}
+.a-skp.sk-violet{background:radial-gradient(circle,rgba(192,198,214,.4) 0 1px,transparent 1.5px) 0 0/7px 7px,radial-gradient(ellipse at 50% 30%,#3a1d6b,#1b0f33)}.a-skp.sk-violet em{font:900 14px Unbounded;text-transform:uppercase;color:#fff;text-shadow:0 0 8px rgba(176,107,255,.9)}
 </style></head>
 <body><div id="app">Chargement...</div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1397,6 +1461,10 @@ function skDeco(sk){const tv=TVM,key=sk+(tv?'|tv':'|p');if(key===SKD)return;SKD=
  else if(sk==='cine')h=`<div class="sd-beamc"></div><div class="sd-dust">${N(tv?26:12,()=>`<i style="left:${R(38,62).toFixed(0)}%;top:${R(5,80).toFixed(0)}%;--d:${R(3,7).toFixed(1)}s;--dl:${R(-7,0).toFixed(1)}s"></i>`)}</div><div class="sd-grain"></div><div class="sd-cur l"></div><div class="sd-cur r"></div><div class="sd-val"></div>${tv?'<div class="sd-film"></div>':''}`;
  else if(sk==='sport')h=`${tv?`<div class="sd-stands"><div class="sd-ola"></div></div>`:''}<div class="sd-flood l"></div><div class="sd-flood r"></div><div class="sd-pitch"><i></i></div>`;
  else if(sk==='art')h=`<div class="sd-spot" style="--x:18%"></div><div class="sd-spot" style="--x:50%"></div><div class="sd-spot" style="--x:82%"></div>${N(tv?7:4,i=>`<i class="sd-blob" style="--c:${['#e63946','#f4d35e','#2a9d8f','#457b9d','#f4a261','#ef476f','#06d6a0'][i%7]};left:${[4,78,12,86,40,62,26][i]}%;top:${[8,12,62,58,74,30,40][i]}%;--s:${R(7,15).toFixed(0)}cqmin;--d:${R(9,16).toFixed(0)}s;--dl:${R(-16,0).toFixed(0)}s"></i>`)}<div class="sd-floorw"></div>`;
+ else if(sk==='chalet'){const n=tv?16:7,G=N(n,i=>{const x=(i+.5)*100/n,y=2+6*Math.abs(Math.sin(((i+.5)/n)*2*Math.PI));return`<b style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}cqmin;--c:${['#ff3b3b','#ffd23f','#3bd16f','#3ba8ff','#ff7ad9'][i%5]};--dl:${(i%3)*-.4}s"></b>`});
+  h=`<div class="sd-frost"></div><div class="sd-snow">${N(tv?42:18,()=>`<i style="left:${R(0,100).toFixed(0)}%;--s:${R(.4,1.1).toFixed(2)}cqmin;--d:${R(7,14).toFixed(1)}s;--dl:${R(-14,0).toFixed(1)}s;--dx:${R(-5,5).toFixed(1)}cqmin"></i>`)}</div><div class="sd-garl"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 2 Q12.5 9 25 2 T50 2 T75 2 T100 2" fill="none" stroke="#1d3a26" stroke-width=".6"/></svg>${G}</div>`}
+ else if(sk==='feux')h=`<div class="sd-stars">${N(tv?26:12,()=>`<i style="left:${R(0,100).toFixed(0)}%;top:${R(0,60).toFixed(0)}%;--d:${R(1.5,4).toFixed(1)}s;--dl:${R(-4,0).toFixed(1)}s"></i>`)}</div><div class="sd-fw">${N(tv?6:3,i=>`<span style="left:${R(8,92).toFixed(0)}%;top:${R(8,40).toFixed(0)}%;--c:${['#ff4f9a','#ffd23f','#5fe3ff','#9cff57','#c77dff'][i%5]};--d:${R(2.2,3.6).toFixed(1)}s;--dl:${R(-3.6,0).toFixed(1)}s">${N(12,k=>`<i style="--a:${k*30}deg"></i>`)}</span>`)}</div><div class="sd-city"></div>`;
+ else if(sk==='violet')h=`<div class="sd-seq"></div><div class="sd-vglow"></div>`;
  else if(sk==='fest')h=`<div class="sd-sun"></div>${lasers(tv?7:4)}${confetti(tv?30:12)}${crowd(tv?34:12,tv?600:400)}`;
  el.className='sd-'+sk;el.innerHTML=h}
 /* mise à jour de l'écran sans tout remplacer : seuls les morceaux qui changent sont touchés.
@@ -1631,7 +1699,7 @@ const HLPI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="
 /* chacun ne voit que ses sessions ; les anciennes (créées avant les comptes) appartiennent à Boris */
 const mine=x=>(x.by||'boris')===USER?.id;
 /* thèmes graphiques : changent seulement l'écran des joueurs */
-const SKINS=[['s80','TV Glitch','Néon, mire et parasites VHS'],['s90','Années 90','Memphis, couleurs pop'],['sombre','Sombre','Affiche de concert, noir et rouge sang'],['soul','Soul','Pochette vinyle, brun chaud et or'],['school','Scolaire','Cahier à carreaux, stylo rouge'],['disco','Disco','Boule à facettes et piste lumineuse'],['plateau','Plateau télé','Projecteurs et ampoules de jeu télé'],['radio','Radio','Studio, ON AIR et vu-mètres'],['fest','Festival','Coucher de soleil, lasers et foule'],['cine','Cinéma','Rideaux rouges et faisceau du projecteur'],['sport','Sport','Stade de nuit, pelouse et tableau d\'affichage'],['art','Art','Galerie, spots et formes découpées']];
+const SKINS=[['s80','TV Glitch','Néon, mire et parasites VHS'],['s90','Années 90','Memphis, couleurs pop'],['sombre','Sombre','Affiche de concert, noir et rouge sang'],['soul','Soul','Pochette vinyle, brun chaud et or'],['school','Scolaire','Cahier à carreaux, stylo rouge'],['disco','Disco','Boule à facettes et piste lumineuse'],['plateau','Plateau télé','Projecteurs et ampoules de jeu télé'],['radio','Radio','Studio, ON AIR et vu-mètres'],['fest','Festival','Coucher de soleil, lasers et foule'],['cine','Cinéma','Rideaux rouges et faisceau du projecteur'],['sport','Sport','Stade de nuit, pelouse et tableau d\'affichage'],['art','Art','Galerie, spots et formes découpées'],['chalet','Chalet de Noël','Bois, neige et guirlande lumineuse'],['feux','Feu d\'artifice','Ciel de nuit, ville et feux d\'artifice'],['violet','Violet','Paillettes argent et violet']];
 const skOpts=(cur,def)=>`<option value="">${def}</option>`+SKINS.map(([id,n])=>`<option value="${id}" ${cur===id?'selected':''}>${n}</option>`).join('');
 const skPick=(cur,a)=>`<div class="a-skg">${SKINS.map(([id,n,d])=>`<button class="a-skc ${cur===id?'on':''}" data-a="${a}" data-v="${id}" aria-pressed="${cur===id}"><span class="a-skp sk-${id}"><em>Manche 1</em></span><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
 /* préparation : enregistrement automatique, vue d'ensemble, vérification, écoute, coller une liste */
