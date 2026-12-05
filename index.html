@@ -1184,6 +1184,16 @@ body.sk-violet .tv-eq i{width:1.6cqi;border-radius:.3cqi;box-shadow:none;-webkit
 .a-skp.sk-chalet{background:repeating-linear-gradient(90deg,#2a1810 0 10px,#311d13 10px 11px),#2a1810;box-shadow:inset 0 3px 0 #b3202a}.a-skp.sk-chalet em{font:700 20px 'Mountains of Christmas';color:#ffd23f;text-shadow:0 2px 0 #8a1620}
 .a-skp.sk-feux{background:radial-gradient(circle at 25% 30%,#ff4f9a 0 2px,transparent 3px),radial-gradient(circle at 75% 25%,#5fe3ff 0 2px,transparent 3px),linear-gradient(180deg,#03051a,#1a1f5a)}.a-skp.sk-feux em{font:400 19px Righteous;color:#fff;text-shadow:0 0 6px #ff4f9a,0 0 14px #c77dff}
 .a-skp.sk-violet{background:radial-gradient(circle,rgba(192,198,214,.4) 0 1px,transparent 1.5px) 0 0/7px 7px,radial-gradient(ellipse at 50% 30%,#3a1d6b,#1b0f33)}.a-skp.sk-violet em{font:900 14px Unbounded;text-transform:uppercase;color:#fff;text-shadow:0 0 8px rgba(176,107,255,.9)}
+
+/* ---------- équipe à retrouver ---------- */
+.rj{display:grid;gap:8px}
+.rj-b{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;font:800 16px var(--fb);cursor:pointer;text-align:left}
+.rj-b span{font:700 12px var(--fb);padding:5px 10px;border-radius:99px;background:var(--y);color:var(--n);flex:none}
+.rj-b:active{transform:scale(.98)}
+body.sk-school .rj-b{border-color:rgba(28,37,82,.25);background:#fff}
+/* ---------- téléphones allégés : décors et effets en boucle figés ; chrono, pochette floutée et apparition des images gardés ---------- */
+body:not(.tvm) .st.fun,body:not(.tvm) .gm h2,body:not(.tvm) .gm p::after,body:not(.tvm) .gbg b,body:not(.tvm) .gbg .nz,body:not(.tvm) .gbg::before,body:not(.tvm) .brand img,body:not(.tvm) .tbl-h,body:not(.tvm) .pd .cr,body:not(.tvm) .pd .medal,body:not(.tvm) .tnum.sx,body:not(.tvm) #skdeco,body:not(.tvm) #skdeco *,body:not(.tvm) #skdeco *::before,body:not(.tvm) #skdeco *::after{animation:none!important}
+body:not(.tvm) .qtc-t i{transition:transform .25s linear}
 </style></head>
 <body><div id="app">Chargement...</div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1424,12 +1434,24 @@ if(ADMIN){const dz=()=>document.querySelectorAll('.dz').forEach(x=>x.classList.r
   const[r,i,j]=el.dataset.drop.split('|'),F=[...e.dataTransfer.files];if(!F.length)return;
   if(j==='*'||F.length>1)await bulkImg(+r,+i,F,j==='*'?0:+j);else{await upImg(+r,+i,+j,F[0]);await saveCfgNow();render()}})}
 
+/* l'équipe du téléphone est gardée à deux endroits : la mémoire du navigateur et l'adresse de la page (?e=…),
+   pour qu'une actualisation, un retour sur l'onglet ou un navigateur qui oublie tout la retrouve */
+function keepTeamInUrl(id){try{const u=new URL(location.href);if(id)u.searchParams.set('e',id);else u.searchParams.delete('e');history.replaceState(null,'',u)}catch(x){}}
+function clearDrafts(){for(const k in draft)if(/^(a|g)\|/.test(k))delete draft[k];try{localStorage.removeItem(DKEY())}catch(x){}}
+function setMe(id){if(id!==me)clearDrafts();me=id;try{id?localStorage.setItem('bt_me_'+sid,id):localStorage.removeItem('bt_me_'+sid)}catch(x){}keepTeamInUrl(id)}
+/* réponses en cours de frappe : gardées dans le navigateur tant qu'elles ne sont pas envoyées */
+const DKEY=()=>'bt_dr_'+sid;
+function saveDrafts(){if(ADMIN||!sid)return;try{const o={};for(const k in draft)if(/^(a|g)\|/.test(k))o[k]=draft[k];localStorage.setItem(DKEY(),JSON.stringify(o))}catch(x){}}
+function restoreDrafts(){try{const o=JSON.parse(localStorage.getItem(DKEY())||'{}');for(const k in o)if(draft[k]==null)draft[k]=o[k]}catch(x){}}
 function bind(id){
  unG&&unG();unT&&unT();sid=id||null;g=null;gl=false;teams=[];tready=false;cfg=null;cfgI=null;mk={};gk={};me=null;
  if(!sid)return;try{me=localStorage.getItem('bt_me_'+sid)}catch(x){}
+ if(!ADMIN){const ue=new URLSearchParams(location.search).get('e');if(ue){if(me&&ue!==me)try{localStorage.removeItem('bt_dr_'+sid)}catch(x){}me=ue;try{localStorage.setItem('bt_me_'+sid,ue)}catch(x){}}else if(me)keepTeamInUrl(me);restoreDrafts()}
  const init=()=>{if(g&&!cfg){cfg=clone(g.rounds);cfgI=clone(g.rinfo);cfgNR=g.nr??3}};
  unG=sdoc().onSnapshot(x=>{g=x.exists?Object.assign({r:-1,th:{},rd:{},rounds:{},rinfo:{}},x.data()):null;gl=true;init();render();sndSync()},ERR);
- unT=tcol().onSnapshot(x=>{teams=x.docs.map(d=>({id:d.id,...d.data()}));tready=true;render()},ERR);
+ unT=tcol().onSnapshot(x=>{teams=x.docs.map(d=>({id:d.id,...d.data()}));tready=true;
+  if(!ADMIN&&!TVM){/* les réponses des autres équipes ne changent rien à l'écran d'un joueur */const sg=JSON.stringify(teams.map(t=>t.id===me?t:[t.id,t.name,t.marks,t.gok,t.x2,t.bzz]));if(sg===TSIG)return;TSIG=sg}
+  render();restoreScroll()},ERR);
 }
 window.__rr=()=>render();
 if(ADMIN)fs.collection('bt_sessions').orderBy('created','desc').onSnapshot(x=>{sessions=x.docs.map(d=>({id:d.id,...d.data()})).filter(mine);
@@ -1439,7 +1461,8 @@ else bind(Q.get('s'));
 
 let topNext=0;
 /* décors animés des thèmes Disco, Plateau télé, Radio et Festival : un calque fixe derrière le contenu */
-let SKD='';
+let SKD='',TSIG='',SYR=0;
+function restoreScroll(){if(SYR||ADMIN||TVM||!me)return;SYR=1;try{const y=+sessionStorage.getItem('bt_sy_'+sid);if(y)setTimeout(()=>scrollTo(0,y),60)}catch(x){}}
 function curSk(){if(!g)return's80';const r=g.r;if(r>=0&&!g.over){const ct=g.ct?.[r],x=ct!=null?th(r)[ct]:null;return x?.sk||g.rinfo?.[r]?.sk||g.sk||'s80'}return g.sk||'s80'}
 function skDeco(sk){const tv=TVM,key=sk+(tv?'|tv':'|p');if(key===SKD)return;SKD=key;
  let el=document.getElementById('skdeco');if(!el){el=document.createElement('div');el.id='skdeco';el.setAttribute('aria-hidden','true');document.body.prepend(el)}
@@ -1633,10 +1656,10 @@ function team(){
  if(!gl||!tready)return GB+BRAND(true)+GC('Chargement','Une seconde');
  if(!g)return GD+BRAND(true)+FR(`<h3>Session introuvable</h3><p class="mut">Vérifie ton lien.</p>`);
  const T=g.title?`<h1 class="st">${esc(g.title)}</h1>`:'',Ts=g.title?`<h1 class="st sm">${esc(g.title)}</h1>`:'';
- if(!me)return GB+BRAND(true)+T+FR(`<h3>Ton équipe</h3><label>Nom d'équipe</label><input class="in" data-k="nm" maxlength="28" placeholder="Les Chanteurs du Dimanche" value="${esc(draft.nm||'')}">${g.snd?sndBox():''}<button class="btn blk y" data-a="join" ${g.snd&&!SOK?'disabled':''}>C'est parti</button>${g.snd&&!SOK?'<p class="hint" style="margin:10px 0 0">Active le son pour rejoindre la partie.</p>':''}`);
+ if(!me)return GB+BRAND(true)+T+FR(`<h3>Ton équipe</h3><label>Nom d'équipe</label><input class="in" data-k="nm" maxlength="28" placeholder="Les Chanteurs du Dimanche" value="${esc(draft.nm||'')}">${g.snd?sndBox():''}<button class="btn blk y" data-a="join" ${g.snd&&!SOK?'disabled':''}>C'est parti</button>${g.snd&&!SOK?'<p class="hint" style="margin:10px 0 0">Active le son pour rejoindre la partie.</p>':''}`)+(teams.length?FR(`<h3>Ton équipe existe déjà ?</h3><p class="mut" style="margin:0 0 12px">Touche son nom pour la retrouver, avec toutes ses réponses et ses points.</p><div class="rj">${[...teams].sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(x=>`<button class="rj-b" data-a="rejoin" data-id="${x.id}"><b>${esc(x.name||'Équipe')}</b><span>C'est nous</span></button>`).join('')}</div>`):'');
  const t=teams.find(x=>x.id===me);
  if(g.snd&&!SOK&&t)return GB+BRAND(true)+T+FR(`<h3>Active le son</h3><p class="mut" style="margin:0 0 14px">Cette partie se joue avec le son sur les téléphones : les extraits seront joués ici.</p>${sndBox()}`);
- if(!t)return GD+BRAND(true)+T+FR(`<h3>Équipe introuvable</h3><p class="mut">La partie a été réinitialisée.</p><button class="btn blk" data-a="leave">Rejoindre à nouveau</button>`);
+ if(!t){if(!tready)return GB+BRAND(true)+GC('Chargement','Une seconde');return GD+BRAND(true)+T+FR(`<h3>Équipe introuvable</h3><p class="mut">La partie a été réinitialisée.</p><button class="btn blk" data-a="leave">Rejoindre à nouveau</button>`)}
  const v=vr(),tot=sum(v.map(r=>score(t,r)))+tbp(t),pos=v.length?place(v[v.length-1]).find(x=>x.id===me)?.pos:null;
  const pend=g.rd?.[FI()]==='validated'&&!fin(),showPos=pos&&(g.r<0||g.rd?.[g.r]==='validated')&&!pend;
  const cdb=g.r>=0&&g.rd?.[g.r]==='open'&&g.cd?.[g.r]&&!(g.r===FI()&&!inFinal(me))?`<div class="cdb"><b>Fin de la manche dans <span class="cdn">${Math.ceil(cdLeft(g.r))}</span> s</b><span>Finis de répondre et pense à cocher ton « x2 »</span></div>`:'';
@@ -1950,7 +1973,7 @@ function qtBar(x,key,j,cl=''){const T=qtOf(x,key,j);if(!T)return'';
 function qtRing(x,key,j){const T=qtOf(x,key,j);if(!T)return'';
  return`<div class="tv-ck qtc ring" data-end="${T.end}" data-d="${T.d}" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44" stroke-dasharray="276.5" style="stroke-dashoffset:${276.5*(1-qtF(T))}"/></svg><b>${Math.ceil(qtL(T))}</b></div>`}
 let QTV={},QTR='';
-(function qtLoop(){const now=Date.now();
+(function qtLoop(){const now=Date.now(),slow=!ADMIN&&!TVM;
  document.querySelectorAll('.qtc').forEach(el=>{const end=+el.dataset.end,d=+el.dataset.d,left=end?Math.max(0,(end-now)/1000):d,f=left/d,sec=Math.ceil(left),hot=end&&left>0&&left<=5,over=end&&left<=0;
   const bar=el.querySelector('.qtc-t i');if(bar)bar.style.transform=`scaleX(${f})`;
   const fg=el.querySelector('.fg');if(fg)fg.style.strokeDashoffset=String(276.5*(1-f));
@@ -1960,7 +1983,7 @@ let QTV={},QTR='';
   if(hot&&!ADMIN&&!TVM){const k=end+'|'+sec;if(!QTV[k]){QTV[k]=1;try{navigator.vibrate?.(45)}catch(e){}}}});
  const ex=[...document.querySelectorAll('.qtc[data-end]')].filter(el=>+el.dataset.end&&now>=+el.dataset.end).map(el=>el.dataset.end).join();
  if(ex!==QTR){QTR=ex;if(ex&&typeof render==='function')render()}
- requestAnimationFrame(qtLoop)})();
+ if(slow)setTimeout(qtLoop,document.querySelector('.qtc')?250:1000);else requestAnimationFrame(qtLoop)})();
 /* une question à la fois (mode soirée) : seule la question en cours est ouverte ; tout se rouvre en fin de thème et pendant la clôture */
 function onePlay(t,x,key,i,r){const N=x.q.length,j=Math.max(0,Math.min(N-1,g.cs?.[key]??0));
  if(g.ct?.[r]!==i)return`<div class="oq-end"><b>Thème terminé</b><span>Tu pourras revoir tes réponses à la fin de la manche.</span></div>`;
@@ -2274,7 +2297,9 @@ async function resetRound(r){
  const so={['rd.'+r]:D,['ct.'+r]:D,['cd.'+r]:D};keys.forEach(k=>{so['th.'+k]=D;so['cs.'+k]=D;so['pl.'+k]=D});if(r===FI())Object.assign(so,{fz:D,tb:D,tbp:D,over:D});if(g.r===r)so.r=-1;bt.update(sdoc(),so);
  await bt.commit();mk={};gk={};
 }
-const later=(key,fn)=>{clearTimeout(timers[key]);timers[key]=setTimeout(fn,500)};
+const PEND={};const later=(key,fn)=>{clearTimeout(timers[key]);PEND[key]=fn;timers[key]=setTimeout(()=>{delete PEND[key];fn()},500)};
+function flushPend(){for(const k of Object.keys(PEND)){clearTimeout(timers[k]);const f=PEND[k];delete PEND[k];try{f()}catch(x){}}}
+addEventListener('pagehide',()=>{flushPend();saveDrafts()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){flushPend();saveDrafts();try{sessionStorage.setItem('bt_sy_'+sid,String(scrollY))}catch(x){}}});
 document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;
  if(/^y[lsd]\|/.test(k)&&cfg){const[f,r,i,j]=k.split('|'),q=cfg[+r]?.[+i]?.q?.[+j];if(!q)return;
   if(f==='yl'){const m=v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/)||v.trim().match(/^([\w-]{11})$/);q.yt=m?m[1]:'';q.yu=v.trim();e.target.classList.toggle('ko',!!v.trim()&&!m)}
@@ -2283,8 +2308,8 @@ document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;co
  if(k==='sq'){draft.sq=v;arcPg=0;render();return}
  if(['nm','nn','nt','sn','stt','nd','sdt'].includes(k))draft[k]=v;
  if(ADMIN&&g&&['sn','stt','sdt'].includes(k)){const bt=document.getElementById('svinfo');if(bt){bt.disabled=false;bt.classList.remove('ok');bt.innerHTML='Enregistrer'}}
- else if(k.startsWith('a|')){draft[k]=v;const key=k.split('|')[1];later(k.slice(0,-2),()=>flush(key))}
- else if(k.startsWith('g|')){draft[k]=v;const key=k.slice(2);later(k,()=>tcol().doc(me).set({guess:{[key]:draft[k]}},{merge:true}))}
+ else if(k.startsWith('a|')){draft[k]=v;saveDrafts();const key=k.split('|')[1];later(k.slice(0,-2),()=>flush(key))}
+ else if(k.startsWith('g|')){draft[k]=v;saveDrafts();const key=k.slice(2);later(k,()=>tcol().doc(me).set({guess:{[key]:draft[k]}},{merge:true}))}
  else if(k.startsWith('tn|')||k.startsWith('sr|'))draft[k]=v;
  else if(k.startsWith('rn|')){const r=k.split('|')[1];cfgI[r]=cfgI[r]||{n:'',sx:false};cfgI[r].n=v;markDirty(r)}
  else if(k.startsWith('n|')){const[,r,i]=k.split('|');cfg[r][i].n=v;markDirty(r,i)}
@@ -2318,8 +2343,9 @@ document.addEventListener('click',async e=>{
  if(a==='rvwx'){rvw=null;render();window.scrollTo(0,0)}
  if(a==='tab'){tab=b.dataset.v;render();window.scrollTo(0,0)}
  if(a==='sndon'){AU.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=AU.play();SOK=true;lastNp=null;wake();render();if(p&&p.then)p.then(()=>{AU.pause();sndSync()}).catch(()=>{sndSync()})}
- if(a==='join'){const n=(draft.nm||'').trim();if(!n)return;if(g.snd&&!SOK)return;me='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);localStorage.setItem('bt_me_'+sid,me);await tcol().doc(me).set({name:n,answers:{},done:{},x2:{},guess:{}})}
- if(a==='leave'){localStorage.removeItem('bt_me_'+sid);me=null;render()}
+ if(a==='join'){const n=(draft.nm||'').trim();if(!n)return;if(g.snd&&!SOK)return;const nid='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);setMe(nid);await tcol().doc(nid).set({name:n,answers:{},done:{},x2:{},guess:{}})}
+ if(a==='leave'){setMe(null);render()}
+ if(a==='rejoin'){const id=b.dataset.id;if(!teams.some(x=>x.id===id))return;setMe(id);navigator.vibrate?.(30);render();window.scrollTo(0,0)}
  if(a==='x2')tcol().doc(me).set({x2:{[g.r]:b.dataset.v?null:t}},{merge:true});
  if(a==='rename'){const id=b.dataset.id,k='tn|'+id,tm0=teams.find(x=>x.id===id),n=(draft[k]??tm0?.name??'').trim();if(!n)return;await tcol().doc(id).update({name:n});delete draft[k];b.textContent='Renommée'}
  if(a==='delteam'){const id=b.dataset.id,tm0=teams.find(x=>x.id===id);if(confirm("Supprimer l'équipe "+(tm0?.name||'')+" ? Ses réponses et ses points seront effacés.")){await tcol().doc(id).delete();[mk,gk].forEach(o=>Object.keys(o).forEach(k=>{if(k.startsWith(sid+'|'+id+'|'))delete o[k]}));delete draft['tn|'+id]}}

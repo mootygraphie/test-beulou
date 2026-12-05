@@ -69,7 +69,7 @@ mark{background:var(--y);color:var(--n);border-radius:3px;padding:0 2px}
   <div class="mode" role="group" aria-label="Mode d'affichage"><button id="mAll" class="on">Tout voir</button><button id="mStep">Pas à pas</button></div>
  </div>
  <main id="out"></main>
- <p class="upd">Aide mise à jour le 4 décembre 2026</p>
+ <p class="upd">Aide mise à jour le 5 décembre 2026</p>
 </div>
 <script>
 /* Chaque chapitre : titre, phrase d'intro, étapes, astuce, captures (dossier aide/). */
@@ -140,7 +140,8 @@ const CH=[
  'En mode soirée, elles voient <b>une seule question à la fois</b>, en grand, quel que soit le type.',
  'Un <b>chrono</b> s\'affiche. Les 5 dernières secondes passent en rouge, le chrono grossit et le téléphone vibre. À zéro, la case se verrouille.',
  'Les questions passées se rouvrent <b>à la fin du thème</b> (jusqu\'au thème suivant) et pendant la <b>clôture de la manche</b>. C\'est aussi là qu\'elles placent leur <b>x2</b>.',
- 'Le téléphone vibre à chaque nouvelle question.'],img:['joueur']},
+ 'Le téléphone vibre à chaque nouvelle question.',
+ 'Si une équipe actualise la page ou revient plus tard, elle reprend là où elle en était, même la réponse qu\'elle était en train d\'écrire.'],img:['joueur']},
 {t:'Corriger',l:'Après la clôture, les corrections s\'ouvrent.',s:[
  'Les bonnes réponses sont <b>déjà cochées</b>. En orange : presque juste, à vérifier.',
  'Touche <b>Artiste</b> ou <b>Titre</b> pour cocher ou décocher.',
@@ -169,6 +170,7 @@ const CH=[
  tip:'Elle n\'affiche jamais les réponses avant les corrections. Pour une vidéo, touche une fois « Activer le son ».',img:['projection'],wide:1},
 {t:'En cas de souci',l:'Les réponses aux questions les plus courantes.',s:[
  '<b>Coupure ou téléphone verrouillé</b> : rouvre l\'app, tu reviens au même endroit. Rien n\'est perdu.',
+ '<b>Une équipe a perdu sa page</b> (actualisation, autre appli, autre téléphone) : elle rescanne le QR code et touche le nom de son équipe sous « Ton équipe existe déjà ? ». Elle retrouve ses réponses et ses points, sans recréer d\'équipe.',
  '<b>Extrait Deezer indisponible</b> : « Vérifier la soirée » le signale, choisis un autre extrait avec la loupe.',
  '<b>Vidéo bloquée</b> : certaines vidéos YouTube refusent d\'être lues ailleurs que sur YouTube. Choisis-en une autre.',
  '<b>Mot de passe oublié</b> : demande à Boris de le réinitialiser.'],img:[]}
