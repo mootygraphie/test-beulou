@@ -494,7 +494,7 @@ body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:g
 .a-sum{padding:12px 18px;background:rgba(0,0,0,.25);display:flex;flex-wrap:wrap;gap:8px;font:600 12px Poppins}.a-sum span{background:rgba(255,255,255,.08);border-radius:999px;padding:5px 12px}.a-sum b{color:var(--y)}
 .a-sec{border:1.5px dashed var(--y);border-radius:14px;padding:12px;margin:0 0 6px;background:rgba(255,230,0,.06)}
 .a-sec>.a-qh{border-left-color:var(--y)}
-.a-bar{position:sticky;bottom:12px;z-index:9;margin-top:10px}
+.a-bar{position:sticky;bottom:12px;z-index:9;margin-top:10px}.a-bar.done{position:static!important}
 .a-bar .btn{box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .a-tcfg{border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px;background:rgba(0,0,0,.18)}
 .a-tcfg>header{display:flex;align-items:center;gap:10px;margin:0 0 10px}.a-tcfg>header b{font:800 12px Poppins;letter-spacing:.16em;text-transform:uppercase;color:var(--y);flex:1}
@@ -639,6 +639,15 @@ body.sk-school .dw.open{background:#fff}body.sk-sombre .dw.open{background:#1414
 .a-skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0 0 6px}
 .a-skc{display:flex;flex-direction:column;gap:2px;padding:6px 6px 10px;border-radius:14px;border:2px solid var(--line);background:rgba(0,0,0,.2);color:#fff;text-align:left;cursor:pointer}
 .a-skc.on{border-color:var(--y);box-shadow:0 0 0 3px rgba(255,230,0,.25)}.a-skc b{font:800 13px Poppins;padding:0 4px}.a-skc small{font:500 11px Poppins;color:var(--mut);padding:0 4px}
+.skd{position:relative;min-width:0}
+.skd-b,.skd-o{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 12px 6px 6px;border-radius:14px;border:2px solid var(--line);background:rgba(0,0,0,.25);color:#fff;font:700 14px Poppins,sans-serif;text-align:left;cursor:pointer;text-transform:none;letter-spacing:0}
+.skd-b b,.skd-o b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skd-b i{font-style:normal;color:var(--y);transition:transform .15s}.skd.open .skd-b{border-color:var(--y)}.skd.open .skd-b i{transform:rotate(180deg)}
+.skd .a-skp,.skd-0{flex:none;width:52px;height:34px;margin:0;border-radius:9px}.skd .a-skp em{font-size:14px}
+.skd-0{display:grid;place-items:center;border:2px dashed var(--line);color:var(--mut);font-weight:800}
+.skd-l{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);max-height:min(360px,55vh);overflow-y:auto;padding:6px;border-radius:16px;background:#0d1040;border:2px solid var(--y);box-shadow:0 16px 40px rgba(0,0,0,.55);display:grid;gap:4px;min-width:230px}
+.skd-o{border-color:transparent;background:transparent;min-height:46px}.skd-o:hover{background:rgba(255,255,255,.06)}.skd-o.on{background:rgba(255,230,0,.12);border-color:rgba(255,230,0,.5)}.skd-o i{font-style:normal;color:var(--y)}
+.a-sksel{flex-wrap:wrap;width:100%}.a-sksel .skd{flex:1 1 100%}
 .a-skp{height:54px;border-radius:10px;display:grid;place-items:center;margin-bottom:4px;overflow:hidden}
 .a-skp em{font-style:normal;font-size:19px}
 .a-skp.sk-s80{background:#0a0f3a}.a-skp.sk-s80 em{font-family:'Protest Riot';color:#ffe600;text-shadow:-2px 0 #ff0a8c,2px 0 #00e8ff}
@@ -1195,6 +1204,34 @@ body.sk-school .rj-b{border-color:rgba(28,37,82,.25);background:#fff}
 body:not(.tvm) .st.fun,body:not(.tvm) .gm h2,body:not(.tvm) .gm p::after,body:not(.tvm) .gbg b,body:not(.tvm) .gbg .nz,body:not(.tvm) .gbg::before,body:not(.tvm) .brand img,body:not(.tvm) .tbl-h,body:not(.tvm) .pd .cr,body:not(.tvm) .pd .medal,body:not(.tvm) .tnum.sx,body:not(.tvm) #skdeco,body:not(.tvm) #skdeco *,body:not(.tvm) #skdeco *::before,body:not(.tvm) #skdeco *::after{animation:none!important}
 body:not(.tvm) .qtc-t i{transition:transform .25s linear}
 .oq-rvb{margin:0}
+
+/* ---------- Préparer en écrans ---------- */
+.a-crumb{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.a-crumb span{font:700 12px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.a-bk{border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:#fff;border-radius:99px;padding:9px 14px;font:800 14px var(--fb);cursor:pointer}
+.a-bk:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.a-pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
+.a-pn .btn{margin:0;width:100%}
+.a-ovr{position:relative}.a-ovc{flex:none;opacity:.6}
+.a-addr{margin:10px 0 0}
+.a-addt{margin:6px 0 0}
+.a-thscr .a-theme.cfg{margin:0}
+@media (max-width:600px){
+ .a-qrow .ins,.ins.three{grid-template-columns:1fr}
+ /* une question : poignée, numéro et boutons sur une ligne, cases en pleine largeur dessous */
+ .a-qrow{grid-template-columns:22px auto 1fr!important;grid-template-areas:"g n x" "i i i";row-gap:6px!important;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+ .a-qrow>.a-grip,.a-qrow>span:first-child{grid-area:g}.a-qrow>.qn{grid-area:n}.a-qrow>.a-qa{grid-area:x;justify-self:end}.a-qrow>.ins,.a-qrow>.f,.a-qrow>.a-qcm,.a-qrow>.a-imr{grid-area:i}
+}
+.a-mys{font-style:normal;font:800 10px var(--fb);letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:6px;background:var(--y);color:var(--n);vertical-align:2px}
+
+/* ---------- nouvelle soirée ---------- */
+.a-new{display:flex;flex-direction:column;gap:6px}.a-new label{margin-top:8px}.a-new .in{margin:0}
+.a-nrd{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.a-nrd button{border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:#fff;border-radius:12px;padding:12px 0;font:800 18px var(--fb);cursor:pointer}
+.a-nrd button.on{background:var(--y);border-color:var(--y);color:var(--n)}
+.a-skg.row{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px}
+.a-skg.row .a-skc{flex:0 0 118px;scroll-snap-align:start}.a-skg.row .a-skc small{display:none}
+.a-newb{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:14px}.a-newb .btn{margin:0}
 </style></head>
 <body><div id="app">Chargement...</div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1462,7 +1499,7 @@ else bind(Q.get('s'));
 
 let topNext=0;
 /* décors animés des thèmes Disco, Plateau télé, Radio et Festival : un calque fixe derrière le contenu */
-let SKD='',TSIG='',SYR=0,JOINP=null;const REVK={};
+let SKD='',TSIG='',SYR=0,JOINP=null,pv='home';const REVK={};
 /* au retour sur la page : on renvoie ce qui était écrit mais pas encore parti */
 function syncDrafts(){const t=teams.find(x=>x.id===me);if(!t)return;const keys=new Set();
  for(const k in draft){const m=k.match(/^a\|([^|]+)\|(\d+)$/);if(m&&(t.answers?.[m[1]]?.[+m[2]]??'')!==draft[k])keys.add(m[1]);
@@ -1743,8 +1780,11 @@ const HLPI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="
 const mine=x=>(x.by||'boris')===USER?.id;
 /* thèmes graphiques : changent seulement l'écran des joueurs */
 const SKINS=[['s80','TV Glitch','Néon, mire et parasites VHS'],['s90','Années 90','Memphis, couleurs pop'],['sombre','Sombre','Affiche de concert, noir et rouge sang'],['soul','Soul','Pochette vinyle, brun chaud et or'],['school','Scolaire','Cahier à carreaux, stylo rouge'],['disco','Disco','Boule à facettes et piste lumineuse'],['plateau','Plateau télé','Projecteurs et ampoules de jeu télé'],['radio','Radio','Studio, ON AIR et vu-mètres'],['fest','Festival','Coucher de soleil, lasers et foule'],['cine','Cinéma','Rideaux rouges et faisceau du projecteur'],['sport','Sport','Stade de nuit, pelouse et tableau d\'affichage'],['art','Art','Galerie, spots et formes découpées'],['chalet','Chalet de Noël','Bois, neige et guirlande lumineuse'],['feux','Feu d\'artifice','Ciel de nuit, ville et feux d\'artifice'],['violet','Violet','Paillettes argent et violet']];
+let SKO=''; // menu de thème graphique ouvert
+const skDrop=(id,cur,a,k,def)=>{cur=cur||'';const o=SKO===id,s=SKINS.find(x=>x[0]===cur),pv=v=>v?`<span class="a-skp sk-${v}"><em>Aa</em></span>`:'<span class="skd-0">=</span>';
+ return `<div class="skd ${o?'open':''}"><button type="button" class="skd-b" data-a="skdo" data-v="${id}" aria-haspopup="listbox" aria-expanded="${o}">${pv(s?cur:'')}<b>${s?s[1]:def}</b><i aria-hidden="true">▾</i></button>${o?`<div class="skd-l" role="listbox">${(def?[['',def]]:[]).concat(SKINS).map(([v,n])=>`<button type="button" class="skd-o ${cur===v?'on':''}" data-a="${a}" data-k="${k}" data-v="${v}" role="option" aria-selected="${cur===v}">${pv(v)}<b>${n}</b>${cur===v?'<i aria-hidden="true">✓</i>':''}</button>`).join('')}</div>`:''}</div>`};
 const skOpts=(cur,def)=>`<option value="">${def}</option>`+SKINS.map(([id,n])=>`<option value="${id}" ${cur===id?'selected':''}>${n}</option>`).join('');
-const skPick=(cur,a)=>`<div class="a-skg">${SKINS.map(([id,n,d])=>`<button class="a-skc ${cur===id?'on':''}" data-a="${a}" data-v="${id}" aria-pressed="${cur===id}"><span class="a-skp sk-${id}"><em>Manche 1</em></span><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
+const skPick=(cur,a,cl='')=>`<div class="a-skg ${cl}">${SKINS.map(([id,n,d])=>`<button class="a-skc ${cur===id?'on':''}" data-a="${a}" data-v="${id}" aria-pressed="${cur===id}"><span class="a-skp sk-${id}"><em>Manche 1</em></span><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
 /* préparation : enregistrement automatique, vue d'ensemble, vérification, écoute, coller une liste */
 let svBusy=0,svErr='',infT=null,pasteK=null,PF=null;
 const svdHtml=()=>{const ok=cfg&&allSaved();return`<span id="svd" class="a-svd ${svErr?'ko':ok?'ok':''}" role="status">${svErr?'Enregistrement impossible : '+esc(svErr):ok?'Enregistré':'Enregistrement…'}</span>`};
@@ -1787,7 +1827,12 @@ function alist(){
  let h=`<div class="a-ubar"><span class="a-hi">Bonjour <b>${esc(USER?.name||'')}</b></span><a class="a-ub" href="aide.html">${HLPI}Aide</a><button class="a-ub" data-a="logout" aria-label="Se déconnecter">${OUTI}</button></div>`+BRAND(true)+`<h1 class="a-h1">Sessions</h1><p class="a-sub">Crée, prépare et pilote tes soirées blind test.</p>`;
  if(!STANDALONE&&!window.__inst){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   h+=`<div class="c a-inst"><img src="icon-192.png" alt=""><div class="f"><b>Installer l'appli Beulou Test</b><small>${BIP?'Elle s\'ouvre en plein écran, directement sur l\'admin.':ios?'Dans Safari : touche <span class="shr" aria-label="Partager"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg></span> Partager, puis « Sur l\'écran d\'accueil ».':'Dans le menu du navigateur : « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».'}</small></div>${BIP?'<button class="btn y" data-a="install" style="margin:0">Installer</button>':''}</div>`}
- h+=!draft.nf?`<button class="btn blk a-nfb" data-a="nfo">+ Nouvelle session</button>`:`<div class="c"><h2>Nouvelle session</h2><div class="a-g2"><div><label>Nom interne (pour toi)</label><input class="in" data-k="nn" placeholder="Ex : Soirée équipe Marketing" value="${esc(draft.nn||'')}"></div><div><label>Titre affiché aux équipes</label><input class="in" data-k="nt" placeholder="Ex : Beulou Test #4" value="${esc(draft.nt||'')}"></div><div><label>Date du blind test</label><input class="in" type="date" data-k="nd" value="${esc(draft.nd||'')}"></div></div><label style="margin-top:14px">Thème graphique · visible seulement par les joueurs</label>${skPick(draft.nsk||'s80','nsk')}<div style="margin-top:14px"><button class="btn gh" data-a="nfo">Annuler</button><button class="btn" data-a="newsess">Créer la session</button></div></div>`;
+ h+=!draft.nf?`<button class="btn blk a-nfb" data-a="nfo">+ Nouvelle soirée</button>`:`<div class="c a-new"><h2>Nouvelle soirée</h2>
+  <label for="nt">Nom de la soirée</label><input class="in" id="nt" data-k="nt" placeholder="Ex : Beulou Test #6" value="${esc(draft.nt||'')}">
+  <label for="nd">Date</label><input class="in" id="nd" type="date" data-k="nd" value="${esc(draft.nd||'')}">
+  <label>Nombre de manches <small class="mut">(plus la finale)</small></label><div class="a-nrd" role="group" aria-label="Nombre de manches">${[1,2,3,4,5].map(n=>`<button class="${(draft.nrd||3)===n?'on':''}" data-a="nrd" data-v="${n}" aria-pressed="${(draft.nrd||3)===n}">${n}</button>`).join('')}</div>
+  <label>Thème graphique</label>${skDrop('new',draft.nsk||'s80','nsk','','')}
+  <div class="a-newb"><button class="btn gh" data-a="nfo">Annuler</button><button class="btn y" data-a="newsess">Créer la soirée</button></div></div>`;
  const q=nrm(draft.sq||''),hit=x=>!q||nrm((x.name||'')+' '+(x.title||'')).includes(q),on=sessions.filter(x=>!isArch(x)&&hit(x)),ar=sessions.filter(x=>isArch(x)&&hit(x));
  h+=`<div class="a-srch"><input class="in" type="search" data-k="sq" placeholder="Rechercher une session (en ligne et archives)" aria-label="Rechercher une session" value="${esc(draft.sq||'')}"></div>`;
  if(!sessions.length)h+=`<div class="c mut">Aucune session pour le moment.</div>`;
@@ -1807,9 +1852,9 @@ const IC={
 const liveR=()=>{if(g.r>=0)return g.r;const n=RIDX().find(r=>g.rd?.[r]!=='validated');return n??FI()};
 function asess(){try{localStorage.setItem('bt_last',JSON.stringify({sid,tab}))}catch(e){}
  const inG=/^\d$/.test(tab)||tab==='tb',live=g.r>=0&&g.rd?.[g.r]==='open';
- const head={prep:['Préparer','Questions'],teams:['Équipes',teams.length+' inscrite'+(teams.length>1?'s':'')],rank:['Résultats','Classement'],tb:['La soirée','Tie break']}[tab]||['La soirée',RNf(+tab)];
+ const head={prep:['Préparer',pv==='theme'?'Thème':pv==='round'?(prepR===cfgNR?'Finale':'Manche '+(prepR+1)):'La soirée'],teams:['Équipes',teams.length+' inscrite'+(teams.length>1?'s':'')],rank:['Résultats','Classement'],tb:['La soirée','Tie break']}[tab]||['La soirée',RNf(+tab)];
  let h=`<div class="a-head"><div class="a-strip"></div><div class="a-top"><button class="btn gh sm" data-a="back" aria-label="Retour aux sessions" style="margin:0">‹</button><div class="a-tt"><span class="a-kick">${esc(g.name||'')} · ${head[0]}</span><b>${head[1]}</b></div>${tab==='prep'&&!isArch(g)?svdHtml():'<img src="logo.png" alt="">'}</div>`;
- if(tab==='prep'&&cfg){const L=started(),N=cfgNR+1;h+=`<div class="a-seg" style="grid-template-columns:repeat(${N+(L?0:1)},minmax(0,1fr))">${[...Array(N).keys()].map(i=>{const T=cfg[i]||[],ok=T.length&&T.every(x=>{const[d,t]=thProg(x);return d===t});return`<button class="a-sg ${prepR===i?'on':''}" data-a="prr" data-v="${i}"${!L&&i<cfgNR&&cfgNR>1?` data-grip="r|${i}" data-row="r|${i}"`:''} aria-label="${i===cfgNR?'Finale':'Manche '+(i+1)}">${i<cfgNR?i+1:'F'}<i class="${ok?'ok':''}"></i></button>`}).join('')}${L?'':'<button class="a-sg a-sgp" data-a="addrd" aria-label="Ajouter une manche">+</button>'}</div>`}
+ /* Préparer : la navigation se fait par écrans (soirée → manche → thème) */
  if(inG)h+=`<div class="a-seg" style="grid-template-columns:repeat(${RIDX().length+(g.tb?1:0)},minmax(0,1fr))">${RIDX().map(i=>{const n=RNf(i),st=g.rd?.[i];return`<button class="a-sg ${tab===String(i)?'on':''}" data-a="tab" data-v="${i}" aria-label="${n}">${i<FI()?i+1:'F'}<i class="${st==='validated'?'ok':st==='open'?'live':''}"></i></button>`}).join('')}${g.tb?`<button class="a-sg tbt ${tab==='tb'?'on':''}" data-a="tab" data-v="tb" aria-label="Tie break">T<i class="${fin()?'ok':'live'}"></i></button>`:''}</div>`;
  h+=`</div>`;
  const nav=[['prep','Préparer'],['teams','Équipes'],['game','Soirée'],['rank','Classement']];
@@ -1827,33 +1872,52 @@ function teamsTab(){
  return `<div class="c"><h2>Équipes · ${teams.length}</h2><p class="mut" style="margin:-6px 0 14px">Modifie un nom puis touche Renommer. Supprimer efface aussi ses réponses et ses points.</p>`+L.map(t=>{const k='tn|'+t.id;
   return `<div class="a-team"><span class="av">${esc((t.name||'?').replace(/^(les?|la|team)\s+/i,'').slice(0,2).toUpperCase())}</span><input class="in" data-k="${k}" maxlength="28" aria-label="Nom de l'équipe" value="${esc(draft[k]??t.name)}"><span class="pt">${score(t)} pts</span><div class="ac"><button class="btn sm" data-a="rename" data-id="${t.id}" style="margin:0">Renommer</button><button class="btn sm dg" data-a="delteam" data-id="${t.id}" style="margin:0">Supprimer</button></div></div>`}).join('')+`</div>`;
 }
+/* Préparer, en trois écrans : la soirée → une manche → un thème (le bouton ‹ et le retour du téléphone remontent d'un écran) */
+function pvSet(v){if(v)pv=v}
+function goDeeper(v){pv=v;try{history.pushState({btp:v},'')}catch(e){}render();window.scrollTo(0,0)}
+function goUp(){try{if(history.state&&history.state.btp){history.back();return}}catch(e){}pvUp()}
+function pvUp(){pv=pv==='theme'?'round':'home';render();window.scrollTo(0,0)}
+addEventListener('popstate',()=>{if(ADMIN&&tab==='prep'&&pv!=='home')pvUp()});
 function prep(){
  const url=location.origin+location.pathname+'?s='+sid;
+ const lock=started();prepR=Math.min(prepR,cfgNR);
+ const RNm=r=>r===cfgNR?'Finale':'Manche '+(r+1);
+ if(pv==='theme'){const[rr,ii]=String(openTh||'').split('_').map(Number);if(!(cfg[rr]||[])[ii])pv=cfg[prepR]?'round':'home';else prepR=rr}
+ if(pv==='round'&&!cfg[prepR])pv='home';
+ if(pv==='home'){
  let h=`<section class="c a-reg ${draft.rg?'open':''}"><button class="a-regh" data-a="rgt" aria-expanded="${!!draft.rg}"><span class="f"><b>${esc(g.title||g.name||'')}</b><small>${g.date?fdate(g.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'Pas encore de date'} · ${SKINS.find(k=>k[0]===(g.sk||'s80'))[1]}${g.snd?' · son sur les téléphones':''}</small></span><span class="a-regc">Réglages <i aria-hidden="true">${draft.rg?'−':'+'}</i></span></button>`;
- if(draft.rg)h+=`<div class="a-regb"><div class="a-g2"><div><label>Nom interne (pour toi)</label><input class="in" data-k="sn" value="${esc(draft.sn??g.name??'')}"></div><div><label>Titre affiché aux équipes</label><input class="in" data-k="stt" value="${esc(draft.stt??g.title??'')}"></div><div><label>Date du blind test</label><input class="in" type="date" data-k="sdt" value="${esc(draft.sdt??g.date??'')}"></div></div><label style="margin-top:14px">Thème graphique des joueurs</label>${skPick(g.sk||'s80','ssk')}${(()=>{const ch=(draft.sn!=null&&draft.sn!==(g.name||''))||(draft.stt!=null&&draft.stt!==(g.title||''))||(draft.sdt!=null&&draft.sdt!==(g.date||''));return`<button id="svinfo" class="btn blk a-svi ${ch?'':'ok'}" data-a="saveinfo" ${ch?'':'disabled'}>${ch?'Enregistrer':'Enregistré ✓'}</button>`})()}
+ if(draft.rg)h+=`<div class="a-regb"><div class="a-g2"><div><label>Nom interne (pour toi)</label><input class="in" data-k="sn" value="${esc(draft.sn??g.name??'')}"></div><div><label>Titre affiché aux équipes</label><input class="in" data-k="stt" value="${esc(draft.stt??g.title??'')}"></div><div><label>Date du blind test</label><input class="in" type="date" data-k="sdt" value="${esc(draft.sdt??g.date??'')}"></div></div><label style="margin-top:14px">Thème graphique des joueurs</label>${skDrop('sess',g.sk||'s80','ssk','','')}${(()=>{const ch=(draft.sn!=null&&draft.sn!==(g.name||''))||(draft.stt!=null&&draft.stt!==(g.title||''))||(draft.sdt!=null&&draft.sdt!==(g.date||''));return`<button id="svinfo" class="btn blk a-svi ${ch?'':'ok'}" data-a="saveinfo" ${ch?'':'disabled'}>${ch?'Enregistrer':'Enregistré ✓'}</button>`})()}
  <button class="a-tgl ${g.snd?'on':''}" data-a="sndopt" role="switch" aria-checked="${!!g.snd}"><span class="kn" aria-hidden="true"></span><span class="f"><b>Son aussi sur les téléphones des équipes</b><small>Pour jouer à distance : quand tu lances un extrait Deezer, il est joué aussi chez chaque équipe. Elles devront activer le son pour rejoindre la partie.</small></span></button></div>`;
  h+=`</section>`;
  h+=`<div class="a-sh2"><section class="c a-shc"><h2>Joueurs</h2><p class="mut">Le lien pour rejoindre la partie.</p><div class="a-shb"><a class="btn sm gh" href="${esc(url)}" target="_blank" rel="noopener">Tester</a><button class="btn sm" data-a="share">${SHI} Partager</button><button class="btn sm y" data-a="qr">QR code</button></div></section>
  <section class="c a-shc"><h2>Projection</h2><p class="mut">Pour le vidéoprojecteur ou la TV.</p><div class="a-shb"><button class="btn sm" data-a="share" data-tv="1">${SHI} Partager</button><a class="btn sm y" href="${esc(url)}&tv" target="_blank" rel="noopener">Ouvrir</a></div></section></div>`;
- h+=overview()+pfCard();
- const lock=started();prepR=Math.min(prepR,cfgNR);
- if(openTh===null){openTh='';for(let r=0;r<=cfgNR&&!openTh;r++)(cfg[r]||[]).forEach((x,i)=>{if(!openTh){const[d,t]=thProg(x);if(d<t){openTh=r+'_'+i;prepR=r}}});if(!openTh)openTh=prepR+'_0'}
- [prepR].forEach(r=>{const n=r===cfgNR?'Finale':'Manche '+(r+1);
-  const I=cfgI[r]||{},T=cfg[r]||[];
+  h+=roundsCard(lock)+pfCard();
+  return h+undoBar()+`<section class="c a-dz ${draft.dzo?'open':''}"><button class="a-dzh" data-a="dzo" aria-expanded="${!!draft.dzo}"><span class="f"><b>Zone sensible</b><small>Effacer les équipes, tout réinitialiser, supprimer la session</small></span><span aria-hidden="true">${draft.dzo?'−':'+'}</span></button>${draft.dzo?slide('clrteams','Effacer les équipes','Glisser jusqu\'au bout · réponses et points effacés','')+slide('reset','Tout réinitialiser','Glisser jusqu\'au bout · les questions sont conservées','')+slide('delsess','Supprimer la session','Glisser jusqu\'au bout · définitif',''):''}</section>`;}
+ const r=prepR,n=RNm(r),I=cfgI[r]||{},T=cfg[r]||[];
+ if(pv==='round'){
+  let h=`<div class="a-crumb"><button class="a-bk" data-a="pup" aria-label="Revenir à la soirée">‹ La soirée</button><span>${n}</span></div>`;
   h+=`<section class="a-rd"><header class="a-rdh"><div class="a-num">${r<cfgNR?r+1:'F'}</div><div class="f"><div class="a-k">${n} · ${T.length} thème${T.length>1?'s':''}</div><input class="in" data-k="rn|${r}" placeholder="Nom de la manche (optionnel)" value="${esc(I.n||'')}"></div>
-   <button class="btn sm ${I.sx?'y':'gh'}" data-a="rsx" data-r="${r}" style="margin:0">${I.sx?'🔒 Nom mystère · +'+BR+' pts':'Nom visible'}</button><label class="a-sksel"><span>Thème graphique</span><select class="in" data-k="rsk|${r}" aria-label="Thème graphique de la manche">${skOpts(I.sk,'Comme la soirée')}</select></label>${r<cfgNR&&cfgNR>1&&!lock?`<div class="a-rmv" role="group" aria-label="Déplacer la manche"><span>Ordre</span><button data-a="mvrd" data-r="${r}" data-d="-1" ${r?'':'disabled'} aria-label="Déplacer la manche avant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-a="mvrd" data-r="${r}" data-d="1" ${r<cfgNR-1?'':'disabled'} aria-label="Déplacer la manche après"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="btn sm dg" data-a="rmrd" data-r="${r}" style="margin:0">Supprimer la manche</button>`:''}</header>
+   <button class="btn sm ${I.sx?'y':'gh'}" data-a="rsx" data-r="${r}" style="margin:0">${I.sx?'🔒 Nom mystère · +'+BR+' pts':'Nom visible'}</button><div class="a-sksel"><span>Thème graphique</span>${skDrop('r'+r,I.sk,'skset','rsk|'+r,'Comme la soirée')}</div>${r<cfgNR&&cfgNR>1&&!lock?`<div class="a-rmv" role="group" aria-label="Déplacer la manche"><span>Ordre</span><button data-a="mvrd" data-r="${r}" data-d="-1" ${r?'':'disabled'} aria-label="Déplacer la manche avant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-a="mvrd" data-r="${r}" data-d="1" ${r<cfgNR-1?'':'disabled'} aria-label="Déplacer la manche après"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="btn sm dg" data-a="rmrd" data-r="${r}" style="margin:0">Supprimer la manche</button>`:''}</header>
    ${I.sx&&!I.n?`<p class="a-warn" style="padding:10px 18px 0;margin:0">Renseigne le nom de la manche à deviner.</p>`:''}${g.rd?.[r]?'<p class="a-lk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/></svg>Manche déjà lancée : l\'ordre des thèmes et des questions est verrouillé.</p>':''}<div class="a-rdb">`;
-  T.forEach((x,i)=>{const both=x.ea&&x.et;if(openTh!==r+'_'+i){h+=thCol(x,r,i,T.length);return}
-   h+=`<section class="a-theme cfg" id="th-${r}_${i}" data-row="t|${r}|${i}"><header class="a-tb ${x.sx?'sx':''}">${TG(r,i,T.length)}<span class="k">Thème ${i+1}</span><input class="in" data-k="n|${r}|${i}" placeholder="Nom du thème" value="${esc(x.n)}"><span class="pts">${ptsMax(x)} pts</span><button class="a-hmv" data-a="thx" data-r="${r}" data-t="${i}" aria-label="Replier le thème" aria-expanded="true">${CHEV(1)}</button><button class="rm" title="Supprimer ce thème" aria-label="Supprimer ce thème" data-a="rmth" data-r="${r}" data-t="${i}">${TRASH}</button></header>
+  T.forEach((x,i)=>{h+=thCol(x,r,i,T.length)});
+  h+=`<button class="btn blk gh a-addt" data-a="addth" data-r="${r}">+ Ajouter un thème</button></div></section>`;
+  h+=`<div class="a-pn">${r>0?`<button class="btn gh" data-a="pgo" data-v="${r-1}">‹ ${RNm(r-1)}</button>`:'<span></span>'}${r<cfgNR?`<button class="btn gh" data-a="pgo" data-v="${r+1}">${RNm(r+1)} ›</button>`:'<button class="btn gh" data-a="pup">Terminé ✓</button>'}</div>`;
+  return h+undoBar()}
+ const i=+openTh.split('_')[1],x=T[i],both=x.ea&&x.et;
+ let h=`<div class="a-crumb"><button class="a-bk" data-a="pup" aria-label="Revenir à la manche">‹ ${n}</button><span>Thème ${i+1} sur ${T.length}</span></div><div class="a-thscr">`;
+   h+=`<section class="a-theme cfg" id="th-${r}_${i}" data-row="t|${r}|${i}"><header class="a-tb ${x.sx?'sx':''}">${TG(r,i,T.length)}<span class="k">Thème ${i+1}</span><input class="in" data-k="n|${r}|${i}" placeholder="Nom du thème" value="${esc(x.n)}"><span class="pts">${ptsMax(x)} pts</span><button class="rm" title="Supprimer ce thème" aria-label="Supprimer ce thème" data-a="rmth" data-r="${r}" data-t="${i}">${TRASH}</button></header>
    ${genreBtn(x,r,i)}<div class="a-qs">${x.ty==='txt'?txtRows(x,r,i):x.ty==='img'?imgRows(x,r,i):x.qm==='qcm'?qcmRows(x,r,i):''}`;
    if(x.ty!=='img'&&x.ty!=='txt'&&x.qm!=='qcm')for(let j=0;j<(x.q||[]).length;j++){const q=x.q[j]||{a:'',t:''};
     h+=`<div class="a-qrow" data-row="q|${r}|${i}|${j}">${QG(r,i,j)}<span class="qn">Q${j+1}</span><div class="ins ${(x.ea?1:0)+(x.et?1:0)+(x.eb?1:0)===3?'three':both||x.eb?'':'one'}">${x.ea?`<input class="in" data-k="q|${r}|${i}|${j}|a" placeholder="Artiste" value="${esc(q.a)}">`:''}${x.et?`<input class="in" data-k="q|${r}|${i}|${j}|t" placeholder="Titre" value="${esc(q.t)}">`:''}${x.eb?`<input class="in bn" data-k="q|${r}|${i}|${j}|b" placeholder="${esc(bLab(x))}" value="${esc(q.b||'')}">`:''}</div>${QX(r,i,j,x,x.vid?'':dzL(r,i,j,q)+dzBtn(r,i,j,q))}</div>`+(x.vid?ytRow(r,i,j,q):'')}
    if(x.ty!=='img'&&x.qm!=='qcm')h+=`<button class="btn sm gh a-addq" data-a="pastex" data-r="${r}" data-t="${i}">Coller une liste</button>`+(pasteK===r+'_'+i?`<div class="a-pst"><label for="pst">Une ligne par chanson : ${x.ea&&x.et?'Artiste - Titre':x.ea?'Artiste':'Titre'}</label><textarea class="in" id="pst" rows="6" placeholder="${x.ea&&x.et?'Indochine - L\'aventurier&#10;Téléphone - Un autre monde':'Une chanson par ligne'}"></textarea><button class="btn sm y" data-a="pfill" data-r="${r}" data-t="${i}">Remplir les questions</button></div>`:'');
-   h+=`${(x.q||[]).length<QMAX?`<button class="btn sm gh a-addq" data-a="addq" data-r="${r}" data-t="${i}">+ Ajouter ${x.ty==='img'?'une image':'une question'}</button>`:''}${(()=>{const last=i===T.length-1&&r===cfgNR;return`<div class="a-thf"><button class="btn gh a-next" data-a="thn" data-r="${r}" data-t="${i}">${last?'Terminer':i===T.length-1?'Manche suivante ›':'Thème suivant ›'}</button></div>`})()}</div></section>`});
-  h+=`<button class="btn sm gh" data-a="addth" data-r="${r}" style="margin:0">+ Ajouter un thème</button></div></section>`;
- });
- return h+undoBar()+`<section class="c a-dz ${draft.dzo?'open':''}"><button class="a-dzh" data-a="dzo" aria-expanded="${!!draft.dzo}"><span class="f"><b>Zone sensible</b><small>Effacer les équipes, tout réinitialiser, supprimer la session</small></span><span aria-hidden="true">${draft.dzo?'−':'+'}</span></button>${draft.dzo?slide('clrteams','Effacer les équipes','Glisser jusqu\'au bout · réponses et points effacés','')+slide('reset','Tout réinitialiser','Glisser jusqu\'au bout · les questions sont conservées','')+slide('delsess','Supprimer la session','Glisser jusqu\'au bout · définitif',''):''}</section>`;
-}
+   h+=`${(x.q||[]).length<QMAX?`<button class="btn sm gh a-addq" data-a="addq" data-r="${r}" data-t="${i}">+ Ajouter ${x.ty==='img'?'une image':'une question'}</button>`:''}</div></section>`;
+ h+=`</div><div class="a-pn">${i>0?`<button class="btn gh" data-a="thp" data-r="${r}" data-t="${i}">‹ Thème ${i}</button>`:'<span></span>'}${i<T.length-1?`<button class="btn y" data-a="thn" data-r="${r}" data-t="${i}">Thème ${i+2} ›</button>`:`<button class="btn y" data-a="pup">Fin de la ${r===cfgNR?'finale':'manche'} ✓</button>`}</div>`;
+ return h+undoBar()}
+/* la liste des manches de la soirée, avec leur état */
+function roundsCard(lock){let h='';for(let r=0;r<=cfgNR;r++){const T=cfg[r]||[],nq=T.reduce((a,x)=>a+(x.q||[]).length,0),min=Math.round(T.reduce((a,x)=>a+(x.q||[]).length*qDur(x),0)/60+(T.length?4:0));
+ const inc=T.filter(x=>{const[d,t]=thProg(x);return d<t}).length;
+ h+=`<button class="a-ovr" data-a="pgo" data-v="${r}"><span class="a-num">${r<cfgNR?r+1:'F'}</span><span class="f"><b>${r<cfgNR?'Manche '+(r+1):'Finale'}${cfgI[r]?.n?' · '+esc(cfgI[r].n):''}</b><small>${T.length} thème${T.length>1?'s':''} · ${nq} question${nq>1?'s':''} · environ ${min} min</small></span><span class="a-ovs ${inc||!T.length?'w':'ok'}">${!T.length?'Vide':inc?inc+' à compléter':'Prête ✓'}</span><svg class="a-ovc" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`}
+ return`<div class="c"><h2>Manches</h2><p class="mut" style="margin:-4px 0 12px">Touche une manche pour préparer ses thèmes et ses questions.</p><div class="a-ov">${h}</div>${lock?'':'<button class="btn sm gh a-addr" data-a="addrd">+ Ajouter une manche</button>'}</div>`}
 function rscreen(r){
  const T=th(r),I=ri(r),st=g.rd?.[r],on=g.r===r&&st==='open',over=st==='closed'||st==='validated';
  const step=st==='validated'?3:st==='closed'?2:on?1:0,TM=r===FI()?teams.filter(t=>inFinal(t.id)):teams;
@@ -1871,7 +1935,7 @@ function rscreen(r){
    h+=`<div class="a-th ${o==='open'?'live':''}"><span class="a-tn">${i+1}</span><div class="a-tm"><b>${esc(tn(x,i))}</b><small>${x.sx?'Nom mystère · ':''}${x.ty==='img'?'Images · '+IML[x.im]+(x.qm==='qcm'?' · QCM':''):x.qm==='qcm'?'QCM · '+x.nc+' choix':x.ea&&x.et?'Artiste + titre':x.ea?'Artiste':'Titre'}${x.eb?' + bonus':''} · ${ptsMax(x)} pts</small></div><span class="chip ${o==='open'?'pk':''}">${o==='open'?'Ouvert':o==='closed'?'Clos':'À venir'}</span><button class="btn sm ${o==='open'?'pk':''}" data-a="topen" data-r="${r}" data-t="${i}">Ouvrir</button><button class="btn sm gh" data-a="tclose" data-r="${r}" data-t="${i}">Clore</button></div>`+(o==='open'&&x.ty==='img'&&x.im!=='cl'?imgCtl(x,`${r}_${i}`):'')+(o==='open'&&x.vid?vidCtl(x,`${r}_${i}`):'')+(o==='open'&&!x.vid&&x.ty!=='img'&&x.q.some(q=>q.dz)?dzCtl(x,`${r}_${i}`):'')});
   h+=`<button class="btn blk y" data-a="closeround" data-r="${r}" style="margin-top:12px">Clôturer la manche</button>`;
  }
- if(over)h+=`<p class="a-p" style="margin:0">Manche ${st==='closed'?'clôturée : passe aux corrections ci-dessous.':'validée.'}</p>`;
+ if(over)h+=`<p class="a-p" style="margin:0">${r===FI()?'Finale':'Manche'} ${st==='closed'?'clôturée : vérifie les corrections ci-dessous, puis glisse « Valider les corrections ».':'validée : les scores sont partis chez les équipes.'}</p>${st==='validated'&&r<FI()?`<button class="btn blk y" data-a="tab" data-v="${r+1}" style="margin-top:12px">Passer à ${RNf(r+1)} ›</button>`:''}`;
  h+=`<div class="row" style="margin-top:14px"><button class="btn sm dg" data-a="resetround" data-r="${r}">Réinitialiser cette manche</button>${g.r>=0?`<button class="btn sm gh" data-a="idle">Écran d'attente</button>`:''}</div></div>`;
  if(on)return h+`<div class="c mut">Les corrections apparaîtront ici après la clôture de la manche.</div>`;
  if(!over)return h;
@@ -1898,9 +1962,8 @@ function rscreen(r){
   });
   h+=`<footer class="a-sum">${TM.map(t=>`<span>${esc(t.name)} <b>${(ms(getMk(t,key,x),x)+(x.sx&&getGk(t,key,x.n)?BT:0))*(t.x2?.[r]==i?2:1)}</b></span>`).join('')}</footer></section>`;
  });
- h+=undoBar()+`<div class="a-bar">${slide('validate',st==='validated'?'Revalider les corrections':'Valider les corrections','Glisser jusqu\'au bout · les scores partent chez les joueurs',`data-r="${r}"`)}`;
- if(st==='validated'&&r<FI())h+=`<button class="btn blk" data-a="tab" data-v="${r+1}" style="margin-top:8px">Passer à ${RNf(r+1)}</button>`;
- h+=`</div>`;
+ const VD=st==='validated';
+ h+=undoBar()+`<div class="a-bar${VD?' done':''}">`+(VD&&r<FI()?`<button class="btn blk y" data-a="tab" data-v="${r+1}" style="margin-bottom:10px">Passer à ${RNf(r+1)} ›</button>`:'')+slide('validate',VD?'Revalider les corrections':'Valider les corrections',VD?'Seulement si tu as changé une correction':'Glisser jusqu\'au bout · les scores partent chez les joueurs',`data-r="${r}"`)+`</div>`;
  if(r===FI()&&st==='validated')h+=endBlock(TM);
  return h;
 }
@@ -2191,7 +2254,7 @@ const CHEV=d=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
 const thMv=(r,i,n,cls)=>!g.rd?.[r]&&n>1?`<button class="${cls}" data-a="mvth" data-r="${r}" data-t="${i}" data-d="-1" ${i?'':'disabled'} aria-label="Monter le thème ${i+1}">▲</button><button class="${cls}" data-a="mvth" data-r="${r}" data-t="${i}" data-d="1" ${i<n-1?'':'disabled'} aria-label="Descendre le thème ${i+1}">▼</button>`:'';
 /* thème replié : une ligne avec son avancement */
 function thCol(x,r,i,n){const[d,t]=thProg(x),ok=t&&d===t;
- return`<section class="a-theme cfg col" id="th-${r}_${i}" data-row="t|${r}|${i}">${TG(r,i,n)}<button class="a-thc" data-a="thx" data-r="${r}" data-t="${i}" aria-expanded="false"><span class="k">${i+1}</span><span class="f"><b>${esc(x.n)||'Thème '+(i+1)}</b><small>${esc(thLab(x).t)} · ${d}/${t} rempli${d>1?'es':'e'}</small><span class="pgb"><i style="width:${t?d/t*100:0}%"></i></span></span>${thSaved(r,i)?'':'<span class="unsv">À enregistrer</span>'}${ok?'<span class="okb">✓</span>':''}${CHEV(0)}</button></section>`}
+ return`<section class="a-theme cfg col" id="th-${r}_${i}" data-row="t|${r}|${i}">${TG(r,i,n)}<button class="a-thc" data-a="thx" data-r="${r}" data-t="${i}" aria-expanded="false"><span class="k">${i+1}</span><span class="f"><b>${esc(x.n)||'Thème '+(i+1)}${x.sx?' <em class="a-mys">Mystère</em>':''}</b><small>${esc(thLab(x).t)} · ${d}/${t} rempli${d>1?'es':'e'}</small><span class="pgb"><i style="width:${t?d/t*100:0}%"></i></span></span>${thSaved(r,i)?'':'<span class="unsv">À enregistrer</span>'}${ok?'<span class="okb">✓</span>':''}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></section>`}
 /* préparer un thème images : mode + photos avec leur réponse */
 const fldPrep=(x0,r,i,j,q)=>{const x=normTh(x0);return(x.ea?`<input class="in" data-k="q|${r}|${i}|${j}|a" placeholder="Artiste" value="${esc(q.a||'')}">`:'')+(x.et?`<input class="in" data-k="q|${r}|${i}|${j}|t" placeholder="Titre" value="${esc(q.t||'')}">`:'')+(x.eb?`<input class="in bn" data-k="q|${r}|${i}|${j}|b" placeholder="${esc(bLab(x))}" value="${esc(q.b||q.r||'')}">`:'')};
 /* texte libre : le vers (ou la question), puis la réponse ou les choix du QCM */
@@ -2255,7 +2318,7 @@ function gSheet(){if(!gsh)return'';const d=gsh.d,on=c=>c?'on':'',timed=isTimed(d
    if(d.eb)G.push(`<label class="g-grp"><span>Intitulé du bonus</span><input class="in" data-k="gbl" placeholder="Ex : Année, Artiste original, Film" value="${esc(d.bl||'')}"></label>`)}
   if(d.rep==='qcm')G.push(grp('Nombre de choix',2,[opt('nc',2,'2 réponses','',on(d.nc==2)),opt('nc',4,'4 réponses','',on(d.nc!=2))]));
   if(!timed)G.push(grp('Temps par question',3,QTS.map(v=>opt('qt',v,v?v+' s':'Aucun',v===30?'conseillé':'',on((d.qt??30)===v)))));
-  G.push(`<label class="g-grp"><span>Thème graphique</span><select class="in" data-k="gsk" aria-label="Thème graphique de ce thème">${skOpts(d.sk,'Comme la manche')}</select></label>`);
+  G.push(`<div class="g-grp"><span>Thème graphique</span>${skDrop('g',d.sk,'skset','gsk','Comme la manche')}</div>`);
   G.push(grp('Nom du thème',2,[opt('sx',0,'Visible','affiché aux équipes',on(!d.sx)),opt('sx',1,'Mystère','+'+BT+' pts à deviner',d.sx?'on y':'')]));
   body=`<div class="g-cur">${supIc(d.sup)}<span class="f"><b>${SUPS[d.sup][0]}</b><small>Touche ‹ pour changer de support</small></span></div>${G.join('')}<button class="btn blk y g-ok" data-a="gok">Valider</button>`}
  return`<div class="g-ov"><button class="g-bg" data-a="gclose" aria-label="Fermer le volet"></button><div class="g-sh" role="dialog" aria-label="Type de thème"><span class="g-hd"></span>
@@ -2340,6 +2403,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;co
  else if(k.startsWith('rsk|')){const r=k.split('|')[1];cfgI[r]=cfgI[r]||{n:'',sx:false};cfgI[r].sk=v;markDirty(r)}
  else if(k==='dzq'&&dzs){dzs.q=v;clearTimeout(dzs.tm);dzs.tm=setTimeout(dzSearch,1000)}
  else if(k.startsWith('bl|')){const[,r,i]=k.split('|');cfg[r][i].bl=v;markDirty(r,i)}});
+document.addEventListener('click',e=>{if(SKO&&!e.target.closest('.skd')){SKO='';render()}},true);
 document.addEventListener('click',async e=>{
  if(window.__noClick){window.__noClick=0;return} // fin d'un glisser d'onglet : pas de clic
  const b=e.target.closest('button[data-a]');if(!b)return;
@@ -2372,12 +2436,14 @@ document.addEventListener('click',async e=>{
  if(a==='delteam'){const id=b.dataset.id,tm0=teams.find(x=>x.id===id);if(confirm("Supprimer l'équipe "+(tm0?.name||'')+" ? Ses réponses et ses points seront effacés.")){await tcol().doc(id).delete();[mk,gk].forEach(o=>Object.keys(o).forEach(k=>{if(k.startsWith(sid+'|'+id+'|'))delete o[k]}));delete draft['tn|'+id]}}
  if(a==='exp'){exp[b.dataset.key]=b.dataset.sh!=='1';render()}
  if(a==='done'){const key=`${g.r}_${t}`;await flush(key);exp[key]=false;tcol().doc(me).set({done:{[key]:true}},{merge:true})}
- if(a==='newsess'){const n=(draft.nn||'').trim()||'Session '+new Date().toLocaleDateString('fr-FR');
-  const rounds={};[0,1,2,3].forEach(i=>rounds[i]=[blank(),blank(),blank()]);
-  const ref=fs.collection('bt_sessions').doc();await ref.set({name:n,title:(draft.nt||'').trim()||n,date:draft.nd||'',sk:draft.nsk||'s80',created:Date.now(),by:USER?.id||'',nr:3,rounds,rinfo:{},r:-1,th:{},rd:{}});
-  draft.nn=draft.nt=draft.nd='';draft.nf=0;view='sess';tab='prep';bind(ref.id);render()}
- if(a==='nsk'){draft.nsk=b.dataset.v;render()}
- if(a==='ssk'){gset({sk:b.dataset.v})}
+ if(a==='newsess'){const n=(draft.nt||draft.nn||'').trim()||'Soirée du '+new Date(draft.nd||Date.now()).toLocaleDateString('fr-FR'),NR=draft.nrd||3;
+  const rounds={};for(let i=0;i<=NR;i++)rounds[i]=[blank(),blank(),blank()];
+  const ref=fs.collection('bt_sessions').doc();await ref.set({name:n,title:(draft.nt||'').trim()||n,date:draft.nd||'',sk:draft.nsk||'s80',created:Date.now(),by:USER?.id||'',nr:NR,rounds,rinfo:{},r:-1,th:{},rd:{}});
+  draft.nn=draft.nt=draft.nd='';draft.nf=0;draft.nrd=0;pv='home';view='sess';tab='prep';bind(ref.id);render()}
+ if(a==='skdo'){SKO=SKO===b.dataset.v?'':b.dataset.v;render();return}
+ if(a==='skset'){const k=b.dataset.k,v=b.dataset.v;SKO='';if(k==='gsk'&&gsh)gsh.d.sk=v;else if(k.startsWith('rsk|')){const r=k.split('|')[1];cfgI[r]=cfgI[r]||{n:'',sx:false};cfgI[r].sk=v;markDirty(r)}render();return}
+ if(a==='nsk'){SKO='';draft.nsk=b.dataset.v;render()}
+ if(a==='ssk'){SKO='';render();gset({sk:b.dataset.v})}
  if(a==='undo'&&UNDO){const s0=UNDO.snap;UNDO=null;LV=null;await sdoc().update(s0);render()}
  if(a==='ytplay'){const k=b.dataset.k,yd=+b.dataset.yd||30,y=g.yt?.k===k?g.yt:null;{const m=k.match(/^(\d+_\d+)_(\d+)$/);if(m&&g.tq?.[m[1]]?.j!==+m[2]&&g.one?.[m[1]]){const[rr,ii]=m[1].split('_');if(+th(+rr)[+ii]?.qt)gset({tq:{[m[1]]:{j:+m[2],at:Date.now()}}})}}
   if(y?.st==='play')gset({yt:{k,st:'pause',pos:Math.min(yd,y.pos+(Date.now()-y.at)/1000),at:Date.now()}});else{let pos=y?.st==='pause'?y.pos:0;if(pos>=yd-.5)pos=0;gset({yt:{k,st:'play',pos,at:Date.now()}})}}
@@ -2393,6 +2459,7 @@ document.addEventListener('click',async e=>{
   L.forEach((l,j)=>{const m=l.split(/\s+[-–]\s+/),q=x.q[j]||(x.q[j]={a:'',t:''});const a2=x.ea&&x.et?m[0]:x.ea?l:'',t2=x.ea&&x.et?m.slice(1).join(' - ')||'':x.et?l:'';if((q.a||'')!==a2||(q.t||'')!==t2){delete q.dz;delete q.cv}q.a=a2;q.t=t2});pasteK=null;render()}
  if(a==='dzprev'){const q=cfg[r]?.[t]?.q?.[+b.dataset.j];if(!q?.dz)return;dzp.from='prep';const u=dzFresh(q.dz);if(u)dzPlay(q.dz,u);else dzGet(q.dz).then(v=>{dzPlay(q.dz,v);render()}).catch(e=>alert('Extrait indisponible : '+(e.message||e)));render()}
  if(a==='nfo'){draft.nf=!draft.nf;render()}
+ if(a==='nrd'){draft.nrd=+b.dataset.v;render()}
  if(a==='arcx'){arcOpen=!arcOpen;arcPg=0;render()}
  if(a==='arcp'){arcPg=Math.max(0,+b.dataset.v);render()}
  if(a==='sdup'){const src=sessions.find(x=>x.id===b.dataset.id);if(!src)return;b.disabled=true;b.classList.add('busy');
@@ -2401,7 +2468,7 @@ document.addEventListener('click',async e=>{
    await ref.set({...o,name:(src.name||'Session')+' (copie)',date:'',created:Date.now(),by:USER?.id||'',r:-1,th:{},rd:{}});
    const im=await fs.collection('bt_sessions').doc(src.id).collection('imgs').get();for(const d of im.docs)await ref.collection('imgs').doc(d.id).set(d.data());
    view='sess';tab='prep';draft={};bind(ref.id);render()}catch(e){alert('Duplication impossible : '+(e.message||e))}b.disabled=false;b.classList.remove('busy')}
- if(a==='opens'){view='sess';tab='prep';draft={};bind(b.dataset.id);render()}
+ if(a==='opens'){view='sess';tab='prep';pv='home';draft={};bind(b.dataset.id);render()}
  if(a==='back'){try{localStorage.removeItem('bt_last')}catch(e){}view='list';bind(null);render()}
  if(a==='install'&&BIP){BIP.prompt();const c=await BIP.userChoice.catch(()=>({}));if(c.outcome==='accepted')window.__inst=1;BIP=null;render()}
  if(a==='sndopt'){await gset({snd:!g.snd});if(!g.snd)gset({np:FV.delete()})}
@@ -2440,16 +2507,18 @@ document.addEventListener('click',async e=>{
    const fx=normTh(th(+rr)[+ii]).fx,u=dzFresh(q.dz);if(u&&(fx!=='rev'||RVC[u]))dzPlay(q.dz,u,fx);else{dzp.err=fx==='rev'?'Préparation de l\'extrait à l\'envers…':'Chargement de l\'extrait…';render();dzGet(q.dz).then(v=>fxSrc(v,fx).then(()=>v)).then(v=>{dzp.err='';dzPlay(q.dz,v,fx);render()}).catch(e=>{dzp.err=e.message;render()})}render()}
  if(a==='mvq'){const q=cfg[r][t].q,j=+b.dataset.j,k=j+(+b.dataset.d);if(k<0||k>=q.length||g.rd?.[r])return;[q[j],q[k]]=[q[k],q[j]];render()}
  if(a==='mvth'){const T=cfg[r],k=t+(+b.dataset.d);if(k<0||k>=T.length||g.rd?.[r])return;[T[t],T[k]]=[T[k],T[t]];if(openTh===r+'_'+t)openTh=r+'_'+k;else if(openTh===r+'_'+k)openTh=r+'_'+t;render()}
- if(a==='thx'){const k=r+'_'+t;openTh=openTh===k?'':k;render();if(openTh)setTimeout(()=>document.getElementById('th-'+k)?.scrollIntoView({behavior:'smooth',block:'start'}),60)}
- if(a==='thn'){let rr=r,ii=t+1;if(ii>=(cfg[rr]||[]).length){rr++;ii=0}
-  if(rr>cfgNR){openTh='';render();window.scrollTo({top:0,behavior:'smooth'})}else{prepR=rr;openTh=rr+'_'+ii;render();setTimeout(()=>document.getElementById('th-'+openTh)?.scrollIntoView({behavior:'smooth',block:'start'}),60)}}
+ if(a==='thx'){prepR=r;openTh=r+'_'+t;goDeeper('theme')}
+ if(a==='pgo'){prepR=+b.dataset.v;if(pv==='home')goDeeper('round');else{pv='round';render();window.scrollTo(0,0)}return}
+ if(a==='pup'){goUp();return}
+ if(a==='thp'){openTh=r+'_'+(t-1);render();window.scrollTo(0,0);return}
+ if(a==='thn'){openTh=r+'_'+Math.min((cfg[r]||[]).length-1,t+1);render();window.scrollTo(0,0);return}
  if(a==='prr'){prepR=+b.dataset.v;const T=cfg[prepR]||[];let k=T.findIndex(x=>{const[d,tt]=thProg(x);return d<tt});openTh=prepR+'_'+(k<0?0:k);render();window.scrollTo(0,0)}
  if(a==='addq'){const q=cfg[r][t].q;if(q.length<QMAX)q.push({a:'',t:'',b:'',r:'',im:''});render()}
  if(a==='rmq'){const q=cfg[r][t].q,j=+b.dataset.j;if(q.length>1&&confirm(`Supprimer la question ${j+1} de ce thème ?`)){q.splice(j,1);render()}}
- if(a==='addrd'&&!started()){const F=cfgNR;cfg[F+1]=cfg[F]||[blank(),blank(),blank()];cfgI[F+1]=cfgI[F]||{};cfg[F]=[blank(),blank(),blank()];cfgI[F]={};cfgNR++;prepR=F;openTh=F+'_0';render()}
- if(a==='rmrd'&&!started()&&cfgNR>1&&confirm(`Supprimer la Manche ${r+1} et tous ses thèmes ? (n'oublie pas d'enregistrer ensuite)`)){for(let k=r;k<cfgNR;k++){cfg[k]=cfg[k+1];cfgI[k]=cfgI[k+1]||{}}delete cfg[cfgNR];delete cfgI[cfgNR];cfgNR--;prepR=Math.min(r,cfgNR);openTh=null;render()}
- if(a==='addth'){(cfg[r]=cfg[r]||[]).push(blank());openTh=r+'_'+(cfg[r].length-1);render()}
- if(a==='rmth'&&confirm('Supprimer ce thème ?')){cfg[r].splice(t,1);render()}
+ if(a==='addrd'&&!started()){const F=cfgNR;cfg[F+1]=cfg[F]||[blank(),blank(),blank()];cfgI[F+1]=cfgI[F]||{};cfg[F]=[blank(),blank(),blank()];cfgI[F]={};cfgNR++;prepR=F;openTh=F+'_0';goDeeper('round')}
+ if(a==='rmrd'&&!started()&&cfgNR>1&&confirm(`Supprimer la Manche ${r+1} et tous ses thèmes ? (n'oublie pas d'enregistrer ensuite)`)){for(let k=r;k<cfgNR;k++){cfg[k]=cfg[k+1];cfgI[k]=cfgI[k+1]||{}}delete cfg[cfgNR];delete cfgI[cfgNR];cfgNR--;prepR=Math.min(r,cfgNR);openTh=null;goUp()}
+ if(a==='addth'){(cfg[r]=cfg[r]||[]).push(blank());prepR=r;openTh=r+'_'+(cfg[r].length-1);goDeeper('theme')}
+ if(a==='rmth'&&confirm('Supprimer ce thème ?')){cfg[r].splice(t,1);if(pv==='theme'){pv='round';history.back()}render()}
  if(a==='savecfg'||a==='svth'){b.disabled=true;b.classList.add('busy');try{await sdoc().update({rounds:cfg,rinfo:cfgI,nr:cfgNR})}catch(e){alert('Enregistrement impossible : '+(e.message||e))}b.disabled=false;b.classList.remove('busy');render()}
  if(a==='launch')undoSnap(r===FI()?'Finale ouverte':'Manche '+(r+1)+' ouverte');
  if(a==='launch')topNext=1,lvHide=0,gset(r===FI()?{r,rd:{[r]:'open'},fz:place(FI()-1).filter(x=>x.pos<=2).map(x=>x.id)}:{r,rd:{[r]:'open'}});
