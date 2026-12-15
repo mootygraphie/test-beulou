@@ -1713,7 +1713,7 @@ function tvScreen(){document.body.classList.add('tvm');if(!WL||WL.released)wake(
  else if(st==='open'){const ct=g.ct?.[r];
   if(g.cd?.[r])m=`<div class="tv-cd"><small>Fin de la manche dans</small><b class="cdn">${Math.ceil(cdLeft(r)??30)}</b><span>Finissez de répondre et pensez à cocher votre « x2 »</span></div>`;
   else if(ct==null)m=big(RN,esc(pubRn(I,r)),'Le premier thème arrive');
-  else if(g.th?.[`${r}_${ct}`]==='closed'){const x=th(r)[ct],nx=th(r)[ct+1];top+=`<span>${RN} · Thème ${ct+1} terminé</span>`;m=`<div class="tv-big tv-trans"><small>Thème ${ct+1} terminé</small><h1>${esc(pubTn(x,ct))}</h1><p>${nx?`Prochain thème : <b>${esc(pubTn(nx,ct+1))}</b>`:'Fin de la manche dans un instant'}</p></div>`}
+  else if(g.th?.[`${r}_${ct}`]==='closed'){const x=th(r)[ct],nx=th(r)[ct+1];top+=`<span>${RN}${nx?' · Prochain thème':''}</span>`;m=nx?`<div class="tv-big tv-trans"><small>Prochain thème · Thème ${ct+2} sur ${th(r).length}</small><h1>${esc(pubTn(nx,ct+1))}</h1><p>${nx.sx?'Devinez le nom du thème : +'+BT+' pts':'Préparez-vous'}</p></div>`:big(RN,'Fin de la manche','Placez votre x2, la clôture arrive')}
   else if(tvIntro(`${r}_${ct}`)){const x=th(r)[ct];top+=`<span>${RN} · Thème ${ct+1}</span>`;m=`<div class="tv-big tv-trans tvo"><small>${RN} · Thème ${ct+1} sur ${th(r).length}</small><h1>${esc(pubTn(x,ct))}</h1><p>${x.sx?'Devinez le nom du thème : +'+BT+' pts':'C\'est parti'}</p></div>`}
   else{const x=th(r)[ct],key=`${r}_${ct}`,N=x.q.length,j=Math.max(0,Math.min(N-1,g.cs?.[key]??0)),q=x.q[j],L=rcvOf(r,x,key,j);
    if(!isPrg(x))ring=qtRing(x,key,j);
