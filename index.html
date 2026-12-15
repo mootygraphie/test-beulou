@@ -1462,8 +1462,13 @@ else bind(Q.get('s'));
 
 let topNext=0;
 /* décors animés des thèmes Disco, Plateau télé, Radio et Festival : un calque fixe derrière le contenu */
-let SKD='',TSIG='',SYR=0;const REVK={};
-function restoreScroll(){if(SYR||ADMIN||TVM||!me)return;SYR=1;try{const y=+sessionStorage.getItem('bt_sy_'+sid);if(y)setTimeout(()=>scrollTo(0,y),60)}catch(x){}}
+let SKD='',TSIG='',SYR=0,JOINP=null;const REVK={};
+/* au retour sur la page : on renvoie ce qui était écrit mais pas encore parti */
+function syncDrafts(){const t=teams.find(x=>x.id===me);if(!t)return;const keys=new Set();
+ for(const k in draft){const m=k.match(/^a\|([^|]+)\|(\d+)$/);if(m&&(t.answers?.[m[1]]?.[+m[2]]??'')!==draft[k])keys.add(m[1]);
+  const gm=k.match(/^g\|(.+)$/);if(gm&&(t.guess?.[gm[1]]??'')!==draft[k])tcol().doc(me).set({guess:{[gm[1]]:draft[k]}},{merge:true})}
+ keys.forEach(key=>{if(g?.th?.[key]==='open')flush(key)})}
+function restoreScroll(){if(SYR||ADMIN||TVM||!me)return;SYR=1;syncDrafts();try{const y=+sessionStorage.getItem('bt_sy_'+sid);if(y)setTimeout(()=>scrollTo(0,y),60)}catch(x){}}
 function curSk(){if(!g)return's80';const r=g.r;if(r>=0&&!g.over){const ct=g.ct?.[r],x=ct!=null?th(r)[ct]:null;return x?.sk||g.rinfo?.[r]?.sk||g.sk||'s80'}return g.sk||'s80'}
 function skDeco(sk){const tv=TVM,key=sk+(tv?'|tv':'|p');if(key===SKD)return;SKD=key;
  let el=document.getElementById('skdeco');if(!el){el=document.createElement('div');el.id='skdeco';el.setAttribute('aria-hidden','true');document.body.prepend(el)}
@@ -1669,6 +1674,11 @@ function team(){
  if(!me)return GB+BRAND(true)+T+FR(`<h3>Ton équipe</h3><label>Nom d'équipe</label><input class="in" data-k="nm" maxlength="28" placeholder="Les Chanteurs du Dimanche" value="${esc(draft.nm||'')}">${g.snd?sndBox():''}<button class="btn blk y" data-a="join" ${g.snd&&!SOK?'disabled':''}>C'est parti</button>${g.snd&&!SOK?'<p class="hint" style="margin:10px 0 0">Active le son pour rejoindre la partie.</p>':''}`)+(teams.length?FR(`<h3>Ton équipe existe déjà ?</h3><p class="mut" style="margin:0 0 12px">Touche son nom pour la retrouver, avec toutes ses réponses et ses points.</p><div class="rj">${[...teams].sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(x=>`<button class="rj-b" data-a="rejoin" data-id="${x.id}"><b>${esc(x.name||'Équipe')}</b><span>C'est nous</span></button>`).join('')}</div>`):'');
  const t=teams.find(x=>x.id===me);
  if(g.snd&&!SOK&&t)return GB+BRAND(true)+T+FR(`<h3>Active le son</h3><p class="mut" style="margin:0 0 14px">Cette partie se joue avec le son sur les téléphones : les extraits seront joués ici.</p>${sndBox()}`);
+ if(!t&&JOINP&&JOINP.id===me){/* équipe en cours de création : on attend, et on renvoie la création si le réseau traîne */
+  if(Date.now()-JOINP.at>6000&&!JOINP.retry){JOINP.retry=1;tcol().doc(me).set({name:JOINP.name,answers:{},done:{},x2:{},guess:{}},{merge:true}).catch(()=>{})}
+  clearTimeout(JOINP.tm);JOINP.tm=setTimeout(render,1200);
+  return GB+BRAND(true)+GC('On crée ton équipe…',Date.now()-JOINP.at>6000?'Ça prend un peu de temps : garde la page ouverte':'Une seconde')}
+ if(t&&JOINP&&JOINP.id===me){clearTimeout(JOINP.tm);JOINP=null}
  if(!t){if(!tready)return GB+BRAND(true)+GC('Chargement','Une seconde');return GD+BRAND(true)+T+FR(`<h3>Équipe introuvable</h3><p class="mut">La partie a été réinitialisée.</p><button class="btn blk" data-a="leave">Rejoindre à nouveau</button>`)}
  const v=vr(),tot=sum(v.map(r=>score(t,r)))+tbp(t),pos=v.length?place(v[v.length-1]).find(x=>x.id===me)?.pos:null;
  const pend=g.rd?.[FI()]==='validated'&&!fin(),showPos=pos&&(g.r<0||g.rd?.[g.r]==='validated')&&!pend;
@@ -2353,7 +2363,7 @@ document.addEventListener('click',async e=>{
  if(a==='rvwx'){rvw=null;render();window.scrollTo(0,0)}
  if(a==='tab'){tab=b.dataset.v;render();window.scrollTo(0,0)}
  if(a==='sndon'){AU.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=AU.play();SOK=true;lastNp=null;wake();render();if(p&&p.then)p.then(()=>{AU.pause();sndSync()}).catch(()=>{sndSync()})}
- if(a==='join'){const n=(draft.nm||'').trim();if(!n)return;if(g.snd&&!SOK)return;const nid='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);setMe(nid);await tcol().doc(nid).set({name:n,answers:{},done:{},x2:{},guess:{}})}
+ if(a==='join'){const n=(draft.nm||'').trim();if(!n)return;if(g.snd&&!SOK)return;const nid='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);JOINP={id:nid,name:n,at:Date.now()};setMe(nid);render();await tcol().doc(nid).set({name:n,answers:{},done:{},x2:{},guess:{}})}
  if(a==='leave'){setMe(null);render()}
  if(a==='revth'){REVK[b.dataset.key]=1;render();return}
  if(a==='rejoin'){const id=b.dataset.id;if(!teams.some(x=>x.id===id))return;setMe(id);navigator.vibrate?.(30);render();window.scrollTo(0,0)}
