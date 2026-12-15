@@ -1682,7 +1682,7 @@ function tvScreen(){document.body.classList.add('tvm');if(!WL||WL.released)wake(
  if(fin())m=tvStats(g.fs||0);
  else if(g.tb&&!fin())m=`<div class="tv-tb">${tbLive()}</div>`;
  else if(r<0){top='';if(!QRT)loadQR().then(()=>{const q=qrcode(0,'M');q.addData(url);q.make();QRT=q.createSvgTag({cellSize:8,margin:2,scalable:true,alt:'QR code pour rejoindre'});render()}).catch(()=>{});
-  m=`<div class="tv-qrm"><div class="a-strip"></div><div class="tv-qrm-b"><div class="tv-qrm-l"><img src="logo.png" alt="Beulou Test" onerror="this.outerHTML='<span class=qrm-t>BEULOU TEST</span>'"><h1>${esc(g.title||g.name||'Beulou Test')}</h1><p>Scannez pour rejoindre la partie</p><span class="tv-url">${esc(url.replace(/^https?:\/\//,''))}</span></div><div class="tv-qrm-c">${QRT||'<span class="tv-qrl">QR code…</span>'}</div></div></div>`}
+  m=`<div class="tv-qrm"><div class="a-strip"></div><div class="tv-qrm-b"><div class="tv-qrm-l"><img src="logo.png" alt="Beulou Test" onerror="this.outerHTML='<span class=qrm-t>BEULOU TEST</span>'"><h1>${esc(g.title||g.name||'Beulou Test')}</h1><p>Scannez pour rejoindre la partie</p></div><div class="tv-qrm-c">${QRT||'<span class="tv-qrl">QR code…</span>'}</div></div></div>`}
  else if(st==='open'){const ct=g.ct?.[r];
   if(g.cd?.[r])m=`<div class="tv-cd"><small>Fin de la manche dans</small><b class="cdn">${Math.ceil(cdLeft(r)??30)}</b><span>Finissez de répondre et pensez à cocher votre « x2 »</span></div>`;
   else if(ct==null)m=big(RN,esc(pubRn(I,r)),'Le premier thème arrive');
@@ -1712,7 +1712,7 @@ function team(){
  const t=teams.find(x=>x.id===me);
  if(g.snd&&!SOK&&t)return GB+BRAND(true)+T+FR(`<h3>Active le son</h3><p class="mut" style="margin:0 0 14px">Cette partie se joue avec le son sur les téléphones : les extraits seront joués ici.</p>${sndBox()}`);
  if(!t&&JOINP&&JOINP.id===me){/* équipe en cours de création : on attend, et on renvoie la création si le réseau traîne */
-  if(Date.now()-JOINP.at>6000&&!JOINP.retry){JOINP.retry=1;tcol().doc(me).set({name:JOINP.name,answers:{},done:{},x2:{},guess:{}},{merge:true}).catch(()=>{})}
+  if(Date.now()-JOINP.at>6000&&!JOINP.retry){JOINP.retry=1;tcol().doc(me).set({name:JOINP.name},{merge:true}).catch(()=>{})}
   clearTimeout(JOINP.tm);JOINP.tm=setTimeout(render,1200);
   return GB+BRAND(true)+GC('On crée ton équipe…',Date.now()-JOINP.at>6000?'Ça prend un peu de temps : garde la page ouverte':'Une seconde')}
  if(t&&JOINP&&JOINP.id===me){clearTimeout(JOINP.tm);JOINP=null}
@@ -2554,6 +2554,7 @@ document.addEventListener('click',async e=>{
   (r===FI()?teams.filter(x=>inFinal(x.id)):teams).forEach(tt=>{const o={marks:{},gok:{}};
    th(r).forEach((x,i)=>{const key=`${r}_${i}`;o.marks[key]=getMk(tt,key,x);if(x.sx)o.gok[key]=getGk(tt,key,x.n)});
    if(I.sx)o.gok['R'+r]=getGk(tt,'R'+r,I.n);
+   if(!Object.keys(o.gok).length)delete o.gok; // une map vide avec merge écraserait les bonus mystère des autres manches
    bt.set(tcol().doc(tt.id),o,{merge:true})});
   await bt.commit();await gset({rd:{[r]:'validated'}});
   if(r===FI()&&!g.tb){const T=teams.filter(x=>inFinal(x.id)).map(t=>({n:t.name,sc:sum(RIDX().slice(0,FI()).filter(k=>g.rd?.[k]==='validated').map(k=>score(t,k)))+fScore(t)}));
