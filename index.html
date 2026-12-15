@@ -1194,6 +1194,7 @@ body.sk-school .rj-b{border-color:rgba(28,37,82,.25);background:#fff}
 /* ---------- téléphones allégés : décors et effets en boucle figés ; chrono, pochette floutée et apparition des images gardés ---------- */
 body:not(.tvm) .st.fun,body:not(.tvm) .gm h2,body:not(.tvm) .gm p::after,body:not(.tvm) .gbg b,body:not(.tvm) .gbg .nz,body:not(.tvm) .gbg::before,body:not(.tvm) .brand img,body:not(.tvm) .tbl-h,body:not(.tvm) .pd .cr,body:not(.tvm) .pd .medal,body:not(.tvm) .tnum.sx,body:not(.tvm) #skdeco,body:not(.tvm) #skdeco *,body:not(.tvm) #skdeco *::before,body:not(.tvm) #skdeco *::after{animation:none!important}
 body:not(.tvm) .qtc-t i{transition:transform .25s linear}
+.oq-rvb{margin:0}
 </style></head>
 <body><div id="app">Chargement...</div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1461,7 +1462,7 @@ else bind(Q.get('s'));
 
 let topNext=0;
 /* décors animés des thèmes Disco, Plateau télé, Radio et Festival : un calque fixe derrière le contenu */
-let SKD='',TSIG='',SYR=0;
+let SKD='',TSIG='',SYR=0;const REVK={};
 function restoreScroll(){if(SYR||ADMIN||TVM||!me)return;SYR=1;try{const y=+sessionStorage.getItem('bt_sy_'+sid);if(y)setTimeout(()=>scrollTo(0,y),60)}catch(x){}}
 function curSk(){if(!g)return's80';const r=g.r;if(r>=0&&!g.over){const ct=g.ct?.[r],x=ct!=null?th(r)[ct]:null;return x?.sk||g.rinfo?.[r]?.sk||g.sk||'s80'}return g.sk||'s80'}
 function skDeco(sk){const tv=TVM,key=sk+(tv?'|tv':'|p');if(key===SKD)return;SKD=key;
@@ -1503,9 +1504,18 @@ function morphNode(a,b){
  if(a.nodeName==='TEXTAREA'){if(!foc&&a.value!==b.value)a.value=b.value;return}
  morphKids(a,b);
  if(a.nodeName==='SELECT'&&!foc){const o=b.querySelector('option[selected]');const v=o?o.value:(a.options[0]?.value??'');if(a.value!==v)a.value=v}}
-function morphKids(a,b){const A=[...a.childNodes],B=[...b.childNodes];
- for(let i=0;i<B.length;i++){if(i<A.length)morphNode(A[i],B[i]);else a.appendChild(B[i])}
- for(let i=B.length;i<A.length;i++)A[i].remove()}
+/* chaque élément est reconnu (type + identifiant, case, ligne ou classe) : un bandeau qui apparaît plus haut
+   s'insère sans décaler ni remplacer la suite, donc la case où l'on tape reste en place */
+const mkey=n=>n.nodeType!==1?'#'+n.nodeType:n.nodeName+'|'+(n.id||n.getAttribute('data-k')||n.getAttribute('data-key')||n.getAttribute('data-row')||(n.getAttribute('class')||'').split(' ')[0]);
+function morphKids(a,b){const B=[...b.childNodes];let cur=a.firstChild;
+ for(const nb of B){
+  if(!cur){a.appendChild(nb);continue}
+  const kb=mkey(nb);
+  if(mkey(cur)===kb){const nx=cur.nextSibling;morphNode(cur,nb);cur=nx;continue}
+  let f=cur.nextSibling,k=0;while(f&&k<8&&mkey(f)!==kb){f=f.nextSibling;k++}
+  if(f&&mkey(f)===kb){while(cur!==f){const nx=cur.nextSibling;cur.remove();cur=nx}const nx=cur.nextSibling;morphNode(cur,nb);cur=nx;continue}
+  a.insertBefore(nb,cur)}
+ while(cur){const nx=cur.nextSibling;cur.remove();cur=nx}}
 function morphApp(h){const t=document.createElement('div');t.innerHTML=h;if(!app.firstChild){app.innerHTML=h;return}morphKids(app,t)}
 function render(){
  if(drg)return; // pas de rendu pendant un glisser-déplacer
@@ -1988,7 +1998,7 @@ let QTV={},QTR='';
 function onePlay(t,x,key,i,r){const N=x.q.length,j=Math.max(0,Math.min(N-1,g.cs?.[key]??0));
  if(g.ct?.[r]!==i)return`<div class="oq-end"><b>Thème terminé</b><span>Tu pourras revoir tes réponses à la fin de la manche.</span></div>`;
  const T=qtOf(x,key,j),over=qtOver(x,key,j);
- if(j===N-1&&(!T||over))return null; // fin du thème : on rouvre toute la liste
+ if(j===N-1&&((T&&over)||(!T&&REVK[key])))return null; // fin du thème : on rouvre toute la liste (chrono à zéro, ou relecture demandée)
  const q=x.q[j],Q=x.qm==='qcm';
  let m='';
  if(x.ty==='img')m=`<button class="oq-img" data-a="zoom" data-id="${q.im||''}" aria-label="Agrandir l'image">${pic(q.im,'full')}</button>`;
@@ -1996,7 +2006,7 @@ function onePlay(t,x,key,i,r){const N=x.q.length,j=Math.max(0,Math.min(N-1,g.cs?
  let a=Q?qchoice(t,x,key,j,over?'closed':'open',false):x.ty==='txt'?(()=>{const kk=`a|${key}|${j}`;return`<input class="in" data-k="${kk}" autocomplete="off" enterkeyhint="done" placeholder="${x.tm==='lyr'?'La suite…':'Ta réponse'}" value="${esc(draft[kk]??t.answers?.[key]?.[j]??'')}">`})():fldIn(t,x,key,j);
  return`<div class="oq ${over?'lk':''}"><div class="oq-h"><b>Question ${j+1} <small>/ ${N}</small></b><div class="oq-d" aria-hidden="true">${x.q.map((_,k)=>`<i class="${k<j?'ps':k===j?'cu':''}"></i>`).join('')}</div></div>
   ${qtBar(x,key,j)}${m}<fieldset class="oq-a" ${over?'disabled':''}>${a}</fieldset>
-  ${over?'<p class="oq-lk">Temps écoulé. Tu pourras revoir ta réponse à la fin du thème.</p>':`<p class="bnh">${j?'Les questions passées se rouvrent à la fin du thème.':'Réponds avant la fin du chrono.'}</p>`}</div>`}
+  ${over?'<p class="oq-lk">Temps écoulé. Tu pourras revoir ta réponse à la fin du thème.</p>':!T&&j===N-1&&N>1?`<button class="btn gh blk oq-rvb" data-a="revth" data-key="${key}">Revoir les réponses du thème</button>`:`<p class="bnh">${j?'Les questions passées se rouvrent à la fin du thème.':T?'Réponds avant la fin du chrono.':'Réponds à la question.'}</p>`}</div>`}
 function answered(t,x,key,j){if(x.qm==='bz')return t.bzz?.[key]?.[j]!=null;if(x.ty==='img'&&isPrg(x))return!!t.lk?.[key]?.[j];if(x.qm==='qcm')return!!(t.qa?.[key]?.[j]||[]).length;return!!ansOf(t,key,j)}
 function rcvOf(r,x,key,j){const TM=r===FI()?teams.filter(t=>inFinal(t.id)):teams;return TM.map(t=>({t,ok:answered(t,x,key,j)}))}
 function rcvBar(r,x,key,j){const L=rcvOf(r,x,key,j),n=L.filter(z=>z.ok).length;return`<div class="lv-rcv"><b>${n}/${L.length}</b><span>réponses reçues</span><span class="lv-rcd">${L.map(z=>`<i class="${z.ok?'ok':''}" title="${esc(z.t.name)}">${esc((z.t.name||'?').replace(/^(les?|la|team)\s+/i,'').slice(0,2).toUpperCase())}</i>`).join('')}</span></div>`}
@@ -2345,6 +2355,7 @@ document.addEventListener('click',async e=>{
  if(a==='sndon'){AU.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=AU.play();SOK=true;lastNp=null;wake();render();if(p&&p.then)p.then(()=>{AU.pause();sndSync()}).catch(()=>{sndSync()})}
  if(a==='join'){const n=(draft.nm||'').trim();if(!n)return;if(g.snd&&!SOK)return;const nid='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);setMe(nid);await tcol().doc(nid).set({name:n,answers:{},done:{},x2:{},guess:{}})}
  if(a==='leave'){setMe(null);render()}
+ if(a==='revth'){REVK[b.dataset.key]=1;render();return}
  if(a==='rejoin'){const id=b.dataset.id;if(!teams.some(x=>x.id===id))return;setMe(id);navigator.vibrate?.(30);render();window.scrollTo(0,0)}
  if(a==='x2')tcol().doc(me).set({x2:{[g.r]:b.dataset.v?null:t}},{merge:true});
  if(a==='rename'){const id=b.dataset.id,k='tn|'+id,tm0=teams.find(x=>x.id===id),n=(draft[k]??tm0?.name??'').trim();if(!n)return;await tcol().doc(id).update({name:n});delete draft[k];b.textContent='Renommée'}
