@@ -81,18 +81,18 @@ const CH=[
  'Pour quitter : le bouton <b>de sortie</b> en haut à droite de la liste des sessions.'],
  tip:'Tu peux installer l\'app sur ton téléphone : la carte « Installer l\'appli » sur la liste des sessions explique comment.',img:['connexion']},
 {t:'Créer une session',l:'Une session, c\'est une soirée blind test.',s:[
- 'Touche <em>+ Nouvelle session</em>.',
- 'Donne un <b>nom</b> (pour toi), un <b>titre</b> (vu par les équipes) et la <b>date</b>.',
- 'Choisis le <b>thème graphique</b> que verront les joueurs : TV Glitch, Années 90, Sombre, Soul, Scolaire, Disco, Plateau télé, Radio, Festival, Cinéma, Sport, Art, Chalet de Noël, Feu d\'artifice ou Violet.',
+ 'Touche <em>+ Nouvelle soirée</em>.',
+ 'Donne un <b>nom</b> (celui que voient les équipes), la <b>date</b> et le <b>nombre de manches</b> (la finale s\'ajoute toute seule).',
+ 'Choisis le <b>thème graphique</b> que verront les joueurs : TV Glitch, Années 90, Sombre, Soul, Scolaire, Disco, Plateau télé, Radio, Festival, Cinéma, Sport, Art, Chalet de Noël, Feu d\'artifice ou Violet. Fais défiler les vignettes sur le côté.',
  'Tu peux aussi le changer pour <b>une manche</b> (sous son nom, dans Préparer) ou pour <b>un thème</b> (dans son réglage). Par défaut, c\'est celui de la soirée partout.',
- 'Touche <em>Créer la session</em>.'],
+ 'Touche <em>Créer la soirée</em> : tu arrives directement dans Préparer.'],
  tip:'Tu ne vois que <b>tes</b> sessions : chaque compte a sa propre liste. La plus récente est en haut. Le champ de recherche trouve aussi les sessions archivées. Le bouton copie <b>duplique</b> une session (avec ses questions, sans la date).',img:['sessions','nouvelle-session']},
 {t:'Archives',l:'Une session dont la date est passée part toute seule dans les archives.',s:[
  'Les archives sont dans le volet grisé <b>Archives</b>, en bas de la liste.',
  'Elles s\'affichent 5 par page.',
  'Une session archivée est <b>en lecture seule</b> : pour la réutiliser, duplique-la.'],img:[]},
-{t:'Régler et partager',l:'En haut de « Préparer ».',s:[
- 'Touche <em>Réglages</em> pour modifier le nom, le titre ou la date, puis touche <em>Enregistrer</em>. Le thème graphique et le son sur les téléphones changent dès que tu les touches.',
+{t:'Régler et partager',l:'En haut de « Préparer », sur l\'écran de la soirée.',s:[
+ 'Touche <em>Réglages</em> pour modifier le nom, le titre affiché aux équipes ou la date, puis touche <em>Enregistrer</em>. Le thème graphique et le son sur les téléphones changent dès que tu les touches.',
  'Case <b>Joueurs</b> : <em>Tester</em> (voir la page joueur), <em>Partager</em> (envoyer le lien par message, WhatsApp…), <em>QR code</em> (à montrer à la salle).',
  'Case <b>Projection</b> : <em>Partager</em> ou <em>Ouvrir</em> le lien de l\'écran projection.'],img:['preparer']},
 {t:'Les types de questions',l:'Pour chaque thème, tu fais 3 choix : le support, l\'affichage et la façon de répondre. Touche la ligne sous le nom du thème.',ul:1,s:[
@@ -119,9 +119,11 @@ const CH=[
  'Aux corrections, les propositions proches du bon nom sont déjà cochées. Touche le bouton <b>+30</b> (ou <b>+60</b>) pour cocher ou décocher.',
  'Après la validation, les équipes découvrent le nom et voient « Trouvé » ou « Raté ».'],
  tip:'Le <b>x2</b> double tout le thème, bonus du thème mystère compris. Exemple : 8 pts de questions + 30 pts de nom trouvé = 38 pts, avec le x2 : 76 pts. Le nom d\'une manche mystère (+60) n\'est pas doublé.',img:[]},
-{t:'Préparer les questions',l:'Une soirée = des manches, une manche = des thèmes, un thème = des questions.',s:[
- 'Choisis la manche avec les onglets <b>1, 2, 3, F</b> (F = finale). <b>+</b> ajoute une manche.',
- 'Ouvre un thème et choisis son <b>genre</b> : blind test, QCM, images, carrousel, image progressive, images QCM ou clip vidéo.',
+{t:'Préparer les questions',l:'Une soirée = des manches, une manche = des thèmes, un thème = des questions. Chacun a son écran.',s:[
+ '<b>La soirée</b> : la liste des manches avec leur état (Prête, À compléter). Touche une manche pour l\'ouvrir. <em>+ Ajouter une manche</em> en ajoute une avant la finale.',
+ '<b>La manche</b> : son nom, son nom mystère, son thème graphique, puis ses thèmes. Touche un thème pour l\'ouvrir, ou <em>+ Ajouter un thème</em>.',
+ '<b>Le thème</b> : son nom, son type (touche la ligne sous le nom), puis ses questions. En bas, <em>Thème suivant</em> passe au suivant.',
+ 'Pour revenir en arrière : la flèche <b>‹</b> en haut, ou le bouton retour du téléphone.',
  'Remplis les questions. Pour un blind test, la <b>loupe</b> cherche l\'extrait sur Deezer et le bouton <b>lecture</b> te le fait écouter.',
  'Gagne du temps avec <em>Coller une liste</em> : une ligne « Artiste - Titre » par chanson.',
  'Clip vidéo : colle le <b>lien YouTube</b>, règle le <b>début</b> (ex. 0:45) et la <b>durée</b>, puis <em>Aperçu</em>.'],
