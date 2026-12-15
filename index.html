@@ -494,6 +494,7 @@ body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:g
 .a-sum{padding:12px 18px;background:rgba(0,0,0,.25);display:flex;flex-wrap:wrap;gap:8px;font:600 12px Poppins}.a-sum span{background:rgba(255,255,255,.08);border-radius:999px;padding:5px 12px}.a-sum b{color:var(--y)}
 .a-sec{border:1.5px dashed var(--y);border-radius:14px;padding:12px;margin:0 0 6px;background:rgba(255,230,0,.06)}
 .a-sec>.a-qh{border-left-color:var(--y)}
+@media (max-width:380px){.a-qh{flex-direction:column;align-items:flex-start;gap:4px}.sl-t{padding:0 10px 0 70px}.sl-t b{font-size:13px;letter-spacing:0;white-space:nowrap}.sl-t small{font-size:10px}}
 .a-bar{position:sticky;bottom:12px;z-index:9;margin-top:10px}.a-bar.done{position:static!important}
 .a-bar .btn{box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .a-tcfg{border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px;background:rgba(0,0,0,.18)}
@@ -709,7 +710,7 @@ body.tvm #app{max-width:none;padding:0}
 .tv-join{display:flex;align-items:center;gap:5cqi}.tv-qr{display:flex;flex-direction:column;align-items:center;gap:1cqi;font:700 1.6cqi var(--fb)}.tv-qr svg{width:20cqi;height:20cqi;background:#fff;border-radius:1cqi}
 .tv-eq{display:flex;gap:.8cqi;align-items:flex-end;height:8cqi}.tv-eq i{width:1.3cqi;height:1.5cqi;border-radius:.4cqi;background:var(--g)}
 .tv-eq.on i{animation:tveq .9s ease-in-out infinite}.tv-eq.on i:nth-child(2n){animation-delay:-.3s}.tv-eq.on i:nth-child(3n){animation-delay:-.6s}@keyframes tveq{50%{height:8cqi}}
-.tv-img{display:grid;grid-template-columns:minmax(0,1fr) 24cqi;gap:3cqi;align-items:center;width:100%;height:100%;min-height:0}.tv-img .iprg,.tv-img>.pic{justify-self:center;height:100%;max-height:100%;aspect-ratio:4/3;width:auto;max-width:100%}.tv-img .iprg .pic{width:100%;height:100%;max-height:none;object-fit:cover}.tv-img>.pic{object-fit:contain}
+.tv-img{display:grid;grid-template-columns:minmax(0,1fr) 24cqi;gap:3cqi;align-items:center;width:100%;height:100%;min-height:0}.tv{--tvh:calc(100vh - 13cqi)}.tv-img .iprg,.tv-img>.pic{justify-self:center;height:auto;max-height:none;aspect-ratio:4/3;width:min(100%,calc(var(--tvh)*4/3))}.tv-img .iprg.sq{aspect-ratio:1;width:min(100%,var(--tvh))}body.tvm.sk-plateau .tv{--tvh:calc(100vh - 17cqi)}body.tvm.sk-chalet .tv{--tvh:calc(100vh - 20cqi)}body.tvm.sk-feux .tv{--tvh:calc(100vh - 23cqi)}body.tvm.sk-cine .tv{--tvh:calc(100vh - 28cqi)}body.tvm.sk-fest .tv{--tvh:calc(100vh - 29cqi)}body.tvm.sk-sport .tv{--tvh:calc(100vh - 29cqi - 13vmin)}body.tvm.sk-radio .tv{--tvh:calc(100vh - 13cqi - 28vmin)}.tv-img .iprg .pic{width:100%;height:100%;max-height:none;object-fit:cover}.tv-img>.pic{object-fit:contain}
 .tv-side{display:flex;flex-direction:column;gap:1.4cqi}.tv-side b{font:800 2.6cqi var(--fb)}
 .tv-pts{display:flex;gap:.6cqi}.tv-pts i{font-style:normal;padding:.5cqi 1cqi;border-radius:.8cqi;font:800 1.6cqi var(--fb);background:rgba(var(--ink),.1)}.tv-pts i.on{background:var(--y);color:var(--n)}.tv-pts i.past{opacity:.35;text-decoration:line-through}
 .tv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqi;width:100%;height:100%}.tv-grid>div{position:relative;min-height:0}.tv-grid .pic{width:100%;height:100%;object-fit:cover;border-radius:1.2cqi}
@@ -743,7 +744,7 @@ body.tvm.sk-sport .tv-pod .pd .medal{font-size:7cqi;line-height:1.2;margin-botto
 #ytbox .yt-snd{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;border:0;border-radius:999px;padding:10px 16px;background:var(--y);color:var(--n);font:800 14px Poppins;cursor:pointer}
 #ytbox .yt-er{position:absolute;inset:0;z-index:2;margin:0;display:grid;place-items:center;padding:16px;text-align:center;background:rgba(0,0,0,.85);color:#ff9db5;font:700 14px Poppins}
 .ytslot{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000}
-.lv-yt{max-width:560px}.tv-v{width:min(100%,150vh);display:flex;flex-direction:column;align-items:center;gap:1cqi}.tv-v small{font:800 1.8cqi var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--c)}.tv-yt{border-radius:1.4cqi}
+.lv-yt{max-width:560px}.tv-v{width:min(100%,calc((var(--tvh) - 4cqi)*16/9));display:flex;flex-direction:column;align-items:center;gap:1cqi}.tv-v small{font:800 1.8cqi var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--c)}.tv-yt{border-radius:1.4cqi}
 .a-ytr{display:flex;flex-direction:column;gap:8px;margin:-2px 0 12px 46px;padding:10px;border-radius:12px;background:rgba(255,10,140,.06);border:1px dashed rgba(255,10,140,.35)}
 .a-ytr .in.ko{border-color:#ff7a9c}.a-ytt{display:flex;gap:8px;align-items:flex-end}.a-ytt label{flex:1;margin:0;display:flex;flex-direction:column;gap:4px}.a-ytt .btn{margin:0;flex:none}
 .lv .a-tgl{width:100%;max-width:520px}
@@ -834,7 +835,7 @@ body.sk-school .btn.gh{color:var(--fg);border-color:rgba(28,37,82,.35);backgroun
 @keyframes cdbeat{50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.lv-cdo b{animation:none}}
 /* pochette floutée */
-.iprg.blr{overflow:hidden}.iprg.blr .pic{filter:blur(var(--bl));transform:scale(1.08);transition:filter .6s}
+.iprg.fin .pic{filter:none;transform:none}.iprg.sq .pic.big,.iprg.sq .pic.full{aspect-ratio:1;height:auto;max-height:none}.iprg.blr{overflow:hidden}.iprg.blr .pic{filter:blur(var(--bl));transform:scale(1.08);transition:filter .6s}
 .g-tile:disabled{opacity:.4;cursor:default}
 .a-imf{display:flex;flex-direction:column;gap:6px}.qf2{display:flex;flex-direction:column;gap:6px}
 .g-opt:disabled{opacity:.35;cursor:default}
@@ -1338,7 +1339,8 @@ const ORD=[5,10,6,9,1,14,3,12,0,7,15,8,2,13,4,11];
 /* marques : [artiste,titre]×6 puis 6 cases bonus (1 pt chacune) */
 /* points d'un thème : seules les cases demandées comptent (artiste / titre / bonus : 1 pt chacune) */
 const BLV=[24,14,7,0]; // flou de la pochette selon l'étape (10, 5, 3 puis 1 pt)
-const prgPic=(x,id,l,sz,cl='')=>x?.im==='bl'?`<div class="iprg blr ${cl}" style="--bl:${BLV[Math.min(3,l)]}px">${pic(id,sz)}</div>`:`<div class="iprg ${cl}">${pic(id,sz)}<div class="itl">${ORD.map(o=>`<span class="${o<[4,8,12,16][Math.min(3,l)]?'off':''}">?</span>`).join('')}</div></div>`;
+const prgPic=(x,id,l,sz,cl='')=>{const sq=x?.disp==='cov'?' sq':'';if(l>=3)return`<div class="iprg fin${sq} ${cl}">${pic(id,sz)}</div>`; // image entière : plus de flou ni de cases, elle reste affichée telle quelle
+ return x?.im==='bl'?`<div class="iprg blr${sq} ${cl}" style="--bl:${BLV[Math.min(3,l)]}px">${pic(id,sz)}</div>`:`<div class="iprg${sq} ${cl}">${pic(id,sz)}<div class="itl">${ORD.map(o=>`<span class="${o<[4,8,12,16][Math.min(3,l)]?'off':''}">?</span>`).join('')}</div></div>`};
 const isPrg=x=>x?.im==='pr'||x?.im==='bl';
 const ms=(m,x)=>{m=m||[];if(!x)return sum(m.slice(0,2*QMAX).map(v=>v||0));let t=0;
  for(let j=0;j<QMAX;j++){const a=m[2*j]||0,b=m[2*j+1]||0;t+=x.qm==='bz'?a*x.bp:x.ty==='txt'||x.qm==='qcm'?a*x.pts:((x.ea?a:0)+(x.et?b:0))*x.pts+(x.eb?(m[MB+j]||0):0)}return t};
@@ -1719,7 +1721,7 @@ function tvScreen(){document.body.classList.add('tvm');if(!WL||WL.released)wake(
    if(!isPrg(x))ring=qtRing(x,key,j);
    top+=`<span>${RN} · Thème ${ct+1} · ${esc(pubTn(x,ct))}</span><span class="tv-rc">${L.filter(z=>z.ok).length}/${L.length} réponses reçues</span>`;
    if(x.qm==='bz'){const{w,hand}=bzQ(key,j);m=`<div class="tv-big tv-bz"><small>Buzzer · Question ${j+1} / ${N}</small>${x.ty==='img'?`<div class="tv-bzi">${pic(q.im,'full')}</div>`:x.ty==='txt'?`<h2>${x.tm==='lyr'?'« '+esc(q.p)+' … »':esc(q.p)}</h2>`:''}${w?`<div class="tv-bzh ok"><small>Point pour</small><b>${tnm(w)}</b></div>`:hand?`<div class="tv-bzh"><small>À la main</small><b>${esc(hand.name)}</b></div>`:x.vid?'<div class="ytslot tv-yt"></div>':`<h1>À vos buzzers</h1>`}</div>`}
-   else if(x.ty==='img'&&isPrg(x)){const l=Math.min(3,g.pl?.[key]??0);m=`<div class="tv-img">${prgPic(x,q.im,l,'full','')}<div class="tv-side"><small>Image ${j+1} / ${N}</small><b>${l<3?'Vaut '+PT[l]+' pts':'Image entière · 1 pt'}</b><div class="tv-pts">${PT.map((p,k)=>`<i class="${k===l?'on':k<l?'past':''}">${p}</i>`).join('')}</div></div></div>`}
+   else if(x.ty==='img'&&isPrg(x)){const l=Math.min(3,g.pl?.[key]??0);m=`<div class="tv-img">${prgPic(x,q.im,l,'full','')}<div class="tv-side"><small>Image ${j+1} / ${N}</small><b>${l<3?'Vaut '+PT[l]+' pts':'Image entière'}</b><div class="tv-pts">${PT.map((p,k)=>`<i class="${k===l?'on':k<l?'past':''}">${p}</i>`).join('')}</div></div></div>`}
    else if(x.ty==='img'&&x.im==='cl')m=`<div class="tv-grid">${x.q.map((qq,k)=>`<div><span>${k+1}</span>${pic(qq.im,'full')}</div>`).join('')}</div>`;
    else if(x.ty==='img')m=`<div class="tv-img one">${pic(q.im,'full')}<div class="tv-side"><small>Image ${j+1} / ${N}</small>${x.qm==='qcm'?tvCh(x,key,j):''}</div></div>`;
    else if(x.ty==='txt')m=`<div class="tv-big tv-txt"><small>Question ${j+1} / ${N}</small><h2>${x.tm==='lyr'?'« '+esc(q.p)+' … »':esc(q.p)}</h2>${x.qm==='qcm'?tvCh(x,key,j):`<p>${x.tm==='lyr'?'Écrivez la suite':'Écrivez votre réponse'}</p>`}</div>`;
@@ -1772,16 +1774,16 @@ function team(){
  if(st==='validated')return W(GC('Scores validés','La manche suivante arrive bientôt')+reveal(t,r));
  const ids=th(r).map((_,i)=>`${r}_${i}`),started=ids.some(k=>g.th?.[k]);
  if(!started)return W(GC('La manche va commencer',"Garde l'oreille tendue"));
- const opn=ids.some(k=>g.th?.[k]==='open'&&!t.done?.[k]),wd=ids.some(k=>g.th?.[k]==='open'&&t.done?.[k]);
+ const opn=ids.some(k=>g.th?.[k]==='open'),wd=false;
  const msg=opn?'':GC(wd?'Thème validé':'Le prochain thème arrive',wd?'On attend le prochain thème':"Garde l'oreille tendue");
  let h=`<div class="rb"><span class="rb-k">${r<FI()?r+1:'F'}</span><div><div class="rb-n">${RNf(r)}</div><div class="rb-s">${I.sx?'Thème mystère : à toi de deviner':esc(I.n||'')}</div></div></div>`;
  if(RG)h+=RG;
  if(!opn)h+=`<p class="hint">Tes réponses se verrouillent quand le thème est fermé. Ton x2, lui, se place jusqu'à la fin de la manche.</p>`;
  th(r).forEach((x,i)=>{
-  const key=`${r}_${i}`,s=g.th?.[key],done=t.done?.[key],play=s==='open'&&!done,xi=t.x2?.[r];
+  const key=`${r}_${i}`,s=g.th?.[key],play=s==='open',xi=t.x2?.[r];
   const known=s==='open'||s==='closed'; // nom révélé dès l'ouverture du thème (secrets : jamais ici)
-  const shown=s?(exp[key]??(play&&(g.ct?.[r]==null||g.ct[r]===i))):false,pop=play&&!popped.has(sid+key);if(pop)popped.add(sid+key);
-  h+=`<div class="dw ${play?'open':''} ${pop?'pop':''} ${x.sx?'sx':''}"><div class="dh"><button class="dhb" data-a="exp" data-key="${key}" data-sh="${shown?1:0}" ${s?'':'disabled'}><span class="tnum ${x.sx?'sx':''}">${x.sx?'?':i+1}</span><span class="tname">${x.sx?'Thème mystère':known?esc(tn(x,i)):'Thème '+(i+1)}<small>${x.sx?'Devine-le : +'+BT+' pts':(known?'Thème '+(i+1):'À venir')+(x.ty==='img'?' · images':'')+(x.qm==='qcm'?' · QCM':'')}${x.eb?' · bonus '+esc(bLab(x)):''}</small></span></button><button class="x2p ${xi===i?'on':''}" data-a="x2" data-t="${i}" ${xi===i?'data-v="-1"':''} ${s?'':'disabled'}>x2</button><span class="chip ${done?'ok':s==='open'?'pk':''}">${done?'Validé':s==='closed'?'Fermé':s==='open'?'En cours':'Bientôt'}</span></div>`;
+  const shown=s?(exp[key]??((play||s==='closed')&&(g.ct?.[r]==null||g.ct[r]===i))):false,pop=play&&!popped.has(sid+key);if(pop)popped.add(sid+key);
+  h+=`<div class="dw ${play?'open':''} ${pop?'pop':''} ${x.sx?'sx':''}"><div class="dh"><button class="dhb" data-a="exp" data-key="${key}" data-sh="${shown?1:0}" ${s?'':'disabled'}><span class="tnum ${x.sx?'sx':''}">${x.sx?'?':i+1}</span><span class="tname">${x.sx?'Thème mystère':known?esc(tn(x,i)):'Thème '+(i+1)}<small>${x.sx?'Devine-le : +'+BT+' pts':(known?'Thème '+(i+1):'À venir')+(x.ty==='img'?' · images':'')+(x.qm==='qcm'?' · QCM':'')}${x.eb?' · bonus '+esc(bLab(x)):''}</small></span></button><button class="x2p ${xi===i?'on':''}" data-a="x2" data-t="${i}" ${xi===i?'data-v="-1"':''} ${s?'':'disabled'}>x2</button><span class="chip ${s==='open'?'pk':''}">${s==='closed'?'Fermé':s==='open'?'En cours':'Bientôt'}</span></div>`;
   if(shown){
    h+=`<div class="db">`+(x.sx?guessBox(t,key,'Nom du thème',BT):'');const h0=h.length;if(s==='closed')h+=`<p class="oq-lk">Thème fermé : tes réponses sont verrouillées.</p>`;
    if(x.eb)h+=`<p class="bnh">Bonus : <b>${esc(bLab(x))}</b> · +1 pt par bonus trouvé</p>`;
@@ -1789,7 +1791,7 @@ function team(){
    const one=play&&g.one?.[key]&&!g.cd?.[r]&&!isPrg(x)&&x.qm!=='bz'?onePlay(t,x,key,i,r):null,rev=play&&g.one?.[key]&&!g.cd?.[r]&&!isPrg(x)&&x.qm!=='bz'&&one===null;
    if(rev)h+=`<div class="oq-rv"><b>Fin du thème : relis tes réponses</b><span>Tu peux corriger jusqu'à la fermeture du thème. Les réponses validées restent verrouillées.</span></div>`;
    if(one)h+=one;else if(x.qm==='bz')h+=bzPlay(t,x,key,s);else if(x.ty==='txt'&&x.qm!=='qcm')h+=txtPlay(t,x,key,s);else if(x.ty==='img')h+=imgPlay(t,x,key,s);else if(x.qm==='qcm')h+=qcmPlay(t,x,key,s);else for(let j=0;j<x.q.length;j++){const kk=`a|${key}|${j}`,kb=`a|${key}|${BO+j}`;h+=`<div class="qi"><i>${j+1}</i><div class="qf">${x.ea||x.et?`<input class="in" data-k="${kk}" autocomplete="off" enterkeyhint="next" placeholder="${x.ea&&x.et?'Artiste - Titre':x.ea?'Artiste':'Titre'}" value="${esc(draft[kk]??t.answers?.[key]?.[j]??'')}">`:''}${x.eb?`<input class="in bn" data-k="${kb}" autocomplete="off" enterkeyhint="next" placeholder="+1 ${esc(bLab(x))}" value="${esc(draft[kb]??t.answers?.[key]?.[BO+j]??'')}">`:''}</div></div>`}
-   h+=x.qm==='bz'||one?'':play?`<button class="btn blk y" data-a="done" data-t="${i}">Valider ce thème</button>`:s==='closed'?'':`<p class="mut" style="margin:4px 0 0">Enregistré automatiquement.</p>`;
+   h+=x.qm==='bz'||one||isPrg(x)||!play?'':`<p class="mut" style="margin:4px 0 0">Enregistré automatiquement.</p>`;
    {const c=lockQ(h.slice(h0),t,key);h=h.slice(0,h0)+(s==='closed'?`<fieldset class="lkf" disabled>${c}</fieldset>`:c)}
    h+=`</div>`;
   }
