@@ -494,7 +494,7 @@ body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:g
 .a-sum{padding:12px 18px;background:rgba(0,0,0,.25);display:flex;flex-wrap:wrap;gap:8px;font:600 12px Poppins}.a-sum span{background:rgba(255,255,255,.08);border-radius:999px;padding:5px 12px}.a-sum b{color:var(--y)}
 .a-sec{border:1.5px dashed var(--y);border-radius:14px;padding:12px;margin:0 0 6px;background:rgba(255,230,0,.06)}
 .a-sec>.a-qh{border-left-color:var(--y)}
-.a-bar{position:sticky;bottom:12px;z-index:9;margin-top:10px}
+.a-bar{position:sticky;bottom:12px;z-index:9;margin-top:10px}.a-bar.done{position:static!important}
 .a-bar .btn{box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .a-tcfg{border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px;background:rgba(0,0,0,.18)}
 .a-tcfg>header{display:flex;align-items:center;gap:10px;margin:0 0 10px}.a-tcfg>header b{font:800 12px Poppins;letter-spacing:.16em;text-transform:uppercase;color:var(--y);flex:1}
@@ -1950,9 +1950,8 @@ function rscreen(r){
   });
   h+=`<footer class="a-sum">${TM.map(t=>`<span>${esc(t.name)} <b>${(ms(getMk(t,key,x),x)+(x.sx&&getGk(t,key,x.n)?BT:0))*(t.x2?.[r]==i?2:1)}</b></span>`).join('')}</footer></section>`;
  });
- h+=undoBar()+`<div class="a-bar">${slide('validate',st==='validated'?'Revalider les corrections':'Valider les corrections','Glisser jusqu\'au bout · les scores partent chez les joueurs',`data-r="${r}"`)}`;
- if(st==='validated'&&r<FI())h+=`<button class="btn blk" data-a="tab" data-v="${r+1}" style="margin-top:8px">Passer à ${RNf(r+1)}</button>`;
- h+=`</div>`;
+ const VD=st==='validated';
+ h+=undoBar()+`<div class="a-bar${VD?' done':''}">`+(VD&&r<FI()?`<button class="btn blk y" data-a="tab" data-v="${r+1}" style="margin-bottom:10px">Passer à ${RNf(r+1)} ›</button>`:'')+slide('validate',VD?'Revalider les corrections':'Valider les corrections',VD?'Seulement si tu as changé une correction':'Glisser jusqu\'au bout · les scores partent chez les joueurs',`data-r="${r}"`)+`</div>`;
  if(r===FI()&&st==='validated')h+=endBlock(TM);
  return h;
 }
