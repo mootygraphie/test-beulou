@@ -639,6 +639,15 @@ body.sk-school .dw.open{background:#fff}body.sk-sombre .dw.open{background:#1414
 .a-skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0 0 6px}
 .a-skc{display:flex;flex-direction:column;gap:2px;padding:6px 6px 10px;border-radius:14px;border:2px solid var(--line);background:rgba(0,0,0,.2);color:#fff;text-align:left;cursor:pointer}
 .a-skc.on{border-color:var(--y);box-shadow:0 0 0 3px rgba(255,230,0,.25)}.a-skc b{font:800 13px Poppins;padding:0 4px}.a-skc small{font:500 11px Poppins;color:var(--mut);padding:0 4px}
+.skd{position:relative;min-width:0}
+.skd-b,.skd-o{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 12px 6px 6px;border-radius:14px;border:2px solid var(--line);background:rgba(0,0,0,.25);color:#fff;font:700 14px Poppins,sans-serif;text-align:left;cursor:pointer;text-transform:none;letter-spacing:0}
+.skd-b b,.skd-o b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skd-b i{font-style:normal;color:var(--y);transition:transform .15s}.skd.open .skd-b{border-color:var(--y)}.skd.open .skd-b i{transform:rotate(180deg)}
+.skd .a-skp,.skd-0{flex:none;width:52px;height:34px;margin:0;border-radius:9px}.skd .a-skp em{font-size:14px}
+.skd-0{display:grid;place-items:center;border:2px dashed var(--line);color:var(--mut);font-weight:800}
+.skd-l{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);max-height:min(360px,55vh);overflow-y:auto;padding:6px;border-radius:16px;background:#0d1040;border:2px solid var(--y);box-shadow:0 16px 40px rgba(0,0,0,.55);display:grid;gap:4px;min-width:230px}
+.skd-o{border-color:transparent;background:transparent;min-height:46px}.skd-o:hover{background:rgba(255,255,255,.06)}.skd-o.on{background:rgba(255,230,0,.12);border-color:rgba(255,230,0,.5)}.skd-o i{font-style:normal;color:var(--y)}
+.a-sksel{flex-wrap:wrap;width:100%}.a-sksel .skd{flex:1 1 100%}
 .a-skp{height:54px;border-radius:10px;display:grid;place-items:center;margin-bottom:4px;overflow:hidden}
 .a-skp em{font-style:normal;font-size:19px}
 .a-skp.sk-s80{background:#0a0f3a}.a-skp.sk-s80 em{font-family:'Protest Riot';color:#ffe600;text-shadow:-2px 0 #ff0a8c,2px 0 #00e8ff}
@@ -1771,6 +1780,9 @@ const HLPI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="
 const mine=x=>(x.by||'boris')===USER?.id;
 /* thèmes graphiques : changent seulement l'écran des joueurs */
 const SKINS=[['s80','TV Glitch','Néon, mire et parasites VHS'],['s90','Années 90','Memphis, couleurs pop'],['sombre','Sombre','Affiche de concert, noir et rouge sang'],['soul','Soul','Pochette vinyle, brun chaud et or'],['school','Scolaire','Cahier à carreaux, stylo rouge'],['disco','Disco','Boule à facettes et piste lumineuse'],['plateau','Plateau télé','Projecteurs et ampoules de jeu télé'],['radio','Radio','Studio, ON AIR et vu-mètres'],['fest','Festival','Coucher de soleil, lasers et foule'],['cine','Cinéma','Rideaux rouges et faisceau du projecteur'],['sport','Sport','Stade de nuit, pelouse et tableau d\'affichage'],['art','Art','Galerie, spots et formes découpées'],['chalet','Chalet de Noël','Bois, neige et guirlande lumineuse'],['feux','Feu d\'artifice','Ciel de nuit, ville et feux d\'artifice'],['violet','Violet','Paillettes argent et violet']];
+let SKO=''; // menu de thème graphique ouvert
+const skDrop=(id,cur,a,k,def)=>{cur=cur||'';const o=SKO===id,s=SKINS.find(x=>x[0]===cur),pv=v=>v?`<span class="a-skp sk-${v}"><em>Aa</em></span>`:'<span class="skd-0">=</span>';
+ return `<div class="skd ${o?'open':''}"><button type="button" class="skd-b" data-a="skdo" data-v="${id}" aria-haspopup="listbox" aria-expanded="${o}">${pv(s?cur:'')}<b>${s?s[1]:def}</b><i aria-hidden="true">▾</i></button>${o?`<div class="skd-l" role="listbox">${(def?[['',def]]:[]).concat(SKINS).map(([v,n])=>`<button type="button" class="skd-o ${cur===v?'on':''}" data-a="${a}" data-k="${k}" data-v="${v}" role="option" aria-selected="${cur===v}">${pv(v)}<b>${n}</b>${cur===v?'<i aria-hidden="true">✓</i>':''}</button>`).join('')}</div>`:''}</div>`};
 const skOpts=(cur,def)=>`<option value="">${def}</option>`+SKINS.map(([id,n])=>`<option value="${id}" ${cur===id?'selected':''}>${n}</option>`).join('');
 const skPick=(cur,a,cl='')=>`<div class="a-skg ${cl}">${SKINS.map(([id,n,d])=>`<button class="a-skc ${cur===id?'on':''}" data-a="${a}" data-v="${id}" aria-pressed="${cur===id}"><span class="a-skp sk-${id}"><em>Manche 1</em></span><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
 /* préparation : enregistrement automatique, vue d'ensemble, vérification, écoute, coller une liste */
@@ -1819,7 +1831,7 @@ function alist(){
   <label for="nt">Nom de la soirée</label><input class="in" id="nt" data-k="nt" placeholder="Ex : Beulou Test #6" value="${esc(draft.nt||'')}">
   <label for="nd">Date</label><input class="in" id="nd" type="date" data-k="nd" value="${esc(draft.nd||'')}">
   <label>Nombre de manches <small class="mut">(plus la finale)</small></label><div class="a-nrd" role="group" aria-label="Nombre de manches">${[1,2,3,4,5].map(n=>`<button class="${(draft.nrd||3)===n?'on':''}" data-a="nrd" data-v="${n}" aria-pressed="${(draft.nrd||3)===n}">${n}</button>`).join('')}</div>
-  <label>Thème graphique <small class="mut">(fais défiler)</small></label>${skPick(draft.nsk||'s80','nsk','row')}
+  <label>Thème graphique</label>${skDrop('new',draft.nsk||'s80','nsk','','')}
   <div class="a-newb"><button class="btn gh" data-a="nfo">Annuler</button><button class="btn y" data-a="newsess">Créer la soirée</button></div></div>`;
  const q=nrm(draft.sq||''),hit=x=>!q||nrm((x.name||'')+' '+(x.title||'')).includes(q),on=sessions.filter(x=>!isArch(x)&&hit(x)),ar=sessions.filter(x=>isArch(x)&&hit(x));
  h+=`<div class="a-srch"><input class="in" type="search" data-k="sq" placeholder="Rechercher une session (en ligne et archives)" aria-label="Rechercher une session" value="${esc(draft.sq||'')}"></div>`;
@@ -1874,7 +1886,7 @@ function prep(){
  if(pv==='round'&&!cfg[prepR])pv='home';
  if(pv==='home'){
  let h=`<section class="c a-reg ${draft.rg?'open':''}"><button class="a-regh" data-a="rgt" aria-expanded="${!!draft.rg}"><span class="f"><b>${esc(g.title||g.name||'')}</b><small>${g.date?fdate(g.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'Pas encore de date'} · ${SKINS.find(k=>k[0]===(g.sk||'s80'))[1]}${g.snd?' · son sur les téléphones':''}</small></span><span class="a-regc">Réglages <i aria-hidden="true">${draft.rg?'−':'+'}</i></span></button>`;
- if(draft.rg)h+=`<div class="a-regb"><div class="a-g2"><div><label>Nom interne (pour toi)</label><input class="in" data-k="sn" value="${esc(draft.sn??g.name??'')}"></div><div><label>Titre affiché aux équipes</label><input class="in" data-k="stt" value="${esc(draft.stt??g.title??'')}"></div><div><label>Date du blind test</label><input class="in" type="date" data-k="sdt" value="${esc(draft.sdt??g.date??'')}"></div></div><label style="margin-top:14px">Thème graphique des joueurs</label>${skPick(g.sk||'s80','ssk','row')}${(()=>{const ch=(draft.sn!=null&&draft.sn!==(g.name||''))||(draft.stt!=null&&draft.stt!==(g.title||''))||(draft.sdt!=null&&draft.sdt!==(g.date||''));return`<button id="svinfo" class="btn blk a-svi ${ch?'':'ok'}" data-a="saveinfo" ${ch?'':'disabled'}>${ch?'Enregistrer':'Enregistré ✓'}</button>`})()}
+ if(draft.rg)h+=`<div class="a-regb"><div class="a-g2"><div><label>Nom interne (pour toi)</label><input class="in" data-k="sn" value="${esc(draft.sn??g.name??'')}"></div><div><label>Titre affiché aux équipes</label><input class="in" data-k="stt" value="${esc(draft.stt??g.title??'')}"></div><div><label>Date du blind test</label><input class="in" type="date" data-k="sdt" value="${esc(draft.sdt??g.date??'')}"></div></div><label style="margin-top:14px">Thème graphique des joueurs</label>${skDrop('sess',g.sk||'s80','ssk','','')}${(()=>{const ch=(draft.sn!=null&&draft.sn!==(g.name||''))||(draft.stt!=null&&draft.stt!==(g.title||''))||(draft.sdt!=null&&draft.sdt!==(g.date||''));return`<button id="svinfo" class="btn blk a-svi ${ch?'':'ok'}" data-a="saveinfo" ${ch?'':'disabled'}>${ch?'Enregistrer':'Enregistré ✓'}</button>`})()}
  <button class="a-tgl ${g.snd?'on':''}" data-a="sndopt" role="switch" aria-checked="${!!g.snd}"><span class="kn" aria-hidden="true"></span><span class="f"><b>Son aussi sur les téléphones des équipes</b><small>Pour jouer à distance : quand tu lances un extrait Deezer, il est joué aussi chez chaque équipe. Elles devront activer le son pour rejoindre la partie.</small></span></button></div>`;
  h+=`</section>`;
  h+=`<div class="a-sh2"><section class="c a-shc"><h2>Joueurs</h2><p class="mut">Le lien pour rejoindre la partie.</p><div class="a-shb"><a class="btn sm gh" href="${esc(url)}" target="_blank" rel="noopener">Tester</a><button class="btn sm" data-a="share">${SHI} Partager</button><button class="btn sm y" data-a="qr">QR code</button></div></section>
@@ -1885,7 +1897,7 @@ function prep(){
  if(pv==='round'){
   let h=`<div class="a-crumb"><button class="a-bk" data-a="pup" aria-label="Revenir à la soirée">‹ La soirée</button><span>${n}</span></div>`;
   h+=`<section class="a-rd"><header class="a-rdh"><div class="a-num">${r<cfgNR?r+1:'F'}</div><div class="f"><div class="a-k">${n} · ${T.length} thème${T.length>1?'s':''}</div><input class="in" data-k="rn|${r}" placeholder="Nom de la manche (optionnel)" value="${esc(I.n||'')}"></div>
-   <button class="btn sm ${I.sx?'y':'gh'}" data-a="rsx" data-r="${r}" style="margin:0">${I.sx?'🔒 Nom mystère · +'+BR+' pts':'Nom visible'}</button><label class="a-sksel"><span>Thème graphique</span><select class="in" data-k="rsk|${r}" aria-label="Thème graphique de la manche">${skOpts(I.sk,'Comme la soirée')}</select></label>${r<cfgNR&&cfgNR>1&&!lock?`<div class="a-rmv" role="group" aria-label="Déplacer la manche"><span>Ordre</span><button data-a="mvrd" data-r="${r}" data-d="-1" ${r?'':'disabled'} aria-label="Déplacer la manche avant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-a="mvrd" data-r="${r}" data-d="1" ${r<cfgNR-1?'':'disabled'} aria-label="Déplacer la manche après"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="btn sm dg" data-a="rmrd" data-r="${r}" style="margin:0">Supprimer la manche</button>`:''}</header>
+   <button class="btn sm ${I.sx?'y':'gh'}" data-a="rsx" data-r="${r}" style="margin:0">${I.sx?'🔒 Nom mystère · +'+BR+' pts':'Nom visible'}</button><div class="a-sksel"><span>Thème graphique</span>${skDrop('r'+r,I.sk,'skset','rsk|'+r,'Comme la soirée')}</div>${r<cfgNR&&cfgNR>1&&!lock?`<div class="a-rmv" role="group" aria-label="Déplacer la manche"><span>Ordre</span><button data-a="mvrd" data-r="${r}" data-d="-1" ${r?'':'disabled'} aria-label="Déplacer la manche avant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-a="mvrd" data-r="${r}" data-d="1" ${r<cfgNR-1?'':'disabled'} aria-label="Déplacer la manche après"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="btn sm dg" data-a="rmrd" data-r="${r}" style="margin:0">Supprimer la manche</button>`:''}</header>
    ${I.sx&&!I.n?`<p class="a-warn" style="padding:10px 18px 0;margin:0">Renseigne le nom de la manche à deviner.</p>`:''}${g.rd?.[r]?'<p class="a-lk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/></svg>Manche déjà lancée : l\'ordre des thèmes et des questions est verrouillé.</p>':''}<div class="a-rdb">`;
   T.forEach((x,i)=>{h+=thCol(x,r,i,T.length)});
   h+=`<button class="btn blk gh a-addt" data-a="addth" data-r="${r}">+ Ajouter un thème</button></div></section>`;
@@ -2306,7 +2318,7 @@ function gSheet(){if(!gsh)return'';const d=gsh.d,on=c=>c?'on':'',timed=isTimed(d
    if(d.eb)G.push(`<label class="g-grp"><span>Intitulé du bonus</span><input class="in" data-k="gbl" placeholder="Ex : Année, Artiste original, Film" value="${esc(d.bl||'')}"></label>`)}
   if(d.rep==='qcm')G.push(grp('Nombre de choix',2,[opt('nc',2,'2 réponses','',on(d.nc==2)),opt('nc',4,'4 réponses','',on(d.nc!=2))]));
   if(!timed)G.push(grp('Temps par question',3,QTS.map(v=>opt('qt',v,v?v+' s':'Aucun',v===30?'conseillé':'',on((d.qt??30)===v)))));
-  G.push(`<label class="g-grp"><span>Thème graphique</span><select class="in" data-k="gsk" aria-label="Thème graphique de ce thème">${skOpts(d.sk,'Comme la manche')}</select></label>`);
+  G.push(`<div class="g-grp"><span>Thème graphique</span>${skDrop('g',d.sk,'skset','gsk','Comme la manche')}</div>`);
   G.push(grp('Nom du thème',2,[opt('sx',0,'Visible','affiché aux équipes',on(!d.sx)),opt('sx',1,'Mystère','+'+BT+' pts à deviner',d.sx?'on y':'')]));
   body=`<div class="g-cur">${supIc(d.sup)}<span class="f"><b>${SUPS[d.sup][0]}</b><small>Touche ‹ pour changer de support</small></span></div>${G.join('')}<button class="btn blk y g-ok" data-a="gok">Valider</button>`}
  return`<div class="g-ov"><button class="g-bg" data-a="gclose" aria-label="Fermer le volet"></button><div class="g-sh" role="dialog" aria-label="Type de thème"><span class="g-hd"></span>
@@ -2391,6 +2403,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;co
  else if(k.startsWith('rsk|')){const r=k.split('|')[1];cfgI[r]=cfgI[r]||{n:'',sx:false};cfgI[r].sk=v;markDirty(r)}
  else if(k==='dzq'&&dzs){dzs.q=v;clearTimeout(dzs.tm);dzs.tm=setTimeout(dzSearch,1000)}
  else if(k.startsWith('bl|')){const[,r,i]=k.split('|');cfg[r][i].bl=v;markDirty(r,i)}});
+document.addEventListener('click',e=>{if(SKO&&!e.target.closest('.skd')){SKO='';render()}},true);
 document.addEventListener('click',async e=>{
  if(window.__noClick){window.__noClick=0;return} // fin d'un glisser d'onglet : pas de clic
  const b=e.target.closest('button[data-a]');if(!b)return;
@@ -2427,8 +2440,10 @@ document.addEventListener('click',async e=>{
   const rounds={};for(let i=0;i<=NR;i++)rounds[i]=[blank(),blank(),blank()];
   const ref=fs.collection('bt_sessions').doc();await ref.set({name:n,title:(draft.nt||'').trim()||n,date:draft.nd||'',sk:draft.nsk||'s80',created:Date.now(),by:USER?.id||'',nr:NR,rounds,rinfo:{},r:-1,th:{},rd:{}});
   draft.nn=draft.nt=draft.nd='';draft.nf=0;draft.nrd=0;pv='home';view='sess';tab='prep';bind(ref.id);render()}
- if(a==='nsk'){draft.nsk=b.dataset.v;render()}
- if(a==='ssk'){gset({sk:b.dataset.v})}
+ if(a==='skdo'){SKO=SKO===b.dataset.v?'':b.dataset.v;render();return}
+ if(a==='skset'){const k=b.dataset.k,v=b.dataset.v;SKO='';if(k==='gsk'&&gsh)gsh.d.sk=v;else if(k.startsWith('rsk|')){const r=k.split('|')[1];cfgI[r]=cfgI[r]||{n:'',sx:false};cfgI[r].sk=v;markDirty(r)}render();return}
+ if(a==='nsk'){SKO='';draft.nsk=b.dataset.v;render()}
+ if(a==='ssk'){SKO='';render();gset({sk:b.dataset.v})}
  if(a==='undo'&&UNDO){const s0=UNDO.snap;UNDO=null;LV=null;await sdoc().update(s0);render()}
  if(a==='ytplay'){const k=b.dataset.k,yd=+b.dataset.yd||30,y=g.yt?.k===k?g.yt:null;{const m=k.match(/^(\d+_\d+)_(\d+)$/);if(m&&g.tq?.[m[1]]?.j!==+m[2]&&g.one?.[m[1]]){const[rr,ii]=m[1].split('_');if(+th(+rr)[+ii]?.qt)gset({tq:{[m[1]]:{j:+m[2],at:Date.now()}}})}}
   if(y?.st==='play')gset({yt:{k,st:'pause',pos:Math.min(yd,y.pos+(Date.now()-y.at)/1000),at:Date.now()}});else{let pos=y?.st==='pause'?y.pos:0;if(pos>=yd-.5)pos=0;gset({yt:{k,st:'play',pos,at:Date.now()}})}}
