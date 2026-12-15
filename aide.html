@@ -69,7 +69,7 @@ mark{background:var(--y);color:var(--n);border-radius:3px;padding:0 2px}
   <div class="mode" role="group" aria-label="Mode d'affichage"><button id="mAll" class="on">Tout voir</button><button id="mStep">Pas à pas</button></div>
  </div>
  <main id="out"></main>
- <p class="upd">Aide mise à jour le 15 décembre 2026</p>
+ <p class="upd">Aide mise à jour le 16 décembre 2026</p>
 </div>
 <script>
 /* Chaque chapitre : titre, phrase d'intro, étapes, astuce, captures (dossier aide/). */
@@ -135,19 +135,23 @@ const CH=[
  'La réponse est floutée : <b>maintiens le doigt</b> dessus pour la voir.',
  'En haut, <b>« 2/3 réponses reçues »</b> te dit qui a répondu.',
  'Image progressive : elle se dévoile <b>toute seule en 30 s</b> (10, 5, 3 puis 1 pt).',
- 'À la dernière question : <em>Ouvrir le thème suivant</em>, puis à la fin <b>glisse</b> <em>Clôturer la manche</em>. Ton écran devient rose « Clôture en cours » : les joueurs ont <b>10 s</b> pour finir.'],
+ 'À la dernière question : <em>Fermer le thème</em>. Les réponses de ce thème sont verrouillées et la projection affiche « Thème terminé ».',
+ 'Puis <em>Ouvrir le thème suivant</em>. Après le dernier thème, <b>glisse</b> <em>Clôturer la manche</em> : les joueurs ont <b>10 s</b> pour placer leur x2.',
+ 'Un thème sans chrono affiche « Pas de chrono pour ce thème ». Le chrono se règle dans « Temps par question ».'],
  tip:'Une erreur ? Le bouton <b>Annuler</b> apparaît 2 s après chaque ouverture. La flèche ‹ en haut quitte le mode soirée (équipes, classement).',img:['soiree','soiree-image']},
 {t:'Côté joueurs',l:'Les équipes jouent sur leur téléphone.',s:[
  'Elles scannent le QR code (ou ouvrent le lien) et choisissent un nom d\'équipe.',
  'En mode soirée, elles voient <b>une seule question à la fois</b>, en grand, quel que soit le type.',
  'Un <b>chrono</b> s\'affiche. Les 5 dernières secondes passent en rouge, le chrono grossit et le téléphone vibre. À zéro, la case se verrouille.',
- 'Les questions passées se rouvrent <b>à la fin du thème</b> (jusqu\'au thème suivant) et pendant la <b>clôture de la manche</b>. C\'est aussi là qu\'elles placent leur <b>x2</b>.',
+ 'Sous chaque question, <em>Valider ma réponse</em> la verrouille pour de bon.',
+ 'Les questions passées se rouvrent <b>à la fin du thème</b>, jusqu\'à ce que tu fermes le thème. Ensuite, plus rien ne bouge.',
+ 'Le <b>x2</b> se place jusqu\'à la clôture de la manche.',
  'Sans chrono, la dernière question du thème s\'affiche seule aussi. Le bouton <em>Revoir les réponses du thème</em> rouvre ensuite toutes les questions.',
  'Le téléphone vibre à chaque nouvelle question.',
  'Si une équipe actualise la page ou revient plus tard, elle reprend là où elle en était, même la réponse qu\'elle était en train d\'écrire.'],img:['joueur']},
 {t:'Corriger',l:'Après la clôture, les corrections s\'ouvrent.',s:[
  'Les bonnes réponses sont <b>déjà cochées</b>. En orange : presque juste, à vérifier.',
- 'Touche <b>Artiste</b> ou <b>Titre</b> pour cocher ou décocher.',
+ 'Touche <b>Artiste</b>, <b>Titre</b> ou <b>Bonus</b> pour cocher ou décocher.',
  '<b>Glisse</b> <em>Valider les corrections</em> : les points partent chez les joueurs.',
  'Touche ensuite <em>Passer à la manche suivante</em>. Tu as changé une correction après coup ? Glisse <em>Revalider</em>.'],
  tip:'Les joueurs voient ensuite leurs bonnes réponses. En thème Scolaire, ça ressemble à une copie corrigée au stylo rouge.',img:['corrections','resultats']},
@@ -170,6 +174,7 @@ const CH=[
  'Quand la musique passe, l\'égaliseur prend le style du thème graphique : néon, Memphis, vu-mètre, vinyle, stylo, colonnes de lumière, tableau de score ou mur de LED.',
  'Disco, Plateau télé, Radio, Festival, Cinéma, Sport et Art ont un <b>décor animé</b> : boule à facettes, projecteurs et ampoules, voyant ON AIR, foule qui danse, rideaux rouges, stade de nuit, galerie et formes découpées.',
  'Si une manche ou un thème a son propre thème graphique, l\'écran change tout seul quand il commence.',
+ 'Le classement final montre le podium en grand, puis les autres équipes en dessous.',
  'En thème Sport, le podium final affiche des médailles d\'or, d\'argent et de bronze.'],
  tip:'Elle n\'affiche jamais les réponses avant les corrections. Pour une vidéo, touche une fois « Activer le son ».',img:['projection'],wide:1},
 {t:'En cas de souci',l:'Les réponses aux questions les plus courantes.',s:[
