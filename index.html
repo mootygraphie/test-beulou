@@ -1221,7 +1221,7 @@ body:not(.tvm) .st.fun,body:not(.tvm) .gm h2,body:not(.tvm) .gm p::after,body:no
 body:not(.tvm) .qtc-t i{transition:transform .25s linear}
 .oq-rvb{margin:0}.oq-ok{margin:10px 0 0;text-align:center;font:800 14px Poppins;color:#3ee08f}.oq-okb{margin-top:10px}
 .okr{display:flex;gap:8px;align-items:flex-end;width:100%}.okr>:first-child{flex:1;min-width:0}
-.okb{flex:none;width:48px;height:48px;border-radius:14px;border:0;display:grid;place-items:center;cursor:pointer;background:#2fd47f;color:#04210f;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.okr .in{margin:0}.okb{flex:none;width:54px;height:54px;border-radius:14px;border:0;display:grid;place-items:center;cursor:pointer;background:#2fd47f;color:#04210f;box-shadow:none}
 .okb svg{width:24px;height:24px}.okb.ed{background:transparent;color:var(--mut,#aab0e0);border:2px solid rgba(255,255,255,.25);box-shadow:none}
 .okr.on .in{border-color:#2fd47f;opacity:1}.okr.on .in:disabled{color:inherit;-webkit-text-fill-color:currentColor}
 fieldset:disabled .okb,.lkf .okb{display:none}.okh{margin:6px 0 0;font:600 12px Poppins;color:var(--mut,#aab0e0)}.lkf{border:0;padding:0;margin:0;min-width:0}
@@ -1732,7 +1732,7 @@ function tvScreen(){document.body.classList.add('tvm');if(!WL||WL.released)wake(
  else if(r<0){top='';if(!QRT)loadQR().then(()=>{const q=qrcode(0,'M');q.addData(url);q.make();QRT=q.createSvgTag({cellSize:8,margin:2,scalable:true,alt:'QR code pour rejoindre'});render()}).catch(()=>{});
   m=`<div class="tv-qrm"><div class="a-strip"></div><div class="tv-qrm-b"><div class="tv-qrm-l"><img src="logo.png" alt="Beulou Test" onerror="this.outerHTML='<span class=qrm-t>BEULOU TEST</span>'"><h1>${esc(g.title||g.name||'Beulou Test')}</h1><p>Scannez pour rejoindre la partie</p></div><div class="tv-qrm-c">${QRT||'<span class="tv-qrl">QR code…</span>'}</div></div></div>`}
  else if(st==='open'){const ct=g.ct?.[r];
-  if(g.cd?.[r])m=`<div class="tv-cd"><small>Fin de la manche dans</small><b class="cdn">${Math.ceil(cdLeft(r)??30)}</b><span>Finissez de répondre et pensez à cocher votre « x2 »</span></div>`;
+  if(g.cd?.[r])m=`<div class="tv-cd"><small>Fin de la manche dans</small><b class="cdn">${Math.ceil(cdLeft(r)??30)}</b><span>Les réponses sont verrouillées : placez votre « x2 »</span></div>`;
   else if(ct==null)m=big(RN,esc(pubRn(I,r)),'Le premier thème arrive');
   else if(g.th?.[`${r}_${ct}`]==='closed'){const x=th(r)[ct],nx=th(r)[ct+1];top+=`<span>${RN}${nx?' · Prochain thème':''}</span>`;m=nx?`<div class="tv-big tv-trans"><small>Prochain thème · Thème ${ct+2} sur ${th(r).length}</small><h1>${esc(pubTn(nx,ct+1))}</h1><p>${nx.sx?'Devinez le nom du thème : +'+BT+' pts':'Préparez-vous'}</p></div>`:big(RN,'Fin de la manche','Placez votre x2, la clôture arrive')}
   else if(tvIntro(`${r}_${ct}`)){const x=th(r)[ct];top+=`<span>${RN} · Thème ${ct+1}</span>`;m=`<div class="tv-big tv-trans tvo"><small>${RN} · Thème ${ct+1} sur ${th(r).length}</small><h1>${esc(pubTn(x,ct))}</h1><p>${x.sx?'Devinez le nom du thème : +'+BT+' pts':'C\'est parti'}</p></div>`}
@@ -1770,7 +1770,7 @@ function team(){
  if(!t){if(!tready)return GB+BRAND(true)+GC('Chargement','Une seconde');return GD+BRAND(true)+T+FR(`<h3>Équipe introuvable</h3><p class="mut">La partie a été réinitialisée.</p><button class="btn blk" data-a="leave">Rejoindre à nouveau</button>`)}
  const v=vr(),tot=sum(v.map(r=>score(t,r)))+tbp(t),pos=v.length?place(v[v.length-1]).find(x=>x.id===me)?.pos:null;
  const pend=g.rd?.[FI()]==='validated'&&!fin(),showPos=pos&&(g.r<0||g.rd?.[g.r]==='validated')&&!pend;
- const cdb=g.r>=0&&g.rd?.[g.r]==='open'&&g.cd?.[g.r]&&!(g.r===FI()&&!inFinal(me))?`<div class="cdb"><b>Fin de la manche dans <span class="cdn">${Math.ceil(cdLeft(g.r))}</span> s</b><span>Finis de répondre et pense à cocher ton « x2 »</span></div>`:'';
+ const cdb=g.r>=0&&g.rd?.[g.r]==='open'&&g.cd?.[g.r]&&!(g.r===FI()&&!inFinal(me))?`<div class="cdb"><b>Fin de la manche dans <span class="cdn">${Math.ceil(cdLeft(g.r))}</span> s</b><span>Les réponses sont verrouillées : place ton « x2 »</span></div>`:'';
  {const ct=g.r>=0?g.ct?.[g.r]:null,vk=g.r>=0&&g.rd?.[g.r]==='open'&&ct!=null?`${g.r}|${ct}|${g.cs?.[g.r+'_'+ct]??0}`:'';
   if(vk&&VK!==undefined&&vk!==VK){const[,c,j]=vk.split('|'),pc=VK.split('|');NOTE={txt:pc[1]!==c?'Nouveau thème : '+pubTn(th(g.r)[+c],+c):'Question '+(+j+1),until:Date.now()+2500};try{navigator.vibrate?.(90)}catch(e){}setTimeout(render,2600)}VK=vk}
  let bar=`<div class="tbar"><div class="tm"><small>Ton équipe</small><b>${esc(t.name)}</b>${g.snd&&SOK?`<small class="sndc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Son activé</small>`:''}</div><div class="tsc"><b>${tot}</b><small>pts</small></div>${showPos?`<div class="tpos">#${pos}</div>`:''}</div>`;
