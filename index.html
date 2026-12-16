@@ -1328,6 +1328,7 @@ function normTh(x){const q0=(x.q||[]).map(y=>Object.assign({a:'',t:'',b:'',r:'',
  let rep=x.rep||(x.qm==='qcm'?'qcm':x.qm==='bz'?'bz':'fld');if(timed&&rep==='qcm')rep='fld';
  let ea=!!x.ea,et=!!x.et,eb=!!x.eb,bl=x.bl||'';const legacyImg=!x.sup&&sup==='img'&&rep==='fld';
  if(legacyImg){ea=et=false;eb=true;bl=bl||'Réponse'}
+ if(sup==='mus'&&disp==='cov'){ea=true;et=false;eb=false} // pochette floutée : on devine seulement l'artiste
  const q=q0.map(y=>legacyImg&&!y.b?{...y,b:y.r}:y).map(y=>sup==='mus'&&disp==='cov'?{...y,im:y.cv?String(y.cv).replace(/\/\d+x\d+-/,'/500x500-'):''}:y);
  const fld=(rep==='fld'||rep==='bz')&&sup!=='txt';
  return{n:x.n||'',sup,disp,rep,vid:sup==='vid',ty:sup==='img'||timed?'img':sup==='txt'?'txt':'mus',tm:disp==='qa'?'qa':'lyr',im:sup==='mus'&&disp==='cov'?'bl':sup==='img'?disp:'cl',
@@ -2376,7 +2377,8 @@ function gSheet(){if(!gsh)return'';const d=gsh.d,on=c=>c?'on':'',timed=isTimed(d
   if(D.length>1)G.push(grp('Affichage',2,D.map(([v,l,sb])=>opt('disp',v,l,sb,on(d.disp===v)))));
   if(d.sup==='mus'&&d.disp==='ext')G.push(grp('Effet sur l\'extrait',2,[opt('fx','','Aucun','extrait normal',on(!d.fx)),...Object.entries(FX).map(([v,f])=>opt('fx',v,f[0],f[3],on(d.fx===v)))]));
   G.push(grp('Réponse',3,REPS.map(([v,l,sb])=>opt('rep',v,d.sup==='txt'&&v==='fld'?'Réponse écrite':l,timed&&v!=='fld'?'pas avec cet affichage':d.sup==='txt'&&v==='fld'?'2 pts si c\'est juste':v==='bz'?'2 pts au premier qui trouve':sb,on(d.rep===v),timed&&v!=='fld'))));
-  if((d.rep==='fld'||d.rep==='bz')&&d.sup!=='txt'){G.push(grp('À trouver',3,[opt('ea',1,'Artiste','',on(d.ea)),opt('et',1,'Titre','',on(d.et)),opt('eb',1,'Bonus','libellé au choix',on(d.eb))]));
+  if(d.sup==='mus'&&d.disp==='cov')G.push(`<p class="hint">Pochette floutée : les équipes devinent <b>l'artiste</b>. 10, 5, 3 ou 1 pt selon le moment.</p>`);
+  else if((d.rep==='fld'||d.rep==='bz')&&d.sup!=='txt'){G.push(grp('À trouver',3,[opt('ea',1,'Artiste','',on(d.ea)),opt('et',1,'Titre','',on(d.et)),opt('eb',1,'Bonus','libellé au choix',on(d.eb))]));
    if(d.eb)G.push(`<label class="g-grp"><span>Intitulé du bonus</span><input class="in" data-k="gbl" placeholder="Ex : Année, Artiste original, Film" value="${esc(d.bl||'')}"></label>`)}
   if(d.rep==='qcm')G.push(grp('Nombre de choix',2,[opt('nc',2,'2 réponses','',on(d.nc==2)),opt('nc',4,'4 réponses','',on(d.nc!=2))]));
   if(!timed)G.push(grp('Temps par question',3,QTS.map(v=>opt('qt',v,v?v+' s':'Aucun',v===30?'conseillé':'',on((d.qt??30)===v)))));
