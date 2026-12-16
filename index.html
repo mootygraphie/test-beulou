@@ -835,7 +835,7 @@ body.sk-school .btn.gh{color:var(--fg);border-color:rgba(28,37,82,.35);backgroun
 @keyframes cdbeat{50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.lv-cdo b{animation:none}}
 /* pochette floutée */
-.iprg.fin .pic{filter:none;transform:none}.iprg.sq .pic.big,.iprg.sq .pic.full{aspect-ratio:1;height:auto;max-height:none}.iprg.blr{overflow:hidden}.iprg.blr .pic{filter:blur(var(--bl));transform:scale(1.08);transition:filter .6s}
+.iprg.fin .pic{filter:none;transform:none}.iovr{position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(20px,6cqi,64px)/1 var(--fb);text-transform:uppercase;letter-spacing:.04em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);background:rgba(0,0,0,.25)}.iprg.sq .pic.big,.iprg.sq .pic.full{aspect-ratio:1;height:auto;max-height:none}.iprg.blr{overflow:hidden}.iprg.blr .pic{filter:blur(var(--bl));transform:scale(1.08);transition:filter .6s}
 .g-tile:disabled{opacity:.4;cursor:default}
 .a-imf{display:flex;flex-direction:column;gap:6px}.qf2{display:flex;flex-direction:column;gap:6px}
 .g-opt:disabled{opacity:.35;cursor:default}
@@ -1339,7 +1339,7 @@ const ORD=[5,10,6,9,1,14,3,12,0,7,15,8,2,13,4,11];
 /* marques : [artiste,titre]×6 puis 6 cases bonus (1 pt chacune) */
 /* points d'un thème : seules les cases demandées comptent (artiste / titre / bonus : 1 pt chacune) */
 const BLV=[24,14,7,0]; // flou de la pochette selon l'étape (10, 5, 3 puis 1 pt)
-const prgPic=(x,id,l,sz,cl='')=>{const sq=x?.disp==='cov'?' sq':'';if(l>=3)return`<div class="iprg fin${sq} ${cl}">${pic(id,sz)}</div>`; // image entière : plus de flou ni de cases, elle reste affichée telle quelle
+const prgPic=(x,id,l,sz,cl='')=>{const sq=x?.disp==='cov'?' sq':'';if(l>=4)return`<div class="iprg blr ovr${sq} ${cl}" style="--bl:28px">${pic(id,sz)}<span class="iovr">Temps écoulé</span></div>`;if(l>=3)return`<div class="iprg fin${sq} ${cl}">${pic(id,sz)}</div>`; // image entière : plus de flou ni de cases, elle reste affichée telle quelle
  return x?.im==='bl'?`<div class="iprg blr${sq} ${cl}" style="--bl:${BLV[Math.min(3,l)]}px">${pic(id,sz)}</div>`:`<div class="iprg${sq} ${cl}">${pic(id,sz)}<div class="itl">${ORD.map(o=>`<span class="${o<[4,8,12,16][Math.min(3,l)]?'off':''}">?</span>`).join('')}</div></div>`};
 const isPrg=x=>x?.im==='pr'||x?.im==='bl';
 const ms=(m,x)=>{m=m||[];if(!x)return sum(m.slice(0,2*QMAX).map(v=>v||0));let t=0;
@@ -1595,6 +1595,7 @@ function render(){
  if(!ADMIN){const k='sk-'+curSk();if(!document.body.classList.contains(k)){[...document.body.classList].filter(c=>c.startsWith('sk-')).forEach(c=>document.body.classList.remove(c));document.body.classList.add(k)}skDeco(curSk())}
  const sy=window.scrollY;morphApp(h);if(!topNext&&Math.abs(window.scrollY-sy)>1)window.scrollTo(0,sy);topNext=0;
  if(!ADMIN)cheer();
+ if(!ADMIN&&!TVM)autoLk();
  if(k){const e=document.querySelector(`[data-k="${k}"]`);if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}}
 }
 
@@ -1676,12 +1677,18 @@ function imgPlay(t,x,key,s){
   return(Q?QH:'')+`<div class="ich"><b>Image ${sel+1} <small>/ ${N}</small></b>${sel===cur?'<span class="ilive">À l\'écran</span>':'<span class="ipast">Image passée</span>'}</div>
   <button class="izm big" data-a="zoom" data-id="${x.q[sel].im||''}" aria-label="Agrandir">${pic(x.q[sel].im,'big')}</button>${inp(sel,sel===cur?'Ta réponse':'Corrige ta réponse')}
   <p class="ith">Tes réponses · touche une image passée pour la corriger</p><div class="itb" style="grid-template-columns:repeat(${Math.min(6,N)},minmax(0,1fr))">${x.q.map((q,j)=>j>cur?`<span class="itm lk">${j+1}</span>`:`<button class="itm ${j===sel?'on':''}" data-a="isel" data-key="${key}" data-j="${j}" aria-label="Image ${j+1}">${pic(q.im,'sm')}<i>${j+1}</i>${(Q?(t.qa?.[key]?.[j]||[]).length:(draft[`a|${key}|${j}`]??t.answers?.[key]?.[j]))?'<em>✓</em>':''}</button>`).join('')}</div>`}
- const lvl=Math.min(3,g.pl?.[key]??0),pts=PT[lvl],lk=LK[cur],nb=[4,8,12,16][lvl],v=lk||pts;
+ const lvl=Math.min(4,g.pl?.[key]??0),pts=PT[lvl]||0,lk=LK[cur],nb=[4,8,12,16,16][lvl],v=lk||pts;
  return`<div class="ich"><b>Image ${cur+1} <small>/ ${N}</small></b></div>
- <div class="ipot"><div><small>${lk?'Ta réponse vaut':lvl<3?'Si tu trouves maintenant':'Image entière'}</small><b>${v+' pt'+(v>1?'s':'')}</b></div><span class="ipt">${PT.map((p,k)=>`<i class="${lk?(p===lk?'on':''):k===lvl?'on':k<lvl?'past':''}">${p}</i>`).join('')}</span></div>
+ <div class="ipot"><div><small>${lk?'Ta réponse vaut':lvl>=4?'Temps écoulé':lvl<3?'Si tu trouves maintenant':'Image entière'}</small><b>${v+' pt'+(v>1?'s':'')}</b></div><span class="ipt">${PT.map((p,k)=>`<i class="${lk?(p===lk?'on':''):k===lvl?'on':k<lvl?'past':''}">${p}</i>`).join('')}</span></div>
  ${prgPic(x,x.q[cur].im,lvl,'big')}<div class="ibar"><i style="width:${nb/16*100}%"></i></div>
- ${lk?`<div class="ilkd"><b>Réponse verrouillée</b><span>« ${esc(ansOf(t,key,cur))} » · ${lk} pt${lk>1?'s':''} si c'est juste</span></div>`:pts?`${inp(cur,'Ta réponse')}<button class="btn blk y" data-a="lock" data-key="${key}" data-j="${cur}" data-p="${pts}">Je verrouille à ${pts} pt${pts>1?'s':''}</button>`:`<p class="hint">Image entière : plus de points possibles sur celle-ci.</p>`}
+ ${lk?`<div class="ilkd"><b>Réponse verrouillée</b><span>« ${esc(ansOf(t,key,cur))} » · ${lk} pt${lk>1?'s':''} si c'est juste</span></div>`:pts?`${inp(cur,'Ta réponse')}<button class="btn blk y" data-a="lock" data-key="${key}" data-j="${cur}" data-p="${pts}">Je verrouille à ${pts} pt${pts>1?'s':''}</button>`:`<p class="oq-lk">Temps écoulé : plus de réponse possible sur cette image.</p>`}
  ${cur?`<p class="ith">Images précédentes</p>${recap(cur)}`:''}`}
+/* à 30 s, la réponse écrite se verrouille toute seule (1 pt), même sans avoir appuyé sur « Verrouiller » */
+const ALK={};
+function autoLk(){const r=g?.r,ct=g?.ct?.[r];if(r==null||ct==null)return;const key=`${r}_${ct}`,x=th(r)[ct];
+ if(!x||!isPrg(x)||g.th?.[key]!=='open'||(g.pl?.[key]??0)<4)return;const j=g.cs?.[key]??0,t=teams.find(z=>z.id===me);
+ if(!t||t.lk?.[key]?.[j]||ALK[key+'|'+j])return;const v=((draft[`a|${key}|${j}`]??t.answers?.[key]?.[j]??'')+' '+(draft[`a|${key}|${BO+j}`]??t.answers?.[key]?.[BO+j]??'')).trim();
+ if(!v)return;ALK[key+'|'+j]=1;flush(key).then(()=>tcol().doc(me).set({lk:{[key]:{[j]:PT[3]}}},{merge:true}))}
 /* confettis une seule fois par secret trouvé */
 function cheer(){
  const t=g&&teams.find(x=>x.id===me),r=g?.r;if(!t||g.rd?.[r]!=='validated')return;
@@ -1721,7 +1728,7 @@ function tvScreen(){document.body.classList.add('tvm');if(!WL||WL.released)wake(
    if(!isPrg(x))ring=qtRing(x,key,j);
    top+=`<span>${RN} · Thème ${ct+1} · ${esc(pubTn(x,ct))}</span><span class="tv-rc">${L.filter(z=>z.ok).length}/${L.length} réponses reçues</span>`;
    if(x.qm==='bz'){const{w,hand}=bzQ(key,j);m=`<div class="tv-big tv-bz"><small>Buzzer · Question ${j+1} / ${N}</small>${x.ty==='img'?`<div class="tv-bzi">${pic(q.im,'full')}</div>`:x.ty==='txt'?`<h2>${x.tm==='lyr'?'« '+esc(q.p)+' … »':esc(q.p)}</h2>`:''}${w?`<div class="tv-bzh ok"><small>Point pour</small><b>${tnm(w)}</b></div>`:hand?`<div class="tv-bzh"><small>À la main</small><b>${esc(hand.name)}</b></div>`:x.vid?'<div class="ytslot tv-yt"></div>':`<h1>À vos buzzers</h1>`}</div>`}
-   else if(x.ty==='img'&&isPrg(x)){const l=Math.min(3,g.pl?.[key]??0);m=`<div class="tv-img">${prgPic(x,q.im,l,'full','')}<div class="tv-side"><small>Image ${j+1} / ${N}</small><b>${l<3?'Vaut '+PT[l]+' pts':'Image entière'}</b><div class="tv-pts">${PT.map((p,k)=>`<i class="${k===l?'on':k<l?'past':''}">${p}</i>`).join('')}</div></div></div>`}
+   else if(x.ty==='img'&&isPrg(x)){const l=Math.min(4,g.pl?.[key]??0);m=`<div class="tv-img">${prgPic(x,q.im,l,'full','')}<div class="tv-side"><small>Image ${j+1} / ${N}</small><b>${l>=4?'Temps écoulé':l<3?'Vaut '+PT[l]+' pts':'Image entière · 1 pt'}</b><div class="tv-pts">${PT.map((p,k)=>`<i class="${k===l?'on':k<l?'past':''}">${p}</i>`).join('')}</div></div></div>`}
    else if(x.ty==='img'&&x.im==='cl')m=`<div class="tv-grid">${x.q.map((qq,k)=>`<div><span>${k+1}</span>${pic(qq.im,'full')}</div>`).join('')}</div>`;
    else if(x.ty==='img')m=`<div class="tv-img one">${pic(q.im,'full')}<div class="tv-side"><small>Image ${j+1} / ${N}</small>${x.qm==='qcm'?tvCh(x,key,j):''}</div></div>`;
    else if(x.ty==='txt')m=`<div class="tv-big tv-txt"><small>Question ${j+1} / ${N}</small><h2>${x.tm==='lyr'?'« '+esc(q.p)+' … »':esc(q.p)}</h2>${x.qm==='qcm'?tvCh(x,key,j):`<p>${x.tm==='lyr'?'Écrivez la suite':'Écrivez votre réponse'}</p>`}</div>`;
@@ -2003,12 +2010,12 @@ function rscreen(r){
 /* ===== mode soirée : un seul écran à la fois, dans l'ordre de la soirée ===== */
 const PT=[10,5,3,1],RB=[12,20,25,30]; // dévoilement progressif : points selon le moment, bornes en secondes
 const elLvl=el=>{const i=RB.findIndex(b=>el<b);return i<0?3:i};
-const rvTxt=el=>el>=30?'Image entière · vaut encore 1 pt':`Vaut ${PT[elLvl(el)]} pt${PT[elLvl(el)]>1?'s':''} · encore ${Math.ceil(RB[elLvl(el)]-el)} s`;
+const rvTxt=el=>el>=30?'Temps écoulé · réponses bloquées':`Vaut ${PT[elLvl(el)]} pt${PT[elLvl(el)]>1?'s':''} · encore ${Math.ceil(RB[elLvl(el)]-el)} s`;
 let lvHide=0,LV=null; // LV : minuteur du dévoilement, tenu par le téléphone de l'admin
 const liveable=r=>g.r===r&&g.rd?.[r]==='open'||!g.rd?.[r]&&(r===0||g.rd?.[r-1]==='validated')&&(g.r<0||g.rd?.[g.r]==='validated');
 function lvArm(r,t,j){const x=th(r)[t];LV=x?.ty==='img'&&isPrg(x)?{key:`${r}_${t}`,j,el:0,last:performance.now(),run:true}:null;render()}
 setInterval(()=>{if(!ADMIN||!LV||!LV.run||!g)return;const now=performance.now();LV.el=Math.min(30,LV.el+(now-LV.last)/1000);LV.last=now;
- const l=elLvl(LV.el),cur=g.pl?.[LV.key]??0;if((g.cs?.[LV.key]??0)!==LV.j){LV=null;return}if(l>cur)gset({pl:{[LV.key]:l}});if(LV.el>=30){LV.run=false;render()}
+ const l=elLvl(LV.el),cur=g.pl?.[LV.key]??0;if((g.cs?.[LV.key]??0)!==LV.j){LV=null;return}if(LV.el>=30){LV.run=false;gset({pl:{[LV.key]:4}});const k=LV.key,j=LV.j;teams.forEach(t=>{if(!t.lk?.[k]?.[j]&&((t.answers?.[k]?.[j]||'')+(t.answers?.[k]?.[BO+j]||'')).trim())tcol().doc(t.id).set({lk:{[k]:{[j]:PT[3]}}},{merge:true})});render()}else if(l>cur)gset({pl:{[LV.key]:l}})
  const b=document.getElementById('lvb');if(b)b.style.width=(LV.el/30*100).toFixed(1)+'%';const tx=document.getElementById('lvt');if(tx)tx.textContent=rvTxt(LV.el)},200);
 /* ===== vidéos YouTube : un seul lecteur, gardé hors du rendu pour ne jamais être recréé.
    Il se pose au-dessus de l'emplacement .ytslot de l'écran affiché, rogné pour cacher titre et logo,
@@ -2146,7 +2153,7 @@ const slide=(a,label,sub,attrs)=>`<div class="sld" data-slide><i class="sl-f"></
 const expTxt=(x,q)=>x.qm==='qcm'?(q.c?.[0]||''):x.ty==='txt'?(q.r||''):[x.ea&&q.a,x.et&&q.t].filter(Boolean).join(' · ')+(x.eb&&q.b?` · ${bLab(x)} : ${q.b}`:'');
 function lvQ(r,t,x,key,j){const q=x.q[j],N=x.q.length,img=x.ty==='img';
  let h=(isPrg(x)?'':qtBar(x,key,j,'lv-qt')||(isTimed(x)?'':'<p class="lv-noqt">Pas de chrono pour ce thème</p>'))+`<div class="lv-qh"><b>Question ${j+1}</b><span>/ ${N}</span><div class="lv-dots" aria-hidden="true">${x.q.map((_,i)=>`<i class="${i<j?'dn':i===j?'cu':''}"></i>`).join('')}</div></div><div class="lv-b">`;
- if(img&&isPrg(x)){const l=Math.min(3,g.pl?.[key]??0),mine=LV&&LV.key===key&&LV.j===j,el=mine?LV.el:l>=3?30:(RB[l-1]||0);
+ if(img&&isPrg(x)){const l=Math.min(3,g.pl?.[key]??0),l4=(g.pl?.[key]??0)>=4,mine=LV&&LV.key===key&&LV.j===j,el=mine?LV.el:l4?30:l>=3?25:(RB[l-1]||0);
   h+=`${prgPic(x,q.im,l,'big','lv-img')}
   <div class="lv-rk"><div>${PT.map((p,i)=>`<span style="flex:${RB[i]-(RB[i-1]||0)}">${p} pt${p>1?'s':''}</span>`).join('')}</div><i id="lvb" style="width:${(el/30*100).toFixed(1)}%"></i></div>
   <div class="lv-row"><b id="lvt">${rvTxt(el)}</b><button class="btn gh sm" data-a="lvp" data-key="${key}" data-j="${j}">${mine&&LV.run?'Pause':el>=30?'Rejouer':el?'Reprendre':'Lancer'}</button></div>`}
@@ -2593,7 +2600,7 @@ document.addEventListener('click',async e=>{
  if(a==='bzr'){const k=b.dataset.key,j=+b.dataset.j;await gset({bz:{[k]:{[j]:{w:null,out:[]}}}});await Promise.all(teams.filter(t=>t.bzz?.[k]?.[j]!==undefined).map(t=>tcol().doc(t.id).set({bzz:{[k]:{[j]:FV.delete()}}},{merge:true})));return}
  if(a==='qsel'){qsel[b.dataset.key]={j:+b.dataset.j,at:+b.dataset.at};render()}
  if(a==='lock'){const k=b.dataset.key,j=+b.dataset.j,p=+b.dataset.p,T0=teams.find(x=>x.id===me),v=((draft[`a|${k}|${j}`]??T0?.answers?.[k]?.[j]??'')+' '+(draft[`a|${k}|${BO+j}`]??T0?.answers?.[k]?.[BO+j]??'')).trim();if(!v){alert('Écris ta réponse avant de verrouiller.');return}
-  if((g.cs?.[k]??0)!==j)return;await flush(k);tcol().doc(me).set({lk:{[k]:{[j]:p}}},{merge:true})}
+  if((g.cs?.[k]??0)!==j)return;const lv=g.pl?.[k]??0;if(lv>=4){render();return}await flush(k);tcol().doc(me).set({lk:{[k]:{[j]:Math.min(p,PT[Math.min(3,lv)])}}},{merge:true})}
  if(a==='gk'){const k=b.dataset.m;gk[k]=gk[k]?0:1;render()}
  if(a==='validate'){undoSnap('Corrections validées');
   const bt=fs.batch(),I=ri(r);
