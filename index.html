@@ -1219,7 +1219,12 @@ body.sk-school .rj-b{border-color:rgba(28,37,82,.25);background:#fff}
 /* ---------- téléphones allégés : décors et effets en boucle figés ; chrono, pochette floutée et apparition des images gardés ---------- */
 body:not(.tvm) .st.fun,body:not(.tvm) .gm h2,body:not(.tvm) .gm p::after,body:not(.tvm) .gbg b,body:not(.tvm) .gbg .nz,body:not(.tvm) .gbg::before,body:not(.tvm) .brand img,body:not(.tvm) .tbl-h,body:not(.tvm) .pd .cr,body:not(.tvm) .pd .medal,body:not(.tvm) .tnum.sx,body:not(.tvm) #skdeco,body:not(.tvm) #skdeco *,body:not(.tvm) #skdeco *::before,body:not(.tvm) #skdeco *::after{animation:none!important}
 body:not(.tvm) .qtc-t i{transition:transform .25s linear}
-.oq-rvb{margin:0}.oq-ok{margin:10px 0 0;text-align:center;font:800 14px Poppins;color:#3ee08f}.oq-okb{margin-top:10px}.lkf{border:0;padding:0;margin:0;min-width:0}
+.oq-rvb{margin:0}.oq-ok{margin:10px 0 0;text-align:center;font:800 14px Poppins;color:#3ee08f}.oq-okb{margin-top:10px}
+.okr{display:flex;gap:8px;align-items:flex-end;width:100%}.okr>:first-child{flex:1;min-width:0}
+.okb{flex:none;width:48px;height:48px;border-radius:14px;border:0;display:grid;place-items:center;cursor:pointer;background:#2fd47f;color:#04210f;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.okb svg{width:24px;height:24px}.okb.ed{background:transparent;color:var(--mut,#aab0e0);border:2px solid rgba(255,255,255,.25);box-shadow:none}
+.okr.on .in{border-color:#2fd47f;opacity:1}.okr.on .in:disabled{color:inherit;-webkit-text-fill-color:currentColor}
+fieldset:disabled .okb,.lkf .okb{display:none}.okh{margin:6px 0 0;font:600 12px Poppins;color:var(--mut,#aab0e0)}.lkf{border:0;padding:0;margin:0;min-width:0}
 
 /* ---------- Préparer en écrans ---------- */
 .a-crumb{display:flex;align-items:center;gap:10px;margin:0 0 12px}
@@ -1650,7 +1655,12 @@ function qcmPlay(t,x,key,s){if(s!=='open')return QH+x.q.map((q,j)=>qchoice(t,x,k
  ${x.ty==='txt'&&x.q[j].p?`<p class="qf-p">${esc(x.q[j].p)}</p>`:''}${qchoice(t,x,key,j,s,false)}<p class="bnh">Touche ta réponse : <b>1 pt</b> si c'est la bonne. Modifiable jusqu'à la fermeture du thème.</p></div>`}
 const qsel={};
 /* réponse validée par l'équipe : verrouillée pour de bon */
-const OKL={},isOk=(t,key,j)=>!!(t.ok?.[key]?.[j]||OKL[key+'|'+j]);
+const OKL={},isOk=(t,key,j)=>{const l=OKL[key+'|'+j];return l!=null?l:!!t.ok?.[key]?.[j]};
+const ICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ IPN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+/* petit bouton en bout de case : ✓ vert pour verrouiller, crayon pour modifier */
+const okBtn=(on,a,key,j,extra='')=>on?`<button class="okb ed" data-a="${a}" data-key="${key}" data-j="${j}" data-v="0"${extra} aria-label="Modifier ma réponse">${IPN}</button>`:`<button class="okb" data-a="${a}" data-key="${key}" data-j="${j}" data-v="1"${extra} aria-label="Valider ma réponse">${ICK}</button>`;
+const okRow=(t,key,j,inner)=>`<div class="okr${isOk(t,key,j)?' on':''}">${inner}${okBtn(isOk(t,key,j),'okq',key,j)}</div>`;
 function lockQ(h,t,key){for(let j=0;j<QMAX;j++){if(!isOk(t,key,j))continue;
  for(const k of [`a|${key}|${j}`,`a|${key}|${BO+j}`])h=h.split(`data-k="${k}"`).join(`data-k="${k}" disabled`);
  h=h.replace(new RegExp(`data-a="qcm" data-key="${key}" data-j="${j}" data-c="\\d+"`,'g'),'disabled')}return h}
@@ -1661,12 +1671,13 @@ function qchoice(t,x,key,j,s,num){const q=x.q[j],A=t.qa?.[key]?.[j]||[],v=A.leng
 /* manche images côté joueur : classique, carrousel ou progressif */
 /* champs à écrire d'une question : artiste et / ou titre, puis le bonus (libellé au choix) */
 const fldIn=(t,x,key,j)=>{const kk=`a|${key}|${j}`,kb=`a|${key}|${BO+j}`;return`<div class="qf2">${x.ea||x.et?`<input class="in" data-k="${kk}" autocomplete="off" enterkeyhint="done" placeholder="${x.ea&&x.et?'Artiste - Titre':x.ea?'Artiste':'Titre'}" value="${esc(draft[kk]??t.answers?.[key]?.[j]??'')}">`:''}${x.eb?`<input class="in bn" data-k="${kb}" autocomplete="off" enterkeyhint="done" placeholder="${esc(bLab(x))}" value="${esc(draft[kb]??t.answers?.[key]?.[BO+j]??'')}">`:''}</div>`};
+const fldOk=(t,x,key,j)=>okRow(t,key,j,fldIn(t,x,key,j));
 const ansOf=(t,key,j)=>[t.answers?.[key]?.[j],t.answers?.[key]?.[BO+j]].filter(v=>String(v||'').trim()).join(' · ');
 /* texte libre côté joueur : chaque vers (ou question) avec sa case réponse */
 function txtPlay(t,x,key,s){const ly=x.tm==='lyr';return x.q.map((q,j)=>{const kk=`a|${key}|${j}`,nw=String(q.r||'').trim().split(/\s+/).filter(Boolean).length;
- return`<div class="tq"><span class="tq-n">${j+1}</span><p class="tq-p">${ly?'« '+esc(q.p)+' <b>…</b> »':esc(q.p)}</p>${ly&&nw?`<div class="tq-w" aria-label="${nw} mots à trouver">${'<i></i>'.repeat(Math.min(nw,12))}</div>`:''}<input class="in" data-k="${kk}" autocomplete="off" enterkeyhint="next" placeholder="${ly?'La suite…':'Ta réponse'}" value="${esc(draft[kk]??t.answers?.[key]?.[j]??'')}">${ly&&nw?`<small class="tq-h">${nw} mot${nw>1?'s':''}</small>`:''}</div>`}).join('')}
+ return`<div class="tq"><span class="tq-n">${j+1}</span><p class="tq-p">${ly?'« '+esc(q.p)+' <b>…</b> »':esc(q.p)}</p>${ly&&nw?`<div class="tq-w" aria-label="${nw} mots à trouver">${'<i></i>'.repeat(Math.min(nw,12))}</div>`:''}${okRow(t,key,j,`<input class="in" data-k="${kk}" autocomplete="off" enterkeyhint="next" placeholder="${ly?'La suite…':'Ta réponse'}" value="${esc(draft[kk]??t.answers?.[key]?.[j]??'')}">`)}${ly&&nw?`<small class="tq-h">${nw} mot${nw>1?'s':''}</small>`:''}</div>`}).join('')}
 function imgPlay(t,x,key,s){
- const Q=x.qm==='qcm',A=j=>esc(draft[`a|${key}|${j}`]??t.answers?.[key]?.[j]??''),inp=(j,ph)=>Q?qchoice(t,x,key,j,s,false):fldIn(t,x,key,j);
+ const Q=x.qm==='qcm',A=j=>esc(draft[`a|${key}|${j}`]??t.answers?.[key]?.[j]??''),inp=(j,ph)=>Q?qchoice(t,x,key,j,s,false):fldOk(t,x,key,j);
  const N=x.q.length,LK=t.lk?.[key]||{},cur=Math.max(0,Math.min(N-1,g.cs?.[key]??0));
  const list=()=>x.q.map((q,j)=>`<div class="iq"><button class="izm" data-a="zoom" data-id="${q.im||''}" aria-label="Agrandir l'image ${j+1}"><span class="ibn">${j+1}</span>${pic(q.im)}</button>${inp(j,'Ta réponse '+(j+1))}</div>`).join('');
  const recap=n=>`<div class="ipl">${x.q.slice(0,n).map((q,j)=>`<div><b>${j+1}</b><span>${esc(ansOf(t,key,j)||'—')}</span><em>${LK[j]?LK[j]+' pt'+(LK[j]>1?'s':''):'non verrouillée'}</em></div>`).join('')}</div>`;
@@ -1681,7 +1692,7 @@ function imgPlay(t,x,key,s){
  return`<div class="ich"><b>Image ${cur+1} <small>/ ${N}</small></b></div>
  <div class="ipot"><div><small>${lk?'Ta réponse vaut':lvl>=4?'Temps écoulé':lvl<3?'Si tu trouves maintenant':'Image entière'}</small><b>${v+' pt'+(v>1?'s':'')}</b></div><span class="ipt">${PT.map((p,k)=>`<i class="${lk?(p===lk?'on':''):k===lvl?'on':k<lvl?'past':''}">${p}</i>`).join('')}</span></div>
  ${prgPic(x,x.q[cur].im,lvl,'big')}<div class="ibar"><i style="width:${nb/16*100}%"></i></div>
- ${lk?`<div class="ilkd"><b>Réponse verrouillée</b><span>« ${esc(ansOf(t,key,cur))} » · ${lk} pt${lk>1?'s':''} si c'est juste</span></div>`:pts?`${inp(cur,'Ta réponse')}<button class="btn blk y" data-a="lock" data-key="${key}" data-j="${cur}" data-p="${pts}">Je verrouille à ${pts} pt${pts>1?'s':''}</button>`:`<p class="oq-lk">Temps écoulé : plus de réponse possible sur cette image.</p>`}
+ ${lvl>=4&&!lk?`<p class="oq-lk">Temps écoulé : plus de réponse possible sur cette image.</p>`:`<div class="okr${lk?' on':''}">${lk?fldIn(t,x,key,cur).replace(/data-k=/g,'disabled data-k='):fldIn(t,x,key,cur)}${lk?(lvl<4?okBtn(true,'unlk',key,cur):''):okBtn(false,'lock',key,cur,` data-p="${pts}"`)}</div><p class="okh">${lk?`Verrouillée à ${lk} pt${lk>1?'s':''}`+(lvl<4?' · le crayon la rouvre, tu la revalides au tarif du moment':''):`Valide avec ✓ : ${pts} pt${pts>1?'s':''} maintenant`}</p>`}
  ${cur?`<p class="ith">Images précédentes</p>${recap(cur)}`:''}`}
 /* à 30 s, la réponse écrite se verrouille toute seule (1 pt), même sans avoir appuyé sur « Verrouiller » */
 const ALK={};
@@ -1796,8 +1807,8 @@ function team(){
    if(x.eb)h+=`<p class="bnh">Bonus : <b>${esc(bLab(x))}</b> · +1 pt par bonus trouvé</p>`;
    if(x.vid&&play&&g.ct?.[r]===i)h+=`<div class="ytslot p-yt"></div><p class="hint" style="margin:6px 0 12px">Question ${(g.cs?.[key]??0)+1} · ${g.vsnd?'son sur ton téléphone':'regarde, le son passe dans la salle'}</p>`;
    const one=play&&g.one?.[key]&&!g.cd?.[r]&&!isPrg(x)&&x.qm!=='bz'?onePlay(t,x,key,i,r):null,rev=play&&g.one?.[key]&&!g.cd?.[r]&&!isPrg(x)&&x.qm!=='bz'&&one===null;
-   if(rev)h+=`<div class="oq-rv"><b>Fin du thème : relis tes réponses</b><span>Tu peux corriger jusqu'à la fermeture du thème. Les réponses validées restent verrouillées.</span></div>`;
-   if(one)h+=one;else if(x.qm==='bz')h+=bzPlay(t,x,key,s);else if(x.ty==='txt'&&x.qm!=='qcm')h+=txtPlay(t,x,key,s);else if(x.ty==='img')h+=imgPlay(t,x,key,s);else if(x.qm==='qcm')h+=qcmPlay(t,x,key,s);else for(let j=0;j<x.q.length;j++){const kk=`a|${key}|${j}`,kb=`a|${key}|${BO+j}`;h+=`<div class="qi"><i>${j+1}</i><div class="qf">${x.ea||x.et?`<input class="in" data-k="${kk}" autocomplete="off" enterkeyhint="next" placeholder="${x.ea&&x.et?'Artiste - Titre':x.ea?'Artiste':'Titre'}" value="${esc(draft[kk]??t.answers?.[key]?.[j]??'')}">`:''}${x.eb?`<input class="in bn" data-k="${kb}" autocomplete="off" enterkeyhint="next" placeholder="+1 ${esc(bLab(x))}" value="${esc(draft[kb]??t.answers?.[key]?.[BO+j]??'')}">`:''}</div></div>`}
+   if(rev)h+=`<div class="oq-rv"><b>Fin du thème : relis tes réponses</b><span>Tu peux corriger jusqu'à la fermeture du thème : touche le crayon pour modifier une réponse validée.</span></div>`;
+   if(one)h+=one;else if(x.qm==='bz')h+=bzPlay(t,x,key,s);else if(x.ty==='txt'&&x.qm!=='qcm')h+=txtPlay(t,x,key,s);else if(x.ty==='img')h+=imgPlay(t,x,key,s);else if(x.qm==='qcm')h+=qcmPlay(t,x,key,s);else for(let j=0;j<x.q.length;j++){const kk=`a|${key}|${j}`,kb=`a|${key}|${BO+j}`;h+=`<div class="qi"><i>${j+1}</i>${okRow(t,key,j,`<div class="qf">${x.ea||x.et?`<input class="in" data-k="${kk}" autocomplete="off" enterkeyhint="next" placeholder="${x.ea&&x.et?'Artiste - Titre':x.ea?'Artiste':'Titre'}" value="${esc(draft[kk]??t.answers?.[key]?.[j]??'')}">`:''}${x.eb?`<input class="in bn" data-k="${kb}" autocomplete="off" enterkeyhint="next" placeholder="+1 ${esc(bLab(x))}" value="${esc(draft[kb]??t.answers?.[key]?.[BO+j]??'')}">`:''}</div>`)}</div>`}
    h+=x.qm==='bz'||one||isPrg(x)||!play?'':`<p class="mut" style="margin:4px 0 0">Enregistré automatiquement.</p>`;
    {const c=lockQ(h.slice(h0),t,key);h=h.slice(0,h0)+(s==='closed'?`<fieldset class="lkf" disabled>${c}</fieldset>`:c)}
    h+=`</div>`;
@@ -2124,10 +2135,10 @@ function onePlay(t,x,key,i,r){const N=x.q.length,j=Math.max(0,Math.min(N-1,g.cs?
  if(x.ty==='img')m=`<button class="oq-img" data-a="zoom" data-id="${q.im||''}" aria-label="Agrandir l'image">${pic(q.im,'full')}</button>`;
  else if(x.ty==='txt')m=`<p class="qf-p">${x.tm==='lyr'?'« '+esc(q.p)+' <b>…</b> »':esc(q.p)}</p>`;
  let a=Q?qchoice(t,x,key,j,over||lk?'closed':'open',false):x.ty==='txt'?(()=>{const kk=`a|${key}|${j}`;return`<input class="in" data-k="${kk}" autocomplete="off" enterkeyhint="done" placeholder="${x.tm==='lyr'?'La suite…':'Ta réponse'}" value="${esc(draft[kk]??t.answers?.[key]?.[j]??'')}">`})():fldIn(t,x,key,j);
+ if(!Q)a=okRow(t,key,j,a);
  return`<div class="oq ${over?'lk':''}"><div class="oq-h"><b>Question ${j+1} <small>/ ${N}</small></b><div class="oq-d" aria-hidden="true">${x.q.map((_,k)=>`<i class="${k<j?'ps':k===j?'cu':''}"></i>`).join('')}</div></div>
-  ${qtBar(x,key,j)}${m}<fieldset class="oq-a" ${over||lk?'disabled':''}>${a}</fieldset>
-  ${lk?'<p class="oq-ok">Réponse validée et verrouillée</p>':over?'':`<button class="btn blk y oq-okb" data-a="okq" data-key="${key}" data-j="${j}">Valider ma réponse</button>`}
-  ${over?'<p class="oq-lk">Temps écoulé. Tu pourras revoir ta réponse à la fin du thème.</p>':lk?'':!T&&j===N-1&&N>1?`<button class="btn gh blk oq-rvb" data-a="revth" data-key="${key}">Revoir les réponses du thème</button>`:`<p class="bnh">${j?'Les questions passées se rouvrent à la fin du thème.':T?'Réponds avant la fin du chrono.':'Réponds à la question.'}</p>`}</div>`}
+  ${qtBar(x,key,j)}${m}<fieldset class="oq-a" ${over||(lk&&Q)?'disabled':''}>${a}</fieldset>
+  ${over?'<p class="oq-lk">Temps écoulé. Tu pourras revoir ta réponse à la fin du thème.</p>':!T&&j===N-1&&N>1?`<button class="btn gh blk oq-rvb" data-a="revth" data-key="${key}">Revoir les réponses du thème</button>`:`<p class="bnh">${j?'Les questions passées se rouvrent à la fin du thème.':T?'Réponds avant la fin du chrono.':'Réponds à la question.'}</p>`}</div>`}
 function answered(t,x,key,j){if(x.qm==='bz')return t.bzz?.[key]?.[j]!=null;if(x.ty==='img'&&isPrg(x))return!!t.lk?.[key]?.[j];if(x.qm==='qcm')return!!(t.qa?.[key]?.[j]||[]).length;return!!ansOf(t,key,j)}
 function rcvOf(r,x,key,j){const TM=r===FI()?teams.filter(t=>inFinal(t.id)):teams;return TM.map(t=>({t,ok:answered(t,x,key,j)}))}
 function rcvBar(r,x,key,j){const L=rcvOf(r,x,key,j),n=L.filter(z=>z.ok).length;return`<div class="lv-rcv"><b>${n}/${L.length}</b><span>réponses reçues</span><span class="lv-rcd">${L.map(z=>`<i class="${z.ok?'ok':''}" title="${esc(z.t.name)}">${esc((z.t.name||'?').replace(/^(les?|la|team)\s+/i,'').slice(0,2).toUpperCase())}</i>`).join('')}</span></div>`}
@@ -2486,7 +2497,7 @@ document.addEventListener('click',async e=>{
  if(a==='rename'){const id=b.dataset.id,k='tn|'+id,tm0=teams.find(x=>x.id===id),n=(draft[k]??tm0?.name??'').trim();if(!n)return;await tcol().doc(id).update({name:n});delete draft[k];b.textContent='Renommée'}
  if(a==='delteam'){const id=b.dataset.id,tm0=teams.find(x=>x.id===id);if(confirm("Supprimer l'équipe "+(tm0?.name||'')+" ? Ses réponses et ses points seront effacés.")){await tcol().doc(id).delete();[mk,gk].forEach(o=>Object.keys(o).forEach(k=>{if(k.startsWith(sid+'|'+id+'|'))delete o[k]}));delete draft['tn|'+id]}}
  if(a==='exp'){exp[b.dataset.key]=b.dataset.sh!=='1';render()}
- if(a==='okq'){const key=b.dataset.key,j=+b.dataset.j;OKL[key+'|'+j]=1;render();await flush(key);tcol().doc(me).set({ok:{[key]:{[j]:true}}},{merge:true});return}
+ if(a==='okq'){const key=b.dataset.key,j=+b.dataset.j,on=b.dataset.v==='1';OKL[key+'|'+j]=on;render();if(on){await flush(key);document.activeElement?.blur?.()}else{const e=document.querySelector(`[data-k="a|${key}|${j}"],[data-k="a|${key}|${BO+j}"]`);e?.focus()}tcol().doc(me).set({ok:{[key]:{[j]:on}}},{merge:true});return}
  if(a==='done'){const key=`${g.r}_${t}`;await flush(key);exp[key]=false;tcol().doc(me).set({done:{[key]:true}},{merge:true})}
  if(a==='newsess'){const n=(draft.nt||draft.nn||'').trim()||'Soirée du '+new Date(draft.nd||Date.now()).toLocaleDateString('fr-FR'),NR=draft.nrd||3;
   const rounds={};for(let i=0;i<=NR;i++)rounds[i]=[blank(),blank(),blank()];
@@ -2601,6 +2612,7 @@ document.addEventListener('click',async e=>{
  if(a==='qsel'){qsel[b.dataset.key]={j:+b.dataset.j,at:+b.dataset.at};render()}
  if(a==='lock'){const k=b.dataset.key,j=+b.dataset.j,p=+b.dataset.p,T0=teams.find(x=>x.id===me),v=((draft[`a|${k}|${j}`]??T0?.answers?.[k]?.[j]??'')+' '+(draft[`a|${k}|${BO+j}`]??T0?.answers?.[k]?.[BO+j]??'')).trim();if(!v){alert('Écris ta réponse avant de verrouiller.');return}
   if((g.cs?.[k]??0)!==j)return;const lv=g.pl?.[k]??0;if(lv>=4){render();return}await flush(k);tcol().doc(me).set({lk:{[k]:{[j]:Math.min(p,PT[Math.min(3,lv)])}}},{merge:true})}
+ if(a==='unlk'){const k=b.dataset.key,j=+b.dataset.j;if((g.pl?.[k]??0)>=4||(g.cs?.[k]??0)!==j)return;await tcol().doc(me).set({lk:{[k]:{[j]:FV.delete()}}},{merge:true});setTimeout(()=>document.querySelector(`[data-k="a|${k}|${j}"],[data-k="a|${k}|${BO+j}"]`)?.focus(),150);return}
  if(a==='gk'){const k=b.dataset.m;gk[k]=gk[k]?0:1;render()}
  if(a==='validate'){undoSnap('Corrections validées');
   const bt=fs.batch(),I=ri(r);
