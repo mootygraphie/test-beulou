@@ -2539,7 +2539,7 @@ document.addEventListener('click',async e=>{
  if(a==='sndopt'){await gset({snd:!g.snd});if(!g.snd)gset({np:FV.delete()})}
  if(a==='qr'){qrModal()}
  if(a==='share'){const tv=!!b.dataset.tv,u=location.origin+location.pathname+'?s='+sid+(tv?'&tv':''),t=g.title||g.name||'Beulou Test';
-  if(navigator.share){try{await navigator.share({title:t,text:tv?'Écran projection · '+t:'Rejoins la partie · '+t,url:u})}catch(x){}}
+  if(navigator.share){try{await navigator.share({url:u}) /* lien seul : avec un texte en plus, « Copier » sur iPhone et Mac ne copie que le texte */}catch(x){}}
   else{try{await navigator.clipboard.writeText(u);b.innerHTML=SHI+' Lien copié';setTimeout(()=>{b.innerHTML=SHI+' Partager'},1800)}catch(x){prompt('Copie ce lien :',u)}}}
  if(a==='copy'){try{await navigator.clipboard.writeText(location.origin+location.pathname+'?s='+sid+(b.dataset.tv?'&tv':''));b.textContent='Copié'}catch(x){b.textContent='Copie impossible'}}
  if(a==='saveinfo'){b.disabled=true;try{await gset({name:(draft.sn??g.name??'').trim(),title:(draft.stt??g.title??'').trim(),date:draft.sdt??g.date??''});draft.sn=draft.stt=draft.sdt=undefined;render()}catch(x){b.disabled=false;alert('Enregistrement impossible : '+(x.message||x))}}
