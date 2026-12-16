@@ -2169,7 +2169,7 @@ const slide=(a,label,sub,attrs)=>`<div class="sld" data-slide><i class="sl-f"></
 ['pointerdown','pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{if(ev==='pointerdown'){const p=e.target.closest?.('[data-peek]');if(p)p.classList.add('show')}else document.querySelectorAll('.peek.show').forEach(p=>p.classList.remove('show'))}));
 const expTxt=(x,q)=>x.qm==='qcm'?(q.c?.[0]||''):x.ty==='txt'?(q.r||''):[x.ea&&q.a,x.et&&q.t].filter(Boolean).join(' · ')+(x.eb&&q.b?` · ${bLab(x)} : ${q.b}`:'');
 function lvQ(r,t,x,key,j){const q=x.q[j],N=x.q.length,img=x.ty==='img';
- let h=(isPrg(x)?'':qtBar(x,key,j,'lv-qt')||(isTimed(x)?'':'<p class="lv-noqt">Pas de chrono pour ce thème</p>'))+`<div class="lv-qh"><b>Question ${j+1}</b><span>/ ${N}</span><div class="lv-dots" aria-hidden="true">${x.q.map((_,i)=>`<i class="${i<j?'dn':i===j?'cu':''}"></i>`).join('')}</div></div><div class="lv-b">`;
+ let h=(isPrg(x)?'':qtBar(x,key,j,'lv-qt')+(qtOver(x,key,j)?`<button class="btn gh sm blk lv-rqt" data-a="rqt" data-key="${key}" data-j="${j}">Relancer le chrono (${x.qt} s)</button>`:'')||(isTimed(x)?'':'<p class="lv-noqt">Pas de chrono pour ce thème</p>'))+`<div class="lv-qh"><b>Question ${j+1}</b><span>/ ${N}</span><div class="lv-dots" aria-hidden="true">${x.q.map((_,i)=>`<i class="${i<j?'dn':i===j?'cu':''}"></i>`).join('')}</div></div><div class="lv-b">`;
  if(img&&isPrg(x)){const l=Math.min(3,g.pl?.[key]??0),l4=(g.pl?.[key]??0)>=4,mine=LV&&LV.key===key&&LV.j===j,el=mine?LV.el:l4?30:l>=3?25:(RB[l-1]||0);
   h+=`${prgPic(x,q.im,l,'big','lv-img')}
   <div class="lv-rk"><div>${PT.map((p,i)=>`<span style="flex:${RB[i]-(RB[i-1]||0)}">${p} pt${p>1?'s':''}</span>`).join('')}</div><i id="lvb" style="width:${(el/30*100).toFixed(1)}%"></i></div>
@@ -2446,7 +2446,7 @@ async function delTeams(){const bt=fs.batch();teams.forEach(x=>bt.delete(tcol().
 async function resetRound(r){
  const D=FV.delete(),keys=th(r).map((_,i)=>`${r}_${i}`),bt=fs.batch();
  teams.forEach(t=>{const o={['x2.'+r]:D,['guess.R'+r]:D,['gok.R'+r]:D};keys.forEach(k=>{o['qa.'+k]=D;o['lk.'+k]=D;o['answers.'+k]=D;o['done.'+k]=D;o['marks.'+k]=D;o['guess.'+k]=D;o['gok.'+k]=D});bt.update(tcol().doc(t.id),o)});
- const so={['rd.'+r]:D,['ct.'+r]:D,['cd.'+r]:D};keys.forEach(k=>{so['th.'+k]=D;so['cs.'+k]=D;so['pl.'+k]=D});if(r===FI())Object.assign(so,{fz:D,tb:D,tbp:D,over:D});if(g.r===r)so.r=-1;bt.update(sdoc(),so);
+ const so={['rd.'+r]:D,['ct.'+r]:D,['cd.'+r]:D};keys.forEach(k=>{so['th.'+k]=D;so['cs.'+k]=D;so['pl.'+k]=D;so['tq.'+k]=D;so['one.'+k]=D;so['bz.'+k]=D});if(r===FI())Object.assign(so,{fz:D,tb:D,tbp:D,over:D});if(g.r===r)so.r=-1;bt.update(sdoc(),so);
  await bt.commit();mk={};gk={};
 }
 const PEND={};const later=(key,fn)=>{clearTimeout(timers[key]);PEND[key]=fn;timers[key]=setTimeout(()=>{delete PEND[key];fn()},500)};
@@ -2598,8 +2598,9 @@ document.addEventListener('click',async e=>{
  if(a==='tbp'){const id=b.dataset.id,d=+b.dataset.d;if(d<0&&!(g.tbp?.[id]>0))return;gset({tbp:{[id]:FV.increment(d)}})}
  if(a==='tbok'){await gset({over:true});tab='rank';render();window.scrollTo(0,0)}
  if(a==='lvclose'){undoSnap('Thème '+(t+1)+' fermé');AU.pause();await gset({th:{[`${r}_${t}`]:'closed'}});return}
- if(a==='lvth'){undoSnap('Thème '+(t+1)+' ouvert');const k=`${r}_${t}`;AU.pause();topNext=1;const x0=th(r)[t];await gset({th:{[k]:'open'},ct:{[r]:t},cs:{[k]:0},pl:{[k]:0},one:{[k]:true},...(x0&&!needsPlay(x0,0)?{tq:{[k]:{j:0,at:Date.now()}}}:{})});lvArm(r,t,0);window.scrollTo(0,0)}
- if(a==='lvq'){const k=`${r}_${t}`,N=th(r)[t]?.q.length||1,j=Math.max(0,Math.min(N-1,(g.cs?.[k]??0)+(+b.dataset.d)));AU.pause();const x0=th(r)[t];await gset({cs:{[k]:j},pl:{[k]:0},...(x0&&!needsPlay(x0,j)?{tq:{[k]:{j,at:Date.now()}}}:{})});lvArm(r,t,j)}
+ if(a==='lvth'){undoSnap('Thème '+(t+1)+' ouvert');const k=`${r}_${t}`;AU.pause();topNext=1;const x0=th(r)[t];await gset({th:{[k]:'open'},ct:{[r]:t},cs:{[k]:0},pl:{[k]:0},one:{[k]:true},tq:{[k]:x0&&!needsPlay(x0,0)?{j:0,at:Date.now()}:FV.delete()}});lvArm(r,t,0);window.scrollTo(0,0)}
+ if(a==='rqt'){const k=b.dataset.key,j=+b.dataset.j;if((g.cs?.[k]??0)!==j)return;await gset({tq:{[k]:{j,at:Date.now()}}});return}
+ if(a==='lvq'){const k=`${r}_${t}`,N=th(r)[t]?.q.length||1,j=Math.max(0,Math.min(N-1,(g.cs?.[k]??0)+(+b.dataset.d)));AU.pause();const x0=th(r)[t];await gset({cs:{[k]:j},pl:{[k]:0},tq:{[k]:x0&&!needsPlay(x0,j)?{j,at:Date.now()}:FV.delete()}});lvArm(r,t,j)}
  if(a==='lvp'){const k=b.dataset.key,j=+b.dataset.j;if(!LV||LV.key!==k||LV.j!==j)LV={key:k,j,el:0,last:performance.now(),run:false};
   if(LV.el>=30){LV.el=0;LV.run=true;await gset({pl:{[k]:0}})}else LV.run=!LV.run;LV.last=performance.now();render()}
  if(a==='lvexit'){lvHide=1;render()}
@@ -2636,7 +2637,7 @@ document.addEventListener('click',async e=>{
  if(a==='closeov')document.querySelector('.ov')?.remove();
  if(a==='resetround'&&confirm('Réinitialiser '+RNf(r)+' ? Réponses, x2 et points de cette manche seront effacés.'))resetRound(r);
  if(a==='clrteams')delTeams();
- if(a==='reset'){await delTeams();await sdoc().update({r:-1,th:{},rd:{},cs:{},pl:{},ct:{},cd:{},fz:FV.delete(),tb:FV.delete(),tbp:FV.delete(),over:FV.delete()})}
+ if(a==='reset'){await delTeams();await sdoc().update({r:-1,th:{},rd:{},cs:{},pl:{},ct:{},cd:{},tq:FV.delete(),one:FV.delete(),bz:FV.delete(),np:FV.delete(),yt:FV.delete(),fz:FV.delete(),tb:FV.delete(),tbp:FV.delete(),over:FV.delete()})}
  if(a==='delsess'){const id=sid;view='list';bind(null);try{await delSession(id)}catch(e){alert('Suppression impossible : '+(e.message||e))}render()}
  if(a==='sren'){renS=b.dataset.id;const S=sessions.find(x=>x.id===renS);draft['sr|'+renS]=S?.name||'';render();setTimeout(()=>{const el=document.querySelector(`[data-k="sr|${renS}"]`);if(el){el.focus();el.select()}},30)}
  if(a==='srx'){renS=null;render()}
