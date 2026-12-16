@@ -1445,7 +1445,9 @@ function podium(){const P=place(FI()).slice(0,3),o=[P[1],P[0],P[2]],cl=['p2','p1
 const rankHtml=()=>{const i=rankInner();return i?`<div class="c">${i}</div>`:''};
 const GB='<div class="gbg"><b></b><b></b><b></b><b></b><b></b><b></b><div class="nz"></div></div>';
 const GC=(t,sub)=>`<div class="gm"><h2>${t}</h2>${sub?`<p>${sub}</p>`:''}</div>`;
-const gset=o=>sdoc().set(o,{merge:true});
+/* chrono : l'admin démarre son chrono quand le serveur a reçu la question (comme les autres écrans qui la reçoivent), pas au moment du clic */
+let LRTT=null;
+const gset=o=>{const t0=performance.now(),p=sdoc().set(o,{merge:true});if(o&&o.tq)p.then(()=>{const r=Math.min(3000,Math.round(performance.now()-t0));LRTT=LRTT==null?r:Math.min(LRTT,r);render()}).catch(()=>{});return p};
 /* images : une par document (bt_sessions/{sid}/imgs/{id}), chargées à la demande et gardées en mémoire */
 const IMG={},IMGP={},isel={};let zoomId=null,pickT=null;
 function isrc(id){if(!id)return'';if(IMG[id]!=null)return IMG[id];if(!IMGP[id]&&sid){IMGP[id]=1;sdoc().collection('imgs').doc(id).get().then(d=>{IMG[id]=d.data()?.d||'';render()}).catch(()=>{IMG[id]=''})}return null}
@@ -2101,12 +2103,15 @@ const QTS=[0,15,20,30,45,60];
 const needsPlay=(x,j)=>!!((x.sup==='mus'&&x.disp==='ext'&&x.q[j]?.dz)||(x.vid&&x.q[j]?.yt));
 /* chaque écran cale le chrono sur l'instant où il reçoit le départ : les horloges des appareils peuvent différer de quelques secondes.
    SKW = écart mesuré entre l'horloge de l'admin et celle de cet écran (utile après une actualisation en cours de question). */
-let QST={},SKW=null;try{const v=localStorage.getItem('bt_skw');if(v!=null)SKW=+v}catch(e){}
+/* chrono des joueurs et de la projection : décalage stable = plus petit délai observé entre l'envoi de l'admin et la réception ici
+   (horloges différentes + réseau). On ne se cale pas sur l'arrivée de chaque message, qui varie de quelques centaines de ms. */
+let QST={},SKW=null,SKA=[],SKWS=null;
 function qtSeen(first){if(ADMIN||!g?.tq)return;const now=Date.now();
+ if(SKWS!==sid){SKWS=sid;SKA=[];try{const v=JSON.parse(localStorage.getItem('bt_skw_'+sid)||'null');if(v&&now-v.t<12*3600e3&&Array.isArray(v.a))SKA=v.a}catch(e){}SKW=SKA.length?Math.min(...SKA):null}
  for(const o of Object.values(g.tq)){if(!o||!o.at)continue;const id=o.at+'|'+o.j;if(QST[id]!=null)continue;const dt=now-o.at;
-  if(!first&&Math.abs(dt-(SKW??0))<8000){QST[id]=now;SKW=SKW==null?dt:Math.min(SKW,dt);try{localStorage.setItem('bt_skw',String(SKW))}catch(e){}}
-  else QST[id]=o.at+(SKW||0)}}
-const qtOf=(x,key,j)=>{const d=+x.qt||0;if(!d)return null;const o=g?.tq?.[key];return{d,end:o&&o.j===j?(ADMIN?o.at:(QST[o.at+'|'+o.j]??o.at+(SKW||0)))+d*1000:0}};
+  if(!first){SKA=[...SKA,dt].slice(-8);SKW=Math.min(...SKA);try{localStorage.setItem('bt_skw_'+sid,JSON.stringify({a:SKA,t:now}))}catch(e){}} // les 8 dernières mesures : si l'horloge du téléphone se recale, on suit
+  QST[id]=o.at+(SKW||0)}}
+const qtOf=(x,key,j)=>{const d=+x.qt||0;if(!d)return null;const o=g?.tq?.[key];return{d,end:o&&o.j===j?(ADMIN?o.at+(LRTT??0):(QST[o.at+'|'+o.j]??o.at+(SKW||0)))+d*1000:0}};
 const qtOver=(x,key,j)=>{const T=qtOf(x,key,j);return!!(T&&T.end&&Date.now()>=T.end)};
 const qtL=T=>T.end?Math.max(0,(T.end-Date.now())/1000):T.d,qtF=T=>(qtL(T)/T.d).toFixed(3);
 const qtTxt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -2125,7 +2130,7 @@ let QTV={},QTR='';
   if(hot&&!ADMIN&&!TVM){const k=end+'|'+sec;if(!QTV[k]){QTV[k]=1;try{navigator.vibrate?.(45)}catch(e){}}}});
  const ex=[...document.querySelectorAll('.qtc[data-end]')].filter(el=>+el.dataset.end&&now>=+el.dataset.end).map(el=>el.dataset.end).join();
  if(ex!==QTR){QTR=ex;if(ex&&typeof render==='function')render()}
- if(slow)setTimeout(qtLoop,document.querySelector('.qtc')?250:1000);else requestAnimationFrame(qtLoop)})();
+ if(slow)setTimeout(qtLoop,document.querySelector('.qtc')?100:500);else requestAnimationFrame(qtLoop)})();
 /* une question à la fois (mode soirée) : seule la question en cours est ouverte ; tout se rouvre en fin de thème et pendant la clôture */
 function onePlay(t,x,key,i,r){const N=x.q.length,j=Math.max(0,Math.min(N-1,g.cs?.[key]??0));
  if(g.ct?.[r]!==i)return`<div class="oq-end"><b>Thème terminé</b><span>Tu pourras revoir tes réponses à la fin de la manche.</span></div>`;
