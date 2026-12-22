@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Beulou Test">
 <title>Beulou Test</title>
-<link href="https://fonts.googleapis.com/css2?family=Protest+Riot&family=Bungee&family=Monoton&family=Bowlby+One+SC&family=Limelight&family=Mountains+of+Christmas:wght@700&family=Righteous&family=Unbounded:wght@700;900&family=Teko:wght@500;700&family=Abril+Fatface&family=Bebas+Neue&family=Anton&family=VT323&family=Big+Shoulders+Display:wght@700;900&family=Syne:wght@700;800&family=Gochi+Hand&family=Caveat:wght@600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Exo+2:wght@600;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Protest+Riot&family=Bungee&family=Monoton&family=Bowlby+One+SC&family=Limelight&family=Mountains+of+Christmas:wght@700&family=Righteous&family=Unbounded:wght@700;900&family=Teko:wght@500;700&family=Abril+Fatface&family=Bebas+Neue&family=Anton&family=VT323&family=Big+Shoulders+Display:wght@700;900&family=Syne:wght@700;800&family=Gochi+Hand&family=Caveat:wght@600;700&family=Press+Start+2P&family=Rye&family=Silkscreen:wght@400;700&family=Exo+2:wght@600;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--p:#ff0a8c;--c:#00e8ff;--y:#ffe600;--n:#0a0f3a;--n2:#10164a;--n3:#1a2270;--g:#3dffa5;--cream:#fff3dc;--mut:rgba(255,255,255,.68);--line:rgba(255,255,255,.13);
 --fb:'Poppins',sans-serif;--fh:'Poppins',sans-serif;--ff:'Protest Riot',cursive;--fw:900;
@@ -1057,8 +1057,8 @@ body.sk-fest:not(.tvm){background:linear-gradient(180deg,#3b1d5e 0%,#5b3ba8 42%,
 @media (prefers-reduced-motion:reduce){#skdeco *,#skdeco *::before,#skdeco *::after,.tv-eq .vu b{animation:none!important}}
 
 /* ============ THÈMES CINÉMA, SPORT, ART ============ */
-body:not(.sk-disco):not(.sk-plateau):not(.sk-radio):not(.sk-fest):not(.sk-cine):not(.sk-sport):not(.sk-art):not(.sk-chalet):not(.sk-feux):not(.sk-violet):not(.sk-arcade):not(.sk-pix8):not(.sk-poche):not(.sk-galaxie):not(.sk-bonfire) #skdeco{display:none}
-body.sk-disco #skdeco,body.sk-plateau #skdeco,body.sk-radio #skdeco,body.sk-fest #skdeco,body.sk-cine #skdeco,body.sk-sport #skdeco,body.sk-art #skdeco,body.sk-chalet #skdeco,body.sk-feux #skdeco,body.sk-violet #skdeco,body.sk-arcade #skdeco,body.sk-pix8 #skdeco,body.sk-poche #skdeco,body.sk-galaxie #skdeco,body.sk-bonfire #skdeco{display:block}
+body:not(.sk-disco):not(.sk-plateau):not(.sk-radio):not(.sk-fest):not(.sk-cine):not(.sk-sport):not(.sk-art):not(.sk-chalet):not(.sk-feux):not(.sk-violet):not(.sk-arcade):not(.sk-pix8):not(.sk-poche):not(.sk-galaxie):not(.sk-bonfire):not(.sk-taverne) #skdeco{display:none}
+body.sk-disco #skdeco,body.sk-plateau #skdeco,body.sk-radio #skdeco,body.sk-fest #skdeco,body.sk-cine #skdeco,body.sk-sport #skdeco,body.sk-art #skdeco,body.sk-chalet #skdeco,body.sk-feux #skdeco,body.sk-violet #skdeco,body.sk-arcade #skdeco,body.sk-pix8 #skdeco,body.sk-poche #skdeco,body.sk-galaxie #skdeco,body.sk-bonfire #skdeco,body.sk-taverne #skdeco{display:block}
 .a-sksel{display:flex;align-items:center;gap:8px;font:700 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .a-sksel select{width:auto;min-width:0;margin:0;padding:6px 10px;font-size:13px;text-transform:none;letter-spacing:0}
 .g-grp select.in{margin:0}
@@ -1306,6 +1306,30 @@ body.tvm.sk-bonfire .tv-m{padding-bottom:9cqi}
 .a-skp.sk-poche{background:#9fba4e;box-shadow:inset 0 0 0 4px #3f4a3a}.a-skp.sk-poche em{font:700 15px Silkscreen;color:#1f3a1d}
 .a-skp.sk-galaxie{background:radial-gradient(circle at 80% 30%,#f0795c 0 7px,transparent 8px),radial-gradient(70% 90% at 85% 0,#5a1f8a,transparent 70%),#090a24}.a-skp.sk-galaxie em{font:800 19px 'Exo 2';color:#fff;text-shadow:0 0 10px rgba(160,120,255,.9)}
 .a-skp.sk-bonfire{background:radial-gradient(60% 80% at 50% 110%,#e0461a,transparent 70%),#4a1414}.a-skp.sk-bonfire em{font:700 17px Silkscreen;color:#5aa85a;text-shadow:2px 2px 0 #111}
+
+/* Taverne (soirée au Mermaid Tavern) : bois, lanternes, comptoir */
+body.sk-taverne{--n:#2a170c;--n2:#3b2414;--n3:#5e3b20;--p:#c63d2f;--c:#c9a25a;--y:#f0a83c;--g:#4f9a3e;--card:rgba(59,36,20,.96);--card2:#4a2e19;--bar:rgba(42,23,12,.96);--deep2:#1c0f07;--line3:#6b4528;--tl1:#5e3b20;--tl2:#c63d2f;--tl3:#f0a83c;--ff:'Rye','Poppins',serif;
+ background:repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,transparent 2px 140px) fixed,repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,220,170,.03) 9px 11px,transparent 11px 23px) fixed,linear-gradient(180deg,#2a170c,#3b2414 45%,#2a170c) fixed,#2a170c}
+body.sk-taverne .gm h2,body.sk-taverne .st,body.sk-taverne .du-h h2,body.sk-taverne .tbl-h{font-family:var(--ff);font-weight:400;letter-spacing:.01em;-webkit-text-stroke:0;color:#f3e3c3;text-shadow:0 3px 0 #1c0f07,0 0 18px rgba(240,168,60,.35);animation:none}
+body.sk-taverne .st{font-size:calc(var(--t1) * .9)}body.sk-taverne .gm h2{color:#f0a83c;font-size:26px}
+body.sk-taverne .gm{background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(0,0,0,.28) 30px 32px),linear-gradient(180deg,#7a4e2b,#5e3b20);border:3px solid #1c0f07;border-radius:8px;box-shadow:0 0 0 3px #c9a25a,0 14px 30px rgba(0,0,0,.5)}
+body.sk-taverne .rb{background:#c63d2f;border-radius:8px;box-shadow:0 5px 0 #6b1a12,0 12px 24px rgba(0,0,0,.4)}
+body.sk-taverne .dw.open{background:#3b2414}
+body.sk-taverne .du-t.a{background:linear-gradient(135deg,#f0a83c,#6b3a0a)}body.sk-taverne .du-t.b{background:linear-gradient(135deg,#c63d2f,#4a0f0a)}body.sk-taverne .du-t.c{background:linear-gradient(135deg,#7a4e2b,#2a170c)}
+body.sk-taverne .tv-h,body.sk-taverne .tv-big h1{color:#f3e3c3;text-shadow:0 .4cqi 0 #1c0f07,0 0 2cqi rgba(240,168,60,.4)}
+body.sk-taverne .pd .bl{border-radius:45%/10%;background:linear-gradient(180deg,transparent 0 12%,#222 12% 17%,transparent 17% 83%,#222 83% 88%,transparent 88%),linear-gradient(90deg,#4a2c16,#9a6a3a 45%,#7a4e2b 60%,#4a2c16);color:#f3e3c3}
+body.sk-taverne .pd.p1 .bl{box-shadow:0 0 0 3px #f0a83c}
+body.sk-taverne .tv-eq{gap:1.4cqi}
+body.sk-taverne .tv-eq i{width:3.2cqi;border-radius:0 0 .5cqi .5cqi;box-shadow:none;-webkit-mask:none;mask:none;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);background:linear-gradient(180deg,#fff7e6 0 1.2cqi,#f0a83c 1.2cqi,#c97a1a)}
+.sd-lant{position:absolute;top:0;width:9cqmin;transform-origin:50% 0;animation:sdsway 3.5s ease-in-out infinite alternate}
+.sd-lant svg{width:100%;height:auto;display:block}
+.sd-lant b{position:absolute;left:50%;top:58%;width:30cqmin;height:30cqmin;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.4),transparent 65%);animation:sdflick 2.2s infinite}
+@keyframes sdsway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes sdflick{0%,100%{opacity:1}40%{opacity:.8}55%{opacity:.95}70%{opacity:.75}}
+.sd-counter{position:absolute;left:0;right:0;bottom:0;height:9cqmin;background:linear-gradient(180deg,#a2683a 0 .9cqmin,#5a361d .9cqmin 1.6cqmin,#3b2414 1.6cqmin);box-shadow:0 -1cqmin 2cqmin rgba(0,0,0,.4)}
+body:not(.tvm) .sd-counter{height:5cqmin}body:not(.tvm) .sd-lant{width:12cqmin}
+body.tvm.sk-taverne .tv-top{padding-left:10cqi;padding-right:13cqi}body.tvm.sk-taverne .tv-m{padding-bottom:9cqi}
+.a-skp.sk-taverne{background:repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 1px,transparent 1px 18px),linear-gradient(#5e3b20,#3b2414);box-shadow:inset 0 -6px 0 #a2683a}.a-skp.sk-taverne em{font:400 18px Rye;color:#f3e3c3;text-shadow:0 2px 0 #1c0f07}
 
 /* ---------- équipe à retrouver ---------- */
 .rj{display:grid;gap:8px}
@@ -1644,6 +1668,7 @@ const PX={coin:PXS(['..kkkk..','.kyyyyk.','kyywyyyk','kyywyyyk','kyyyyyyk','kyyy
  fl1:PXS(['....r....','...rr....','...ror...','..roor.r.','..rooorr.','.rooyoor.','.royyyor.','rooyyyoor','royywyyor','royywwyor','.roywwyr.','..rrrrr..'],{r:'#c9361a',o:'#f26a2a',y:'#f9a03f',w:'#ffe2a8'}),
  fl2:PXS(['....r....','....rr...','...ror...','.r.roor..','.rrooor..','.rooyoor.','.royyyor.','rooyyyoor','royywyyor','roywwyyor','.rywwyor.','..rrrrr..'],{r:'#c9361a',o:'#f26a2a',y:'#f9a03f',w:'#ffe2a8'}),
  bonf:PXS(['...........k............','..........kyk...........','..........k.k...........','...........k............','...........k............','...........k............','......kkkkkkkkkkk.......','.......kkkkkkkkk........','...o.......kk...........','...oo......kk......o....','..ooo....o.kk.....oo....','..oooo..oo.kko....ooo...','.ooyoo.ooo.kkoo..oooo...','.ooyooooo.okkooo.ooyo...','oooyyooo.ookkoyoooyyoo..','ooyyyoooooykkyyooyyyoo..','ooyywyooooykkwyooywyyoo.','.oyywyyoooykkwyyoywwyoo.','.ooywwyyoyykkwwyyywwyoo.','..oyywwwyyykkwwwyywwyo..','..ooyywwwwwkkwwwwwwyyoo.','.oooyyywwwwkkwwwwwyyooo.','ooooooyyyyykkyyyyyyooooo','.oooooooooookkooooooooo.','..oooooooooooooooooooo..'],{k:'#111',o:'#e0461a',y:'#f68c46',w:'#ffdca8'})};
+const LANT=`<svg viewBox="0 0 60 130" aria-hidden="true"><path d="M30 0v26" stroke="#7a5a2a" stroke-width="2"/><circle cx="30" cy="30" r="5" fill="none" stroke="#c9a25a" stroke-width="2.4"/><path d="M14 44h32l-6-9H20z" fill="#2a1a0c"/><rect x="16" y="44" width="28" height="48" rx="3" fill="#ffcf73"/><path d="M30 60c-5 7-5 14 0 18 5-4 5-11 0-18z" fill="#fff4d0"/><path d="M16 44v48M44 44v48M30 44v48" stroke="#2a1a0c" stroke-width="2.4"/><path d="M12 92h36l-4 8H16z" fill="#2a1a0c"/></svg>`;
 function skDeco(sk){const tv=TVM,key=sk+(tv?'|tv':'|p');if(key===SKD)return;SKD=key;
  let el=document.getElementById('skdeco');if(!el){el=document.createElement('div');el.id='skdeco';el.setAttribute('aria-hidden','true');document.body.prepend(el)}
  const R=(a,b)=>a+Math.random()*(b-a),N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -1673,6 +1698,7 @@ function skDeco(sk){const tv=TVM,key=sk+(tv?'|tv':'|p');if(key===SKD)return;SKD=
  else if(sk==='poche')h=`<div class="sd-lcd"></div><div class="sd-lcdf"></div>`;
  else if(sk==='galaxie')h=`<div class="sd-stars">${N(tv?40:18,()=>`<i style="left:${R(0,100).toFixed(0)}%;top:${R(0,100).toFixed(0)}%;--d:${R(2,5).toFixed(1)}s;--dl:${R(-5,0).toFixed(1)}s"></i>`)}</div><div class="sd-planet" style="--s:${tv?14:22}cqmin;left:5%;bottom:10%"></div><div class="sd-moon" style="--s:${tv?4:6}cqmin;right:8%;bottom:22%"></div>`;
  else if(sk==='bonfire'){const fl=w=>`<span class="sd-flm" style="--w:${w}">${PX.fl1}${PX.fl2}</span>`;h=`<div class="sd-emb">${N(tv?14:8,()=>`<i style="left:${R(3,97).toFixed(0)}%;--d:${R(2.5,4.5).toFixed(1)}s;--dl:${R(-4.5,0).toFixed(1)}s"></i>`)}</div><div class="sd-fire">${N(tv?16:8,i=>fl((i%3?4.5:7)+'cqmin'))}</div>${tv?`<div class="sd-px" style="left:2%;bottom:5cqmin;width:17cqmin">${PX.bonf}</div>`:''}`}
+ else if(sk==='taverne')h=`<div class="sd-lant" style="left:${tv?5:4}%"><b></b>${LANT}</div><div class="sd-lant" style="right:${tv?5:4}%;animation-delay:-1.7s"><b></b>${LANT}</div><div class="sd-counter"></div>`;
  else if(sk==='fest')h=`<div class="sd-sun"></div>${lasers(tv?7:4)}${confetti(tv?30:12)}${crowd(tv?34:12,tv?600:400)}`;
  el.className='sd-'+sk;el.innerHTML=h}
 /* mise à jour de l'écran sans tout remplacer : seuls les morceaux qui changent sont touchés.
@@ -1943,7 +1969,7 @@ const HLPI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="
 /* chacun ne voit que ses sessions ; les anciennes (créées avant les comptes) appartiennent à Boris */
 const mine=x=>(x.by||'boris')===USER?.id;
 /* thèmes graphiques : changent seulement l'écran des joueurs */
-const SKINS=[['s80','TV Glitch','Néon, mire et parasites VHS'],['s90','Années 90','Memphis, couleurs pop'],['sombre','Sombre','Affiche de concert, noir et rouge sang'],['soul','Soul','Pochette vinyle, brun chaud et or'],['school','Scolaire','Cahier à carreaux, stylo rouge'],['disco','Disco','Boule à facettes et piste lumineuse'],['plateau','Plateau télé','Projecteurs et ampoules de jeu télé'],['radio','Radio','Studio, ON AIR et vu-mètres'],['fest','Festival','Coucher de soleil, lasers et foule'],['cine','Cinéma','Rideaux rouges et faisceau du projecteur'],['sport','Sport','Stade de nuit, pelouse et tableau d\'affichage'],['art','Art','Galerie, spots et formes découpées'],['chalet','Chalet de Noël','Bois, neige et guirlande lumineuse'],['feux','Feu d\'artifice','Ciel de nuit, ville et feux d\'artifice'],['violet','Violet','Paillettes argent et violet'],['arcade','Arcade','Borne, néon et écran cathodique'],['pix8','Monde 8 bits','Ciel bleu, nuages et pièces en pixels'],['poche','Console de poche','Écran vert en quatre tons'],['galaxie','Galaxie','Nébuleuses, étoiles et planète'],['bonfire','Bonfire','Épée dans le feu, flammes en pixels']];
+const SKINS=[['s80','TV Glitch','Néon, mire et parasites VHS'],['s90','Années 90','Memphis, couleurs pop'],['sombre','Sombre','Affiche de concert, noir et rouge sang'],['soul','Soul','Pochette vinyle, brun chaud et or'],['school','Scolaire','Cahier à carreaux, stylo rouge'],['disco','Disco','Boule à facettes et piste lumineuse'],['plateau','Plateau télé','Projecteurs et ampoules de jeu télé'],['radio','Radio','Studio, ON AIR et vu-mètres'],['fest','Festival','Coucher de soleil, lasers et foule'],['cine','Cinéma','Rideaux rouges et faisceau du projecteur'],['sport','Sport','Stade de nuit, pelouse et tableau d\'affichage'],['art','Art','Galerie, spots et formes découpées'],['chalet','Chalet de Noël','Bois, neige et guirlande lumineuse'],['feux','Feu d\'artifice','Ciel de nuit, ville et feux d\'artifice'],['violet','Violet','Paillettes argent et violet'],['arcade','Arcade','Borne, néon et écran cathodique'],['pix8','Monde 8 bits','Ciel bleu, nuages et pièces en pixels'],['poche','Console de poche','Écran vert en quatre tons'],['galaxie','Galaxie','Nébuleuses, étoiles et planète'],['bonfire','Bonfire','Épée dans le feu, flammes en pixels'],['taverne','Taverne','Bois, lanternes et comptoir']];
 let SKO=''; // menu de thème graphique ouvert
 const skDrop=(id,cur,a,k,def)=>{cur=cur||'';const o=SKO===id,s=SKINS.find(x=>x[0]===cur),pv=v=>v?`<span class="a-skp sk-${v}"><em>Aa</em></span>`:'<span class="skd-0">=</span>';
  return `<div class="skd ${o?'open':''}"><button type="button" class="skd-b" data-a="skdo" data-v="${id}" aria-haspopup="listbox" aria-expanded="${o}">${pv(s?cur:'')}<b>${s?s[1]:def}</b><i aria-hidden="true">▾</i></button>${o?`<div class="skd-l" role="listbox">${(def?[['',def]]:[]).concat(SKINS).map(([v,n])=>`<button type="button" class="skd-o ${cur===v?'on':''}" data-a="${a}" data-k="${k}" data-v="${v}" role="option" aria-selected="${cur===v}">${pv(v)}<b>${n}</b>${cur===v?'<i aria-hidden="true">✓</i>':''}</button>`).join('')}</div>`:''}</div>`};
