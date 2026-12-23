@@ -27,7 +27,7 @@ small,.mut{color:var(--mut)}
 button{font-family:var(--fb)}
 /* marque */
 .brand{text-align:center;margin:6px 0 4px}.brand img{height:110px;max-width:92%;object-fit:contain}
-.brand.big{margin:16px 0 8px}.brand.big img{height:200px}
+.brand.big{margin:16px 0 8px}.brand.big img{height:200px}.brand img.sq{height:130px}.brand.big img.sq{height:220px}
 .ttl{font:800 34px var(--fh);color:var(--y);margin:0;text-shadow:3px 3px 0 var(--p);-webkit-text-stroke:6px #060a2a;paint-order:stroke fill}
 /* titres côté équipes */
 .st{font-size:var(--t1);line-height:1.1;letter-spacing:-.01em;text-align:center;color:var(--y);text-shadow:4px 4px 0 var(--p);-webkit-text-stroke:5px #060a2a;paint-order:stroke fill;letter-spacing:.5px;margin:6px 4px 16px}
@@ -356,6 +356,7 @@ html:has(.g-ov,.ov),body:has(.g-ov,.ov){overflow:hidden;overscroll-behavior:none
 /* pop-in QR code */
 .md.qrm{max-width:400px;padding:0 0 18px;overflow:hidden;text-align:center;border:2px solid var(--c);background:radial-gradient(ellipse at 50% 20%,#141b5c,#060a2a 80%);box-shadow:0 0 0 3px var(--p),0 0 60px rgba(0,232,255,.3);animation:eqin .4s cubic-bezier(.2,1.5,.4,1)}
 .qrm-l{margin:18px 0 4px}.qrm-l img{height:96px;max-width:80%;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
+.qrm-l img.sq{height:130px}
 .qrm-t{font:900 30px Poppins;color:var(--y);text-shadow:3px 3px 0 var(--p)}
 .qrm-s{margin:0 18px 12px;font:800 16px Poppins;color:#fff}
 .qrm-c{width:min(280px,72vw);margin:0 auto;padding:12px;border-radius:18px;background:#fff;box-shadow:0 0 0 4px var(--y),6px 6px 0 4px var(--p)}
@@ -769,6 +770,7 @@ body.tvm.sk-sport .tv-pod .pd .medal{font-size:7cqi;line-height:1.2;margin-botto
 .tv-qrm-b{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5cqi;padding:4cqi 5cqi}
 .tv-qrm-l{display:flex;flex-direction:column;align-items:flex-start;gap:1.2cqi;min-width:0}
 .tv-qrm-l img{height:11cqi;max-width:100%;object-fit:contain;filter:drop-shadow(0 .5cqi 1.4cqi rgba(0,0,0,.6))}
+.tv-qrm-l img.sq{height:17cqi}
 .tv-qrm-l h1{margin:0;font:400 5cqi/1.05 var(--ff);text-transform:none;color:var(--y);text-shadow:-.3cqi 0 var(--p),.3cqi 0 var(--c);overflow-wrap:anywhere}
 .tv-qrm-l p{margin:0;font:700 2.4cqi var(--fb);color:var(--fg)}
 .tv-url{display:inline-block;padding:.6cqi 1.4cqi;border-radius:999px;background:rgba(var(--ink),.1);font:600 1.5cqi var(--fb);color:var(--mut)}
@@ -1371,6 +1373,10 @@ fieldset:disabled .okb,.lkf .okb{display:none}.okh{margin:6px 0 0;font:600 12px 
 
 /* ---------- nouvelle soirée ---------- */
 .a-new{display:flex;flex-direction:column;gap:6px}.a-new label{margin-top:8px}.a-new .in{margin:0}
+.a-idt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.a-idt button{border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:#fff;border-radius:14px;padding:10px 8px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 14px var(--fb)}
+.a-idt img{height:84px;max-width:100%;object-fit:contain}
+.a-idt button.on{border-color:var(--y);background:rgba(255,255,255,.12);box-shadow:0 0 0 2px var(--y)}
 .a-nrd{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .a-nrd button{border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:#fff;border-radius:12px;padding:12px 0;font:800 18px var(--fb);cursor:pointer}
 .a-nrd button.on{background:var(--y);border-color:var(--y);color:var(--n)}
@@ -1395,7 +1401,6 @@ if(ADMIN){const lm=document.createElement('link');lm.rel='manifest';lm.href='man
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;window.__rr&&window.__rr()});
  addEventListener('appinstalled',()=>{BIP=null;window.__inst=1;window.__rr&&window.__rr()})}
 const app=document.getElementById('app');
-const BRAND=big=>`<div class="brand ${big?'big':''}"><img src="logo.png" alt="Beulou Test" onerror="this.outerHTML='<h1 class=ttl>BEULOU TEST</h1>'"></div>`;
 function askPin(){try{if(localStorage.getItem('bt_admin')===HASH)return Promise.resolve(true)}catch(x){}
  return new Promise(res=>{const o=document.createElement('div');o.className='ov';
  o.innerHTML='<div class="md"><h2>Accès admin</h2><input class="in" type="password" id="pin" placeholder="Code" autocomplete="current-password"><p class="er" id="pe"></p><button class="btn blk" id="pb">Entrer</button></div>';
@@ -1413,6 +1418,11 @@ const fs=firebase.firestore(),FV=firebase.firestore.FieldValue;
 const USERS={boris:{name:'Boris',h:'5f82090e65b3dc6b854624529482c6fa22754139a0715947ceb5e9aace3463e7'},pauline:{name:'Pauline',h:'3aa725b9a35f25984b7cf70223284999441d481d4e6c6b1078098326d0ce277e',mc:1}};
 const hpw=async(id,pw)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+id+':'+pw)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 async function userRec(id){if(!id)return null;try{const d=await fs.collection('bt_users').doc(id).get();if(d.exists)return d.data()}catch(e){}const u=USERS[id];return u?{name:u.name,h:u.h,mc:u.mc||0}:null}
+/* identités : logo et nom affichés dans une session (choisis à la création, selon le compte) */
+const IDN={bt:['Beulou Test','logo.png'],mbt:['Mooty BlindTest','logo-mbt.webp'],mqz:['Mooty Quizz','logo-mqz.webp']};
+const IDS={boris:['mbt','mqz']};
+const idt=x=>IDN[x?.lg]||IDN.bt,idn=x=>idt(x)[0];
+const LOGO=(x,fb)=>{const[n,src]=idt(x);return`<img src="${src}" class="${x?.lg?'sq':''}" alt="${n}" onerror="this.outerHTML='<${fb}>${n.toUpperCase()}</${fb.split(' ')[0]}>'">`};
 let USER=null;
 async function login(){
  try{const s=JSON.parse(localStorage.getItem('bt_user')||'null');if(s){const r=await userRec(s.id);if(r&&r.h===s.h&&!r.mc){USER={id:s.id,name:r.name};return true}}}catch(x){}
@@ -1433,6 +1443,7 @@ if(ADMIN){if(!await login())return;app.innerHTML=BRAND(true)}
 const sdoc=()=>fs.collection('bt_sessions').doc(sid),tcol=()=>sdoc().collection('teams');
 const Q=new URLSearchParams(location.search);
 let sessions=[],sready=false,sid=null,view='list',g=null,gl=false,teams=[],tready=false,unG,unT,cfg=null,cfgI=null,tab='prep',draft={},mk={},gk={},exp={},me=null;
+function BRAND(big){const x=ADMIN?null:g;if(!ADMIN&&g&&document.title!==idn(g))document.title=idn(g);return`<div class="brand ${big?'big':''}">${LOGO(x,'h1 class=ttl')}</div>`}
 const popped=new Set(),cheered=new Set();
 const filled=R=>Object.values(R||{}).some(a=>(a||[]).some(x=>(x.q||[]).some(q=>q.a||q.t)));
 const clone=o=>JSON.parse(JSON.stringify(o||{}));
@@ -1547,7 +1558,7 @@ async function shareRank(){const P=place(FI()),cs=getComputedStyle(document.body
  x.fillStyle=C.p;x.fillRect(0,0,W,14);x.fillStyle=C.c;x.fillRect(0,14,W,6);
  const F=(w,s)=>`${w} ${s}px Poppins, sans-serif`,fit=(t,w,max)=>{let s=max;x.font=F(800,s);while(s>20&&x.measureText(t).width>w){s-=2;x.font=F(800,s)}return s};
  x.textAlign='center';x.fillStyle=C.c;x.font=F(700,34);x.fillText('CLASSEMENT FINAL',W/2,170);
- x.fillStyle=C.t;fit(g.title||'Beulou Test',W-140,84);x.fillText(g.title||'Beulou Test',W/2,262);
+ x.fillStyle=C.t;fit(g.title||idn(g),W-140,84);x.fillText(g.title||idn(g),W/2,262);
  if(g.date){x.font=F(600,32);x.globalAlpha=.7;x.fillText(new Date(g.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),W/2,318);x.globalAlpha=1}
  const MED=['#f5c518','#c9d1d9','#d08a4b'],crown=(cx,cy,s,col)=>{x.save();x.translate(cx-s/2,cy-s*.77/2);x.scale(s/44,s/44);x.beginPath();x.moveTo(4,30);x.lineTo(40,30);x.lineTo(43,8);x.lineTo(32,17);x.lineTo(22,2);x.lineTo(12,17);x.lineTo(1,8);x.closePath();x.fillStyle=col;x.fill();x.lineWidth=2.5;x.strokeStyle='rgba(0,0,0,.35)';x.stroke();x.restore()};
  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
@@ -1560,7 +1571,7 @@ async function shareRank(){const P=place(FI()),cs=getComputedStyle(document.body
   x.textAlign='center';x.fillStyle=med?'#1a1a1a':(mine?C.y:C.t);x.font=F(900,Math.round(R*1.05));x.fillText(String(t.pos),cx,mid+(med?R*.18:0)+2);
   const nx=cx+R+34;x.textAlign='left';x.fillStyle=ink;const fs0=Math.round(Math.min(mine?72:56,h*.38));fit(t.name,X+w-nx-220,fs0);x.fillText(t.name,nx,mid);
   x.textAlign='right';x.font=F(800,Math.round(fs0*.85));x.fillText(t.sc+' pts',X+w-44,mid);y+=h+gap});
- x.textBaseline='alphabetic';x.textAlign='center';x.fillStyle=C.p;x.font=F(900,60);x.fillText('BEULOU TEST',W/2,H-110);
+ x.textBaseline='alphabetic';x.textAlign='center';x.fillStyle=C.p;x.font=F(900,60);x.fillText(idn(g).toUpperCase(),W/2,H-110);
  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name=('classement-'+(g.title||'beulou')).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png',file=new File([blob],name,{type:'image/png'});
  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Classement final'});return}catch(e){if(e.name==='AbortError')return}}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
@@ -1688,7 +1699,7 @@ function skDeco(sk){const tv=TVM,key=sk+(tv?'|tv':'|p');if(key===SKD)return;SKD=
  let h='';
  if(sk==='disco')h=`<div class="sd-rays"></div>${spots(tv?28:14)}${floor()}${tv?'<div class="sd-ball"><span>🪩</span></div>':''}`;
  else if(sk==='plateau')h=`<div class="sd-beam l"></div><div class="sd-beam r"></div><div class="sd-floorp"></div>${tv?'<div class="sd-bulbs"></div><div class="sd-sign">Applaudissez</div>':''}`;
- else if(sk==='radio')h=tv?`<div class="sd-onair">On air</div><div class="sd-rds"><span>${esc((g?.title||'Beulou Test').toUpperCase())} · BEULOU FM 101.5 · RESTEZ À L'ÉCOUTE</span></div><div class="sd-dial">${[88,92,96,100,104,108].map((f,i)=>`<b style="left:${8+i*16.8}%">${f}</b>`).join('')}<i></i></div>`:'';
+ else if(sk==='radio')h=tv?`<div class="sd-onair">On air</div><div class="sd-rds"><span>${esc((g?.title||idn(g)).toUpperCase())} · ${esc(idn(g).split(' ')[0].toUpperCase())} FM 101.5 · RESTEZ À L'ÉCOUTE</span></div><div class="sd-dial">${[88,92,96,100,104,108].map((f,i)=>`<b style="left:${8+i*16.8}%">${f}</b>`).join('')}<i></i></div>`:'';
  else if(sk==='cine')h=`<div class="sd-beamc"></div><div class="sd-dust">${N(tv?26:12,()=>`<i style="left:${R(38,62).toFixed(0)}%;top:${R(5,80).toFixed(0)}%;--d:${R(3,7).toFixed(1)}s;--dl:${R(-7,0).toFixed(1)}s"></i>`)}</div><div class="sd-grain"></div><div class="sd-cur l"></div><div class="sd-cur r"></div><div class="sd-val"></div>${tv?'<div class="sd-film"></div>':''}`;
  else if(sk==='sport')h=`${tv?`<div class="sd-stands"><div class="sd-ola"></div></div>`:''}<div class="sd-flood l"></div><div class="sd-flood r"></div><div class="sd-pitch"><i></i></div>`;
  else if(sk==='art')h=`<div class="sd-spot" style="--x:18%"></div><div class="sd-spot" style="--x:50%"></div><div class="sd-spot" style="--x:82%"></div>${N(tv?7:4,i=>`<i class="sd-blob" style="--c:${['#e63946','#f4d35e','#2a9d8f','#457b9d','#f4a261','#ef476f','#06d6a0'][i%7]};left:${[4,78,12,86,40,62,26][i]}%;top:${[8,12,62,58,74,30,40][i]}%;--s:${R(7,15).toFixed(0)}cqmin;--d:${R(9,16).toFixed(0)}s;--dl:${R(-16,0).toFixed(0)}s"></i>`)}<div class="sd-floorw"></div>`;
@@ -1871,7 +1882,7 @@ function tvScreen(){document.body.classList.add('tvm');if(!WL||WL.released)wake(
  if(fin())m=tvStats(g.fs||0);
  else if(g.tb&&!fin())m=`<div class="tv-tb">${tbLive()}</div>`;
  else if(r<0){top='';if(!QRT)loadQR().then(()=>{const q=qrcode(0,'M');q.addData(url);q.make();QRT=q.createSvgTag({cellSize:8,margin:2,scalable:true,alt:'QR code pour rejoindre'});render()}).catch(()=>{});
-  m=`<div class="tv-qrm"><div class="a-strip"></div><div class="tv-qrm-b"><div class="tv-qrm-l"><img src="logo.png" alt="Beulou Test" onerror="this.outerHTML='<span class=qrm-t>BEULOU TEST</span>'"><h1>${esc(g.title||g.name||'Beulou Test')}</h1><p>Scannez pour rejoindre la partie</p></div><div class="tv-qrm-c">${QRT||'<span class="tv-qrl">QR code…</span>'}</div></div></div>`}
+  m=`<div class="tv-qrm"><div class="a-strip"></div><div class="tv-qrm-b"><div class="tv-qrm-l">${LOGO(g,'span class=qrm-t')}<h1>${esc(g.title||g.name||idn(g))}</h1><p>Scannez pour rejoindre la partie</p></div><div class="tv-qrm-c">${QRT||'<span class="tv-qrl">QR code…</span>'}</div></div></div>`}
  else if(st==='open'){const ct=g.ct?.[r];
   if(g.cd?.[r])m=`<div class="tv-cd"><small>Fin de la manche dans</small><b class="cdn">${Math.ceil(cdLeft(r)??30)}</b><span>Les réponses sont verrouillées : placez votre « x2 »</span></div>`;
   else if(ct==null)m=big(RN,esc(pubRn(I,r)),'Le premier thème arrive');
@@ -2021,9 +2032,10 @@ function alist(){
  if(!STANDALONE&&!window.__inst){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   h+=`<div class="c a-inst"><img src="icon-192.png" alt=""><div class="f"><b>Installer l'appli Beulou Test</b><small>${BIP?'Elle s\'ouvre en plein écran, directement sur l\'admin.':ios?'Dans Safari : touche <span class="shr" aria-label="Partager"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg></span> Partager, puis « Sur l\'écran d\'accueil ».':'Dans le menu du navigateur : « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».'}</small></div>${BIP?'<button class="btn y" data-a="install" style="margin:0">Installer</button>':''}</div>`}
  h+=!draft.nf?`<button class="btn blk a-nfb" data-a="nfo">+ Nouvelle soirée</button>`:`<div class="c a-new"><h2>Nouvelle soirée</h2>
-  <label for="nt">Nom de la soirée</label><input class="in" id="nt" data-k="nt" placeholder="Ex : Beulou Test #6" value="${esc(draft.nt||'')}">
+  <label for="nt">Nom de la soirée</label><input class="in" id="nt" data-k="nt" placeholder="Ex : ${esc(IDS[USER?.id]?IDN[draft.nlg||IDS[USER.id][0]][0]:'Beulou Test')} #6" value="${esc(draft.nt||'')}">
   <label for="nd">Date</label><input class="in" id="nd" type="date" data-k="nd" value="${esc(draft.nd||'')}">
   <label>Nombre de manches <small class="mut">(plus la finale)</small></label><div class="a-nrd" role="group" aria-label="Nombre de manches">${[1,2,3,4,5].map(n=>`<button class="${(draft.nrd||3)===n?'on':''}" data-a="nrd" data-v="${n}" aria-pressed="${(draft.nrd||3)===n}">${n}</button>`).join('')}</div>
+  ${IDS[USER?.id]?`<label>Identité <small class="mut">(logo affiché pendant la soirée)</small></label><div class="a-idt" role="group" aria-label="Identité">${IDS[USER.id].map(k=>`<button class="${(draft.nlg||IDS[USER.id][0])===k?'on':''}" data-a="nlg" data-v="${k}" aria-pressed="${(draft.nlg||IDS[USER.id][0])===k}"><img src="${IDN[k][1]}" alt=""><span>${IDN[k][0]}</span></button>`).join('')}</div>`:''}
   <label>Thème graphique</label>${skDrop('new',draft.nsk||'s80','nsk','','')}
   <div class="a-newb"><button class="btn gh" data-a="nfo">Annuler</button><button class="btn y" data-a="newsess">Créer la soirée</button></div></div>`;
  const q=nrm(draft.sq||''),hit=x=>!q||nrm((x.name||'')+' '+(x.title||'')).includes(q),on=sessions.filter(x=>!isArch(x)&&hit(x)),ar=sessions.filter(x=>isArch(x)&&hit(x));
@@ -2366,7 +2378,7 @@ async function qrModal(){const url=location.origin+location.pathname+'?s='+sid;
  try{await loadQR()}catch(e){alert('QR code indisponible : '+e.message);return}
  const q=qrcode(0,'M');q.addData(url);q.make();
  const o=document.createElement('div');o.className='ov';
- o.innerHTML=`<div class="md qrm"><div class="a-strip"></div><div class="qrm-l"><img src="logo.png" alt="Beulou Test" onerror="this.outerHTML='<span class=qrm-t>BEULOU TEST</span>'"></div>
+ o.innerHTML=`<div class="md qrm"><div class="a-strip"></div><div class="qrm-l">${LOGO(g,'span class=qrm-t')}</div>
  <p class="qrm-s">${esc(g.title||g.name||'')}</p><div class="qrm-c">${q.createSvgTag({cellSize:8,margin:2,scalable:true,alt:'QR code pour rejoindre la session'})}</div>
  <p class="qrm-h">Scanne pour rejoindre la partie</p><button class="btn blk" data-a="closeov">Fermer</button></div>`;
  document.body.appendChild(o)}
@@ -2647,7 +2659,7 @@ document.addEventListener('click',async e=>{
  if(a==='done'){const key=`${g.r}_${t}`;await flush(key);exp[key]=false;tcol().doc(me).set({done:{[key]:true}},{merge:true})}
  if(a==='newsess'){const n=(draft.nt||draft.nn||'').trim()||'Soirée du '+new Date(draft.nd||Date.now()).toLocaleDateString('fr-FR'),NR=draft.nrd||3;
   const rounds={};for(let i=0;i<=NR;i++)rounds[i]=[blank(),blank(),blank()];
-  const ref=fs.collection('bt_sessions').doc();await ref.set({name:n,title:(draft.nt||'').trim()||n,date:draft.nd||'',sk:draft.nsk||'s80',created:Date.now(),by:USER?.id||'',nr:NR,rounds,rinfo:{},r:-1,th:{},rd:{}});
+  const ref=fs.collection('bt_sessions').doc();await ref.set({name:n,title:(draft.nt||'').trim()||n,date:draft.nd||'',sk:draft.nsk||'s80',...(IDS[USER?.id]?{lg:draft.nlg||IDS[USER.id][0]}:{}),created:Date.now(),by:USER?.id||'',nr:NR,rounds,rinfo:{},r:-1,th:{},rd:{}});
   draft.nn=draft.nt=draft.nd='';draft.nf=0;draft.nrd=0;pv='home';view='sess';tab='prep';bind(ref.id);render()}
  if(a==='skdo'){SKO=SKO===b.dataset.v?'':b.dataset.v;render();return}
  if(a==='skset'){const k=b.dataset.k,v=b.dataset.v;SKO='';if(k==='gsk'&&gsh)gsh.d.sk=v;else if(k.startsWith('rsk|')){const r=k.split('|')[1];cfgI[r]=cfgI[r]||{n:'',sx:false};cfgI[r].sk=v;markDirty(r)}render();return}
@@ -2669,6 +2681,7 @@ document.addEventListener('click',async e=>{
  if(a==='dzprev'){const q=cfg[r]?.[t]?.q?.[+b.dataset.j];if(!q?.dz)return;dzp.from='prep';const u=dzFresh(q.dz);if(u)dzPlay(q.dz,u);else dzGet(q.dz).then(v=>{dzPlay(q.dz,v);render()}).catch(e=>alert('Extrait indisponible : '+(e.message||e)));render()}
  if(a==='nfo'){draft.nf=!draft.nf;render()}
  if(a==='nrd'){draft.nrd=+b.dataset.v;render()}
+ if(a==='nlg'){draft.nlg=b.dataset.v;render()}
  if(a==='arcx'){arcOpen=!arcOpen;arcPg=0;render()}
  if(a==='arcp'){arcPg=Math.max(0,+b.dataset.v);render()}
  if(a==='sdup'){const src=sessions.find(x=>x.id===b.dataset.id);if(!src)return;b.disabled=true;b.classList.add('busy');
@@ -2682,7 +2695,7 @@ document.addEventListener('click',async e=>{
  if(a==='install'&&BIP){BIP.prompt();const c=await BIP.userChoice.catch(()=>({}));if(c.outcome==='accepted')window.__inst=1;BIP=null;render()}
  if(a==='sndopt'){await gset({snd:!g.snd});if(!g.snd)gset({np:FV.delete()})}
  if(a==='qr'){qrModal()}
- if(a==='share'){const tv=!!b.dataset.tv,u=location.origin+location.pathname+'?s='+sid+(tv?'&tv':''),t=g.title||g.name||'Beulou Test';
+ if(a==='share'){const tv=!!b.dataset.tv,u=location.origin+location.pathname+'?s='+sid+(tv?'&tv':''),t=g.title||g.name||idn(g);
   if(navigator.share){try{await navigator.share({url:u}) /* lien seul : avec un texte en plus, « Copier » sur iPhone et Mac ne copie que le texte */}catch(x){}}
   else{try{await navigator.clipboard.writeText(u);b.innerHTML=SHI+' Lien copié';setTimeout(()=>{b.innerHTML=SHI+' Partager'},1800)}catch(x){prompt('Copie ce lien :',u)}}}
  if(a==='copy'){try{await navigator.clipboard.writeText(location.origin+location.pathname+'?s='+sid+(b.dataset.tv?'&tv':''));b.textContent='Copié'}catch(x){b.textContent='Copie impossible'}}
