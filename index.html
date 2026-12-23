@@ -1326,6 +1326,9 @@ body.sk-taverne .tv-eq i{width:3.2cqi;border-radius:0 0 .5cqi .5cqi;box-shadow:n
 .sd-lant b{position:absolute;left:50%;top:58%;width:30cqmin;height:30cqmin;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.4),transparent 65%);animation:sdflick 2.2s infinite}
 @keyframes sdsway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 @keyframes sdflick{0%,100%{opacity:1}40%{opacity:.8}55%{opacity:.95}70%{opacity:.75}}
+.sd-mmd{position:absolute;right:3%;bottom:8.6cqmin;height:24cqmin;aspect-ratio:363/480;background:#f3e3c3;-webkit-mask:url(mermaid.png) center/contain no-repeat;mask:url(mermaid.png) center/contain no-repeat;filter:drop-shadow(0 0 2cqmin rgba(240,168,60,.45))}
+body:has(.pd) .sd-mmd{display:none}
+body:not(.tvm) .sd-mmd{bottom:4.6cqmin;height:16cqmin;opacity:.35;filter:none}
 .sd-counter{position:absolute;left:0;right:0;bottom:0;height:9cqmin;background:linear-gradient(180deg,#a2683a 0 .9cqmin,#5a361d .9cqmin 1.6cqmin,#3b2414 1.6cqmin);box-shadow:0 -1cqmin 2cqmin rgba(0,0,0,.4)}
 body:not(.tvm) .sd-counter{height:5cqmin}body:not(.tvm) .sd-lant{width:12cqmin}
 body.tvm.sk-taverne .tv-top{padding-left:10cqi;padding-right:13cqi}body.tvm.sk-taverne .tv-m{padding-bottom:9cqi}
@@ -1698,7 +1701,7 @@ function skDeco(sk){const tv=TVM,key=sk+(tv?'|tv':'|p');if(key===SKD)return;SKD=
  else if(sk==='poche')h=`<div class="sd-lcd"></div><div class="sd-lcdf"></div>`;
  else if(sk==='galaxie')h=`<div class="sd-stars">${N(tv?40:18,()=>`<i style="left:${R(0,100).toFixed(0)}%;top:${R(0,100).toFixed(0)}%;--d:${R(2,5).toFixed(1)}s;--dl:${R(-5,0).toFixed(1)}s"></i>`)}</div><div class="sd-planet" style="--s:${tv?14:22}cqmin;left:5%;bottom:10%"></div><div class="sd-moon" style="--s:${tv?4:6}cqmin;right:8%;bottom:22%"></div>`;
  else if(sk==='bonfire'){const fl=w=>`<span class="sd-flm" style="--w:${w}">${PX.fl1}${PX.fl2}</span>`;h=`<div class="sd-emb">${N(tv?14:8,()=>`<i style="left:${R(3,97).toFixed(0)}%;--d:${R(2.5,4.5).toFixed(1)}s;--dl:${R(-4.5,0).toFixed(1)}s"></i>`)}</div><div class="sd-fire">${N(tv?16:8,i=>fl((i%3?4.5:7)+'cqmin'))}</div>${tv?`<div class="sd-px" style="left:2%;bottom:5cqmin;width:17cqmin">${PX.bonf}</div>`:''}`}
- else if(sk==='taverne')h=`<div class="sd-lant" style="left:${tv?5:4}%"><b></b>${LANT}</div><div class="sd-lant" style="right:${tv?5:4}%;animation-delay:-1.7s"><b></b>${LANT}</div><div class="sd-counter"></div>`;
+ else if(sk==='taverne')h=`<div class="sd-lant" style="left:${tv?5:4}%"><b></b>${LANT}</div><div class="sd-lant" style="right:${tv?5:4}%;animation-delay:-1.7s"><b></b>${LANT}</div><div class="sd-counter"></div><i class="sd-mmd"></i>`;
  else if(sk==='fest')h=`<div class="sd-sun"></div>${lasers(tv?7:4)}${confetti(tv?30:12)}${crowd(tv?34:12,tv?600:400)}`;
  el.className='sd-'+sk;el.innerHTML=h}
 /* mise à jour de l'écran sans tout remplacer : seuls les morceaux qui changent sont touchés.
