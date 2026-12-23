@@ -645,6 +645,32 @@ body.sk-school .dw.open{background:#fff}body.sk-sombre .dw.open{background:#1414
 .a-skc{display:flex;flex-direction:column;gap:2px;padding:6px 6px 10px;border-radius:14px;border:2px solid var(--line);background:rgba(0,0,0,.2);color:#fff;text-align:left;cursor:pointer}
 .a-skc.on{border-color:var(--y);box-shadow:0 0 0 3px rgba(255,230,0,.25)}.a-skc b{font:800 13px Poppins;padding:0 4px}.a-skc small{font:500 11px Poppins;color:var(--mut);padding:0 4px}
 .skd{position:relative;min-width:0}
+body.skr-on{overflow:hidden}
+.skr{position:fixed;inset:0;z-index:300;background:radial-gradient(ellipse at 0 0,rgba(255,10,140,.18),transparent 55%),#0a0f3a;color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom))}
+.skr-in{max-width:900px;margin:0 auto}
+.skr-h{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+.skr-h button{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:24px;cursor:pointer;flex:none}
+.skr-h b{font-size:19px}
+.skr-s{position:sticky;top:0;z-index:2;padding:6px 16px 8px;background:#0a0f3a}
+.skr-s svg{position:absolute;left:28px;top:19px;width:20px;height:20px;color:var(--mut)}
+.skr-s input{width:100%;height:48px;border-radius:14px;border:2px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font:500 16px var(--fb);padding:0 44px;outline:none}
+.skr-s input:focus{border-color:var(--c)}
+.skr-x{display:none;position:absolute;right:20px;top:10px;width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer}.skr-s.has .skr-x{display:block}
+.skr-y{margin-top:14px}
+.skr-y h3{text-transform:none;letter-spacing:0;color:#fff;display:flex;justify-content:space-between;align-items:baseline;margin:0 16px 8px;font:800 16px var(--fb)}
+.skr-y h3 span{font-size:12px;font-weight:600;color:var(--mut)}
+.skr-rr{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}.skr-rr::-webkit-scrollbar{display:none}
+.skr-t{position:relative;flex:none;width:132px;scroll-snap-align:start;border:2px solid var(--line);background:rgba(255,255,255,.04);border-radius:14px;padding:6px 6px 9px;text-align:left;color:#fff;cursor:pointer;font-family:var(--fb)}
+.skr-t .a-skp,.skr-t .skd-0{height:72px;width:auto;margin:0 0 7px;border-radius:10px}.skr-t .a-skp em{font-size:21px}
+.skr-t b{display:block;font-size:13px;line-height:1.2;padding:0 2px}
+.skr-t small{display:block;font-size:11px;color:var(--mut);line-height:1.25;padding:2px 2px 0}
+.skr-t.on{border-color:var(--y);box-shadow:0 0 0 2px var(--y)}
+.skr-t i{position:absolute;right:10px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--y);color:var(--n);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px}
+.skr-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:6px 16px}
+.skr-g h4{text-transform:uppercase;grid-column:1/-1;margin:8px 0 0;font:800 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.skr-g .skr-t{width:auto}
+.skr-0{color:var(--mut);text-align:center;padding:30px 16px}
+@media(min-width:760px){.skr-rr{flex-wrap:wrap;overflow:visible}}
 .skd-b,.skd-o{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 12px 6px 6px;border-radius:14px;border:2px solid var(--line);background:rgba(0,0,0,.25);color:#fff;font:700 14px Poppins,sans-serif;text-align:left;cursor:pointer;text-transform:none;letter-spacing:0}
 .skd-b b,.skd-o b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .skd-b i{font-style:normal;color:var(--y);transition:transform .15s}.skd.open .skd-b{border-color:var(--y)}.skd.open .skd-b i{transform:rotate(180deg)}
@@ -1745,7 +1771,7 @@ function render(){
  if(drg)return; // pas de rendu pendant un glisser-déplacer
  if(ADMIN&&!sready)return;
  const a=document.activeElement,k=a&&a.dataset&&a.dataset.k,p=a&&a.selectionStart;
- let h;
+ let h;SKC=null;
  if(ADMIN){if(view==='sess'&&gl&&!g){view='list';bind(null)}
   h=view==='list'?alist():(gl&&tready&&(!g||cfg)?asess():'<div class="c">Chargement...</div>')}
  else if(TVM)h=tvScreen();
@@ -1755,6 +1781,7 @@ function render(){
  if(!ADMIN)cheer();
  if(!ADMIN&&!TVM)autoLk();
  if(k){const e=document.querySelector(`[data-k="${k}"]`);if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}}
+ skOv();
 }
 
 /* ============ ÉQUIPES ============ */
@@ -1984,9 +2011,36 @@ const HLPI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="
 const mine=x=>(x.by||'boris')===USER?.id;
 /* thèmes graphiques : changent seulement l'écran des joueurs */
 const SKINS=[['s80','TV Glitch','Néon, mire et parasites VHS'],['s90','Années 90','Memphis, couleurs pop'],['sombre','Sombre','Affiche de concert, noir et rouge sang'],['soul','Soul','Pochette vinyle, brun chaud et or'],['school','Scolaire','Cahier à carreaux, stylo rouge'],['disco','Disco','Boule à facettes et piste lumineuse'],['plateau','Plateau télé','Projecteurs et ampoules de jeu télé'],['radio','Radio','Studio, ON AIR et vu-mètres'],['fest','Festival','Coucher de soleil, lasers et foule'],['cine','Cinéma','Rideaux rouges et faisceau du projecteur'],['sport','Sport','Stade de nuit, pelouse et tableau d\'affichage'],['art','Art','Galerie, spots et formes découpées'],['chalet','Chalet de Noël','Bois, neige et guirlande lumineuse'],['feux','Feu d\'artifice','Ciel de nuit, ville et feux d\'artifice'],['violet','Violet','Paillettes argent et violet'],['arcade','Arcade','Borne, néon et écran cathodique'],['pix8','Monde 8 bits','Ciel bleu, nuages et pièces en pixels'],['poche','Console de poche','Écran vert en quatre tons'],['galaxie','Galaxie','Nébuleuses, étoiles et planète'],['bonfire','Bonfire','Épée dans le feu, flammes en pixels'],['taverne','Taverne','Bois, lanternes et comptoir']];
-let SKO=''; // menu de thème graphique ouvert
-const skDrop=(id,cur,a,k,def)=>{cur=cur||'';const o=SKO===id,s=SKINS.find(x=>x[0]===cur),pv=v=>v?`<span class="a-skp sk-${v}"><em>Aa</em></span>`:'<span class="skd-0">=</span>';
- return `<div class="skd ${o?'open':''}"><button type="button" class="skd-b" data-a="skdo" data-v="${id}" aria-haspopup="listbox" aria-expanded="${o}">${pv(s?cur:'')}<b>${s?s[1]:def}</b><i aria-hidden="true">▾</i></button>${o?`<div class="skd-l" role="listbox">${(def?[['',def]]:[]).concat(SKINS).map(([v,n])=>`<button type="button" class="skd-o ${cur===v?'on':''}" data-a="${a}" data-k="${k}" data-v="${v}" role="option" aria-selected="${cur===v}">${pv(v)}<b>${n}</b>${cur===v?'<i aria-hidden="true">✓</i>':''}</button>`).join('')}</div>`:''}</div>`};
+let SKO='',SKC=null,SKQ=''; // menu de thème graphique ouvert (écran « rayons » par genre)
+const SKGEN=[['retro','Rétro'],['scene','Scène et médias'],['jv','Jeux vidéo'],['lieux','Lieux'],['fete','Fêtes et nuit']];
+const SKG={s80:['retro','années 80 80s vhs néon cassette'],s90:['retro','90s pop memphis'],soul:['retro','vinyle funk jazz 70s'],disco:['retro','danse 70s boule'],
+ sombre:['scene','rock metal concert halloween'],radio:['scene','fm studio antenne'],plateau:['scene','jeu tv émission show'],fest:['scene','été plein air lasers open air'],
+ arcade:['jv','borne néon rétro gaming jeux vidéo'],pix8:['jv','pixel plateforme pièces gaming jeux vidéo'],poche:['jv','pixel vert portable gaming jeux vidéo'],bonfire:['jv','pixel feu épée flammes gaming jeux vidéo'],
+ cine:['lieux','film salle rideau'],sport:['lieux','foot stade match score'],art:['lieux','musée galerie expo'],taverne:['lieux','bar pub bois mermaid pirate bière'],school:['lieux','école cahier enfants classe'],
+ chalet:['fete','noël hiver neige montagne'],feux:['fete','nouvel an 14 juillet réveillon'],violet:['fete','paillettes chic gala soirée'],galaxie:['fete','espace étoiles planète nuit']};
+const skRec=()=>{try{return JSON.parse(localStorage.getItem('bt_skrec')||'[]').filter(v=>SKINS.some(x=>x[0]===v))}catch(x){return[]}};
+function skRows(el){const C=SKC,q=nrm(SKQ.trim()),gn=Object.fromEntries(SKGEN);
+ const T=(v,n,d)=>`<button type="button" class="skr-t ${C.cur===v?'on':''}" data-a="${C.a}" data-k="${C.k}" data-v="${v}" aria-pressed="${C.cur===v}">${v?`<span class="a-skp sk-${v}"><em>Aa</em></span>`:'<span class="skd-0">=</span>'}<b>${esc(n)}</b><small>${esc(d)}</small>${C.cur===v?'<i aria-hidden="true">✓</i>':''}</button>`;
+ const all=SKINS.map(([v,n,d])=>({v,n,d,g:(SKG[v]||['autre'])[0],t:(SKG[v]||['',''])[1]}));const GL=SKGEN.concat(all.some(x=>x.g==='autre')?[['autre','Autres']]:[]);gn.autre='Autres';
+ const ray=(t,sub,L)=>`<section class="skr-y"><h3>${t}<span>${sub}</span></h3><div class="skr-rr">${L.join('')}</div></section>`;let h='';
+ if(q){const M=all.filter(x=>nrm(x.n+' '+x.d+' '+gn[x.g]+' '+x.t).includes(q));const dm=C.def&&nrm(C.def).includes(q);
+  h=M.length||dm?`<div class="skr-g">${dm?T('',C.def,'Le réglage au-dessus'):''}${GL.map(([g,n])=>{const L=M.filter(x=>x.g===g);return L.length?`<h4>${n}</h4>`+L.map(x=>T(x.v,x.n,x.d)).join(''):''}).join('')}</div>`:`<p class="skr-0">Aucun thème pour « ${esc(SKQ.trim())} »</p>`}
+ else{if(C.def)h+=ray('Par défaut','',[T('',C.def,'Le réglage au-dessus')]);
+  const rc=skRec();if(rc.length)h+=ray('Utilisés récemment',rc.length>1?'tes '+rc.length+' derniers':'le dernier',rc.map(v=>{const x=all.find(y=>y.v===v);return T(x.v,x.n,x.d)}));
+  h+=GL.map(([g,n])=>{const L=all.filter(x=>x.g===g);return L.length?ray(n,L.length+' thèmes',L.map(x=>T(x.v,x.n,x.d))):''}).join('')}
+ el.querySelector('.skr-r').innerHTML=h;el.querySelector('.skr-s').classList.toggle('has',!!SKQ)}
+function skOv(){let el=document.getElementById('skov');
+ if(!SKO||!SKC||SKC.id!==SKO){if(el){el.remove();document.body.classList.remove('skr-on')}SKQ='';return}
+ if(!el||el.dataset.id!==SKO){if(el)el.remove();SKQ='';el=document.createElement('div');el.id='skov';el.className='skr';el.dataset.id=SKO;el.setAttribute('role','dialog');el.setAttribute('aria-label','Thème graphique');
+  el.innerHTML=`<div class="skr-in"><div class="skr-h"><button type="button" data-a="skdo" data-v="${SKO}" aria-label="Retour">‹</button><b>Thème graphique</b></div><div class="skr-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="skq" type="text" placeholder="Rechercher : noël, foot, pixel…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher un thème"><button type="button" class="skr-x" aria-label="Effacer la recherche">×</button></div><div class="skr-r"></div></div>`;
+  document.body.appendChild(el);document.body.classList.add('skr-on');
+  const qi=el.querySelector('#skq');qi.addEventListener('input',()=>{SKQ=qi.value;skRows(el)});
+  el.querySelector('.skr-x').addEventListener('click',()=>{SKQ='';qi.value='';skRows(el);qi.focus()})}
+ skRows(el)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SKO){SKO='';render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('.skr-t');if(!b||!b.dataset.v)return;try{localStorage.setItem('bt_skrec',JSON.stringify([b.dataset.v,...skRec().filter(v=>v!==b.dataset.v)].slice(0,3)))}catch(x){}},true);
+const skDrop=(id,cur,a,k,def)=>{cur=cur||'';const o=SKO===id;if(o)SKC={id,cur,a,k,def};const s=SKINS.find(x=>x[0]===cur),pv=v=>v?`<span class="a-skp sk-${v}"><em>Aa</em></span>`:'<span class="skd-0">=</span>';
+ return `<div class="skd ${o?'open':''}"><button type="button" class="skd-b" data-a="skdo" data-v="${id}" aria-haspopup="dialog" aria-expanded="${o}">${pv(s?cur:'')}<b>${s?s[1]:def}</b><i aria-hidden="true">›</i></button></div>`};
 const skOpts=(cur,def)=>`<option value="">${def}</option>`+SKINS.map(([id,n])=>`<option value="${id}" ${cur===id?'selected':''}>${n}</option>`).join('');
 const skPick=(cur,a,cl='')=>`<div class="a-skg ${cl}">${SKINS.map(([id,n,d])=>`<button class="a-skc ${cur===id?'on':''}" data-a="${a}" data-v="${id}" aria-pressed="${cur===id}"><span class="a-skp sk-${id}"><em>Manche 1</em></span><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
 /* préparation : enregistrement automatique, vue d'ensemble, vérification, écoute, coller une liste */
@@ -2623,7 +2677,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;co
  else if(k.startsWith('rsk|')){const r=k.split('|')[1];cfgI[r]=cfgI[r]||{n:'',sx:false};cfgI[r].sk=v;markDirty(r)}
  else if(k==='dzq'&&dzs){dzs.q=v;clearTimeout(dzs.tm);dzs.tm=setTimeout(dzSearch,1000)}
  else if(k.startsWith('bl|')){const[,r,i]=k.split('|');cfg[r][i].bl=v;markDirty(r,i)}});
-document.addEventListener('click',e=>{if(SKO&&!e.target.closest('.skd')){SKO='';render()}},true);
+document.addEventListener('click',e=>{if(SKO&&!e.target.closest('.skd,.skr')){SKO='';render()}},true);
 document.addEventListener('click',async e=>{
  if(window.__noClick){window.__noClick=0;return} // fin d'un glisser d'onglet : pas de clic
  const b=e.target.closest('button[data-a]');if(!b)return;
