@@ -1,0 +1,26 @@
+# Publie l'appli sur https://beulou-test.web.app à chaque modification de main.
+# GitHub Pages continue de servir l'ancienne adresse à côté.
+name: Mise en ligne Firebase
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: firebase
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Firebase est-il branché ?
+        id: ready
+        env: { KEY: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' }
+        run: if [ -n "$KEY" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::notice::Lance installer.sh dans Cloud Shell pour activer la mise en ligne."; fi
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: steps.ready.outputs.ok == '1'
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: beulou-test
+          channelId: live

@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "site": "beulou-test",
+    "public": ".",
+    "ignore": ["**/.*", "**/node_modules/**", "**/*.md", "firebase.json", "firestore.rules", "installer.sh", "tests/**"],
+    "headers": [
+      { "source": "**", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] },
+      { "source": "/", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "**/*.@(js|html|webmanifest)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  }
+}
