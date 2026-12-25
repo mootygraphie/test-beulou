@@ -15,7 +15,7 @@
   const send = async ops => {
     ops.forEach(o => o.data && check(o.data));
     const err = await window.__fbWrite(ops);
-    if (err) throw Object.assign(new Error(err.message), { code: err.code });
+    if (err) throw refus(err);
   };
   const wake = v => {
     if (Array.isArray(v)) return v.map(wake);
@@ -28,10 +28,12 @@
   const dsnap = (path, d) => ({ id: path.split('/').pop(), ref: doc(path), exists: d != null, data: () => (d == null ? undefined : wake(d)) });
   const qsnap = (path, list) => ({ docs: list.map(([id, d]) => dsnap(path + '/' + id, d)), empty: !list.length, size: list.length });
 
+  const refus = e => Object.assign(new Error(e.message), { code: e.code });
+  const lit = async q => { const r = await window.__fbGet(q); if (r && r.__refus) throw refus(r.__refus); return r; };
   const listen = (q, make, cb, ko) => {
     const id = ++n;
     subs.set(id, v => cb(make(v)));
-    window.__fbSub(id, q).catch(e => ko && ko(e));
+    window.__fbSub(id, q).then(e => { if (e) { subs.delete(id); if (ko) ko(refus(e)); } });
     return () => { subs.delete(id); window.__fbUnsub(id); };
   };
   window.__fbPush = (id, v) => { const f = subs.get(id); if (f) f(v); };
@@ -45,7 +47,7 @@
     return {
       id: path.split('/').pop(), path,
       collection: c => col(path + '/' + c),
-      get: async () => dsnap(path, await window.__fbGet({ doc: path })),
+      get: async () => dsnap(path, await lit({ doc: path })),
       set: (d, o) => send([op.set(path, d, o)]),
       update: d => send([op.update(path, d)]),
       delete: () => send([op.delete(path)]),
@@ -59,7 +61,7 @@
       doc: id => doc(path + '/' + (id || 'auto' + Date.now().toString(36) + (++n))),
       add: async d => { const r = col(path).doc(); await r.set(d); return r; },
       orderBy: (k, dir) => col(path, [k, dir || 'asc']),
-      get: async () => qsnap(path, await window.__fbGet(q)),
+      get: async () => qsnap(path, await lit(q)),
       onSnapshot: (cb, ko) => listen(q, v => qsnap(path, v), cb, ko)
     };
   }
@@ -79,5 +81,19 @@
   };
   const firestore = () => fs;
   firestore.FieldValue = { delete: () => DEL, serverTimestamp: () => NOW, increment: v => ({ __op: 'inc', v }) };
-  window.firebase = { initializeApp() {}, firestore };
+
+  /* fausse connexion Google : le compte choisi dans la « fenêtre » vient de base.js */
+  const user = email => (email ? { email, emailVerified: true } : null);
+  const au = {
+    onAuthStateChanged: cb => { let on = true; window.__fbAuth('etat').then(e => on && cb(user(e))); return () => { on = false; }; },
+    signInWithPopup: async () => {
+      const e = await window.__fbAuth('entrer');
+      if (!e) throw Object.assign(new Error('fenêtre fermée'), { code: 'auth/popup-closed-by-user' });
+      return { user: user(e) };
+    },
+    signOut: async () => { await window.__fbAuth('sortir'); }
+  };
+  const auth = () => au;
+  auth.GoogleAuthProvider = class { setCustomParameters() {} };
+  window.firebase = { initializeApp() {}, firestore, auth };
 })();

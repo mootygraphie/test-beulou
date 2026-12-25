@@ -229,8 +229,8 @@ function mesurer() {
   if (perdues) probs.push(`${perdues} thème(s) sans réponse enregistrée`);
   const flous = (await Promise.all(P.map(p => p.evaluate(() => window.__blur || 0)))).reduce((a, b) => a + b, 0);
   if (flous) probs.push(`${flous} perte(s) de la case pendant la frappe`);
-  const tout = [...k.erreurs.map(e => 'erreur JavaScript · ' + e), ...probs];
-  console.log(`  réponses validées : ${valides} · erreurs JavaScript : ${k.erreurs.length} · problèmes : ${probs.length} · durée ${Math.round((Date.now() - t0) / 1000)} s`);
+  const tout = [...k.erreurs.map(e => 'erreur JavaScript · ' + e), ...k.refus.map(e => 'refusé par les règles d\'accès · ' + e), ...probs];
+  console.log(`  réponses validées : ${valides} · erreurs JavaScript : ${k.erreurs.length} · refus d'accès : ${k.refus.length} · problèmes : ${probs.length} · durée ${Math.round((Date.now() - t0) / 1000)} s`);
   tout.slice(0, 40).forEach(e => console.log('   - ' + e));
   if (tout.length > 40) console.log(`   … et ${tout.length - 40} autres`);
   await k.fermer();

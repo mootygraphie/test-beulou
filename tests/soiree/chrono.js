@@ -40,6 +40,7 @@ const { demarrer, COMPTE } = require('./base.js');
   verif(!!rq, 'le bouton « Relancer le chrono » apparaît');
   if (rq) { await rq.click(); await A.waitForTimeout(1500); await tous(11, 15, 'le chrono repart partout'); verif(await ouverte(), 'la case du joueur se rouvre'); }
   verif(!k.erreurs.length, 'aucune erreur JavaScript', k.erreurs.join(' | ') || null);
+  verif(!k.refus.length, 'aucun refus des règles d\'accès', k.refus.join(' | ') || null);
   await k.fermer();
   console.log(ko.length ? `ÉCHEC : ${ko.length} point(s)` : 'Chrono : tout est bon');
   process.exit(ko.length ? 1 : 0);
