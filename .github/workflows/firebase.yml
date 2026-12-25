@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { persist-credentials: false }
       - name: Firebase est-il branché ?
         id: ready
         env: { KEY: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' }
