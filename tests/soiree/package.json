@@ -1,0 +1,11 @@
+{
+  "name": "beulou-test-soiree",
+  "private": true,
+  "description": "Soirée complète simulée pour Beulou Test (fausse base, rien n'est envoyé sur Internet)",
+  "scripts": {
+    "test": "node soiree.js && node soiree.js 4 7 sport --imprevus --ecrans && node chrono.js && node connexion.js"
+  },
+  "dependencies": {
+    "playwright": "^1.55.0"
+  }
+}
