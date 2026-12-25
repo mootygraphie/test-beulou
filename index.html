@@ -1373,7 +1373,7 @@ body:not(.tvm) .st.fun,body:not(.tvm) .gm h2,body:not(.tvm) .gm p::after,body:no
 body:not(.tvm) .qtc-t i{transition:transform .25s linear}
 .oq-rvb{margin:0}.oq-ok{margin:10px 0 0;text-align:center;font:800 14px Poppins;color:#3ee08f}.oq-okb{margin-top:10px}
 .okr{display:flex;gap:8px;align-items:flex-end;width:100%}.okr>:first-child{flex:1;min-width:0}
-.okr .in{margin:0}.okb{flex:none;width:54px;height:54px;border-radius:14px;border:0;display:grid;place-items:center;cursor:pointer;background:#2fd47f;color:#04210f;box-shadow:none}
+.okr .in{margin:0}button.okb{flex:none;width:54px;height:54px;border-radius:14px;border:0;display:grid;place-items:center;cursor:pointer;background:#2fd47f;color:#04210f;box-shadow:none}
 .okb svg{width:24px;height:24px}.okb.ed{background:transparent;color:var(--mut,#aab0e0);border:2px solid rgba(255,255,255,.25);box-shadow:none}
 .okr.on .in{border-color:#2fd47f;opacity:1}.okr.on .in:disabled{color:inherit;-webkit-text-fill-color:currentColor}
 fieldset:disabled .okb,.lkf .okb{display:none}.okh{margin:6px 0 0;font:600 12px Poppins;color:var(--mut,#aab0e0)}.lkf{border:0;padding:0;margin:0;min-width:0}
@@ -2061,8 +2061,8 @@ async function preflight(){PF={run:1,items:[['Vérification en cours','ld','Ques
  PF={items:it};render()}
 const dzL=(r,i,j,q)=>q.dz?`<button class="a-dzl ${dzp.id===q.dz&&!AU.paused?'on':''}" data-a="dzprev" data-r="${r}" data-t="${i}" data-j="${j}" aria-label="Écouter l'extrait de la question ${j+1}">${dzp.id===q.dz&&!AU.paused?PAUSEI:PLAYI}</button>`:'';
 /* sessions : une session dont la date est passée part dans les archives et devient non modifiable */
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const isArch=s=>!!s&&!!s.date&&s.date<today();
+const today=(h=0)=>{const d=new Date(Date.now()-h*36e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const isArch=s=>!!s&&!!s.date&&s.date<today(12); // archivée le lendemain à midi : une soirée qui dépasse minuit reste modifiable
 const nrm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const fdate=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',o);
 let arcOpen=false,arcPg=0;
@@ -2729,7 +2729,7 @@ document.addEventListener('click',async e=>{
  if(a==='arcp'){arcPg=Math.max(0,+b.dataset.v);render()}
  if(a==='sdup'){const src=sessions.find(x=>x.id===b.dataset.id);if(!src)return;b.disabled=true;b.classList.add('busy');
   try{const ref=fs.collection('bt_sessions').doc(),o=JSON.parse(JSON.stringify(src));delete o.id;
-   ['r','th','rd','cs','pl','ct','fz','tb','tbp','over','np'].forEach(k=>delete o[k]);
+   ['r','th','rd','cs','pl','ct','cd','tq','one','bz','yt','fs','fz','tb','tbp','over','np'].forEach(k=>delete o[k]);
    await ref.set({...o,name:(src.name||'Session')+' (copie)',date:'',created:Date.now(),by:USER?.id||'',r:-1,th:{},rd:{}});
    const im=await fs.collection('bt_sessions').doc(src.id).collection('imgs').get();for(const d of im.docs)await ref.collection('imgs').doc(d.id).set(d.data());
    view='sess';tab='prep';draft={};bind(ref.id);render()}catch(e){alert('Duplication impossible : '+(e.message||e))}b.disabled=false;b.classList.remove('busy')}

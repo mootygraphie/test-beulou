@@ -29,7 +29,7 @@ button{font-family:inherit;color:inherit}
 .mode button{flex:1;height:36px;border:0;border-radius:9px;background:none;font:700 13px Poppins;color:var(--mut);cursor:pointer}
 .mode button.on{background:var(--p);color:#fff}
 /* sommaire */
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.toc h2{margin:18px 0 8px;font:800 14px Poppins;color:var(--y)}.toc div{display:flex;flex-wrap:wrap;gap:8px}
 .toc a{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;text-decoration:none;font:600 13px Poppins}
 .toc a i{font:800 11px Poppins;font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--y);color:var(--n)}
 .intro{margin:18px 0 0;color:var(--mut);font-size:15px}
@@ -47,9 +47,12 @@ button{font-family:inherit;color:inherit}
 .gl li b:first-child{display:block;color:var(--y);font-size:16px;margin-bottom:2px}
 .tip{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(0,232,255,.08);border:1px solid rgba(0,232,255,.3);font-size:14px}
 .tip::before{content:"Astuce · ";font-weight:800;color:var(--c)}
-.shot{margin:18px auto 0;display:block;width:100%;max-width:300px;border-radius:22px;border:6px solid #05071f;box-shadow:0 0 0 1.5px #2a3290,0 14px 30px rgba(0,0,0,.45)}
-.shot.wide{max-width:100%;border-radius:12px;border-width:5px}
-.shots{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.shots .shot{max-width:240px;margin-top:18px}
+.shots{display:flex;gap:14px;margin:18px -18px 0;padding:2px 18px 8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 18px}
+.shots figure{flex:0 0 min(250px,76%);margin:0;scroll-snap-align:start}.shots figure:first-child{margin-left:auto}.shots figure:last-child{margin-right:auto}
+.shots.wide figure{flex-basis:min(480px,92%)}
+.shots figcaption{margin-top:8px;text-align:center;color:var(--mut);font-size:13px;line-height:1.35}
+.shot{display:block;width:100%;height:auto;aspect-ratio:585/1266;border-radius:22px;border:6px solid #05071f;box-shadow:0 0 0 1.5px #2a3290}
+.shot[src$="partage.jpg"]{aspect-ratio:9/16}.shots.wide .shot{aspect-ratio:16/9;border-radius:12px;border-width:5px}
 mark{background:var(--y);color:var(--n);border-radius:3px;padding:0 2px}
 .none{margin:24px 0 0;padding:20px;border-radius:18px;border:1.5px dashed var(--line);text-align:center;color:var(--mut)}
 /* pas à pas */
@@ -57,7 +60,7 @@ mark{background:var(--y);color:var(--n);border-radius:3px;padding:0 2px}
 .step .btn{flex:1;height:52px;border:0;border-radius:16px;background:var(--p);font:800 15px Poppins;cursor:pointer}
 .step .btn.gh{background:rgba(255,255,255,.06);border:1.5px solid var(--line)}
 .step .btn:disabled{opacity:.3;cursor:default}
-.dots{display:flex;gap:6px;justify-content:center;margin:14px 0 0}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 0}
 .dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer}.dots button.on{background:var(--y);width:24px;border-radius:6px}
 .upd{margin:30px 0 0;text-align:center;color:var(--mut);font-size:13px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -65,140 +68,307 @@ mark{background:var(--y);color:var(--n);border-radius:3px;padding:0 2px}
 <div class="w">
  <div class="top">
   <div class="top-r"><a class="back" href="./">‹ Retour</a><h1>Aide</h1></div>
-  <div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="text" enterkeyhint="search" placeholder="Chercher : QR code, tie break, vidéo…" aria-label="Chercher dans l'aide" autocomplete="off"><button id="qx" aria-label="Effacer la recherche" hidden>✕</button></div>
+  <div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="text" enterkeyhint="search" placeholder="Chercher : QR code, minuit, x2…" aria-label="Chercher dans l'aide" autocomplete="off"><button id="qx" aria-label="Effacer la recherche" hidden>✕</button></div>
   <div class="mode" role="group" aria-label="Mode d'affichage"><button id="mAll" class="on">Tout voir</button><button id="mStep">Pas à pas</button></div>
  </div>
  <main id="out"></main>
  <p class="upd">Aide mise à jour le 25 décembre 2026</p>
 </div>
 <script>
-/* Chaque chapitre : titre, phrase d'intro, étapes, astuce, captures (dossier aide/). */
+/* Chaque chapitre : g = partie du sommaire, t = titre, l = phrase d'intro, s = étapes (ul:1 = liste sans numéros), tip = astuce,
+   img = captures du dossier aide/ (celles qui commencent par « projection » s'affichent en large). */
 const CH=[
-{t:'Se connecter',l:'L\'accueil de l\'app est l\'écran de connexion.',s:[
+{g:'Pour commencer',t:'Une soirée de A à Z',l:'Le résumé. Chaque étape a son chapitre plus bas.',s:[
+ '<b>Crée la soirée</b> : un nom, une date, un nombre de manches.',
+ '<b>Prépare</b> les manches, les thèmes et les questions.',
+ 'La veille, touche <em>Lancer la vérification</em> dans « Vérifier la soirée ».',
+ 'Le jour J, <b>ouvre l\'écran projection</b> sur l\'ordinateur branché à la TV ou au vidéoprojecteur.',
+ 'Les équipes <b>scannent le QR code</b> et choisissent un nom.',
+ 'Onglet <b>Soirée</b> : ouvre la manche, puis ses thèmes un par un.',
+ 'Clôture la manche, <b>corrige</b>, valide. Le classement s\'affiche partout.',
+ 'Après la <b>finale</b>, clôture la soirée : podium, stats et image à partager.'],
+ tip:'En bas de l\'écran, 4 onglets : <b>Préparer</b>, <b>Équipes</b>, <b>Soirée</b> et <b>Classement</b>.',img:[]},
+{g:'Pour commencer',t:'Se connecter',l:'L\'accueil de l\'app est l\'écran de connexion.',s:[
  'Touche <em>Se connecter avec Google</em>, puis choisis ton compte.',
  'Seuls les comptes Google autorisés par Boris peuvent entrer.',
- 'Ensuite, l\'app te reconnaît : tu arrives directement sur tes sessions.',
+ 'Ensuite, l\'app te reconnaît : plus besoin de te reconnecter. Elle rouvre la dernière session sur laquelle tu étais.',
  'Pour quitter : le bouton <b>de sortie</b> en haut à droite de la liste des sessions.'],
- tip:'Tu peux installer l\'app sur ton téléphone : la carte « Installer l\'appli » sur la liste des sessions explique comment.',img:['connexion']},
-{t:'Créer une session',l:'Une session, c\'est une soirée blind test.',s:[
+ tip:'Les équipes, elles, n\'ont pas besoin de compte. Le lien ou le QR code suffit.',img:['connexion']},
+{g:'Pour commencer',t:'Installer l\'appli',l:'Elle s\'ouvre alors en plein écran, comme une vraie appli.',s:[
+ '<b>iPhone ou iPad</b> : dans Safari, touche <em>Partager</em>, puis <em>Sur l\'écran d\'accueil</em>.',
+ '<b>Android ou ordinateur</b> : touche <em>Installer</em> sur la carte « Installer l\'appli » de la liste des sessions.',
+ 'Pas de bouton Installer ? Ouvre le menu du navigateur, puis <em>Installer l\'application</em> ou <em>Ajouter à l\'écran d\'accueil</em>.'],ul:1,img:[]},
+{g:'Pour commencer',t:'La liste des sessions',l:'Une session, c\'est une soirée. Tu ne vois que les tiennes.',s:[
+ '<b>Ouvrir</b> Touche la session. La dernière créée est en haut.',
+ '<b>Chercher</b> Le champ de recherche trouve aussi les sessions archivées.',
+ '<b>Dupliquer</b> Le bouton avec deux feuilles copie la session et ses questions, sans la date ni les équipes. La copie s\'ouvre tout de suite.',
+ '<b>Supprimer</b> La croix rouge efface la session, les équipes, les réponses et les images. C\'est définitif.',
+ '<b>L\'état</b> Brouillon (rien de rempli), Prête (des questions sont remplies), En cours ou Terminée. Pour savoir s\'il manque quelque chose, utilise « Vérifier la soirée ».'],ul:1,img:['sessions']},
+{g:'Pour commencer',t:'Archives',l:'Une session part toute seule dans les archives le lendemain de sa date, à midi.',s:[
+ 'Ouvre le volet grisé <b>Archives</b>, en bas de la liste. Elles s\'affichent 5 par page.',
+ 'Une session archivée est <b>en lecture seule</b> : tu peux la regarder, pas la modifier.',
+ 'Pour la réutiliser, duplique-la.'],
+ tip:'Ta soirée dépasse minuit ? Pas de souci : tu as jusqu\'au lendemain midi pour finir et valider les corrections.',img:['archives']},
+{g:'Préparer',t:'Créer une soirée',l:'Tout peut être changé ensuite dans les Réglages.',s:[
  'Touche <em>+ Nouvelle soirée</em>.',
- 'Donne un <b>nom</b> (celui que voient les équipes), la <b>date</b> et le <b>nombre de manches</b> (la finale s\'ajoute toute seule).',
- 'Si ton compte a plusieurs <b>identités</b> (par exemple Mooty BlindTest et Mooty Quizz), touche celle de la soirée : son logo et son nom remplacent ceux de Beulou Test sur les téléphones et la projection.',
- 'Touche <b>Thème graphique</b> : un écran s\'ouvre avec les thèmes rangés par genre (Divers, Events, Lieux, Musique, Rétro, Thèmes). Fais glisser chaque rangée sur le côté. Tes 3 derniers thèmes sont en haut.',
- 'Tu cherches un thème ? Tape un mot dans la recherche : <em>noël</em>, <em>foot</em>, <em>pixel</em>, <em>bar</em>… Touche un thème pour le choisir, ou ‹ pour revenir.',
- 'Tu peux aussi le changer pour <b>une manche</b> (sous son nom, dans Préparer) ou pour <b>un thème</b> (dans son réglage). Par défaut, c\'est celui de la soirée partout.',
- 'Touche <em>Créer la soirée</em> : tu arrives directement dans Préparer.'],
- tip:'Tu ne vois que <b>tes</b> sessions : chaque compte a sa propre liste. La plus récente est en haut. Le champ de recherche trouve aussi les sessions archivées. Le bouton copie <b>duplique</b> une session (avec ses questions, sans la date).',img:['sessions','nouvelle-session','themes']},
-{t:'Archives',l:'Une session dont la date est passée part toute seule dans les archives.',s:[
- 'Les archives sont dans le volet grisé <b>Archives</b>, en bas de la liste.',
- 'Elles s\'affichent 5 par page.',
- 'Une session archivée est <b>en lecture seule</b> : pour la réutiliser, duplique-la.'],img:[]},
-{t:'Régler et partager',l:'En haut de « Préparer », sur l\'écran de la soirée.',s:[
- 'Touche <em>Réglages</em> pour modifier le nom, le titre affiché aux équipes ou la date, puis touche <em>Enregistrer</em>. Le thème graphique, l\'identité (si ton compte en a plusieurs) et le son sur les téléphones changent dès que tu les touches.',
- 'Case <b>Joueurs</b> : <em>Tester</em> (voir la page joueur), <em>Partager</em> (envoyer le lien par message, WhatsApp…), <em>QR code</em> (à montrer à la salle).',
- 'Case <b>Projection</b> : <em>Partager</em> ou <em>Ouvrir</em> le lien de l\'écran projection.'],img:['preparer']},
-{t:'Les types de questions',l:'Pour chaque thème, tu fais 3 choix : le support, l\'affichage et la façon de répondre. Touche la ligne sous le nom du thème.',ul:1,s:[
- '<b>1. Le support</b> Musique (un extrait ou la pochette Deezer), Image (tes photos), Vidéo (un extrait YouTube) ou Texte libre (tu écris toi-même).',
- '<b>2. L\'affichage</b> Musique : l\'extrait, ou la <b>pochette floutée</b> qui devient nette en 30 s (on devine seulement l\'artiste : 10, 5, 3 ou 1 pt). Pour l\'extrait, tu peux ajouter un <b>effet</b> : ralenti, voix aiguë ou à l\'envers. Image : toutes d\'un coup, carrousel (une à la fois), progressif (se dévoile par cases) ou floutée. Texte libre : <b>suite des paroles</b> (tu donnes un vers, les équipes écrivent la suite) ou <b>question</b>.',
- '<b>3. La réponse</b> <b>Champs</b> : coche Artiste, Titre et / ou Bonus. Le bonus seul suffit, avec le libellé de ton choix : Année, Artiste original, Film… Ou <b>QCM</b> : 2 ou 4 réponses au choix. Ou <b>Buzzer</b> : la première équipe qui buzze répond à voix haute. En texte libre, c\'est une réponse écrite ou un QCM.',
- '<b>Le chrono</b> « Temps par question » : aucun, 15, 20, 30, 45 ou 60 s (30 s conseillé).',
- '<b>Thème graphique</b> « Comme la manche » par défaut, ou un autre rien que pour ce thème.',
- '<b>Les points</b> 1 pt par case trouvée. Progressif et floutée : 10, 5, 3 ou 1 pt par case, selon le moment où l\'équipe verrouille. QCM : 1 pt par bonne réponse. Réponse écrite en texte libre : 2 pts. Buzzer : 2 pts.',
- '<b>Exemples</b> Un carrousel de pochettes avec Artiste + Titre. Une image en QCM. Un extrait avec seulement « Bonus : Année ». Un extrait à l\'envers en buzzer. Une suite des paroles : « Allez venez Milord… ».'],
- tip:'Les options du thème : le <b>thème mystère</b> à deviner (+30 pts) et le <b>x2</b>, que chaque équipe place sur un thème de la manche pour doubler ses points.',img:['genres','options']},
-{t:'Le buzzer',l:'Les équipes appuient sur un gros bouton. La plus rapide répond à voix haute, et toi tu donnes le point.',s:[
- 'Dans le thème, choisis <em>Réponse : Buzzer</em>. Ça marche avec la musique, les images, la vidéo ou le texte libre.',
- 'Pendant la soirée, lance la question. Les équipes voient le bouton <b>Buzz</b> sur leur téléphone.',
- 'Tu vois qui a la main, puis la file des autres équipes. L\'écran projection affiche aussi l\'équipe qui a la main.',
+ 'Donne un <b>nom</b> (celui que voient les équipes) et une <b>date</b>.',
+ 'Choisis le <b>nombre de manches</b>, de 1 à 5. La finale s\'ajoute toute seule.',
+ 'Si ton compte a plusieurs <b>identités</b> (par exemple Mooty BlindTest et Mooty Quizz), touche celle de la soirée. Son logo et son nom remplacent ceux de Beulou Test sur les téléphones et la projection.',
+ 'Choisis le <b>thème graphique</b>.',
+ 'Touche <em>Créer la soirée</em> : tu arrives directement dans Préparer.'],img:['nouvelle-session']},
+{g:'Préparer',t:'Les thèmes graphiques',l:'Ils changent les couleurs et le décor des téléphones et de la projection. Il y en a 21.',s:[
+ '<b>Choisir</b> Touche la ligne <em>Thème graphique</em>. Fais glisser chaque rangée sur le côté, puis touche un thème. La flèche ‹ revient sans rien changer.',
+ '<b>Chercher</b> Tape un mot : <em>noël</em>, <em>foot</em>, <em>pixel</em>, <em>bar</em>… Tes 3 derniers thèmes sont en haut.',
+ '<b>Pour toute la soirée, une manche ou un thème</b> Celui de la soirée se choisit à la création ou dans les Réglages. Tu peux en mettre un autre pour une manche (« Comme la soirée » par défaut) ou pour un thème (« Comme la manche » par défaut). L\'écran change tout seul quand il commence.',
+ '<b>Divers</b> Plateau télé, Scolaire, Sombre, Violet.',
+ '<b>Events</b> Chalet de Noël, Feu d\'artifice.',
+ '<b>Lieux</b> Bonfire, Mermaid.',
+ '<b>Musique</b> Disco, Festival, Radio, Soul.',
+ '<b>Rétro</b> 90\'s, Arcade, Gameboy, SNES, TV Glitch.',
+ '<b>Thèmes</b> Art, Cinéma, Galaxie, Sport.'],ul:1,
+ tip:'En thème Scolaire, les réponses corrigées ressemblent à une copie au stylo rouge. En thème Sport, le podium affiche des médailles.',img:['themes','themes-recherche']},
+{g:'Préparer',t:'Les réglages de la soirée',l:'En haut de « Préparer », touche Réglages.',s:[
+ '<b>Nom interne</b> Pour toi, dans la liste des sessions.',
+ '<b>Titre affiché aux équipes</b> Sur les téléphones, la projection et l\'image du classement.',
+ '<b>Date du blind test</b> Pour ces trois cases, touche <em>Enregistrer</em> après un changement.',
+ '<b>Thème graphique et identité</b> Ils changent dès que tu les touches. L\'identité n\'apparaît que si ton compte en a plusieurs.',
+ '<b>Son aussi sur les téléphones des équipes</b> Pour jouer à distance : l\'extrait Deezer que tu lances passe aussi chez chaque équipe. Elles devront toucher <em>Activer le son</em> pour jouer.'],ul:1,img:['preparer','reglages']},
+{g:'Préparer',t:'Les manches et les thèmes',l:'Une soirée = des manches, une manche = des thèmes, un thème = des questions. Chacun a son écran.',s:[
+ '<b>La soirée</b> : la liste des manches, avec le nombre de questions, la durée prévue et l\'état (Prête, À compléter, Vide). Touche une manche pour l\'ouvrir.',
+ '<em>+ Ajouter une manche</em> en ajoute une avant la finale.',
+ '<b>La manche</b> : son nom (pas obligatoire), son thème graphique, puis ses thèmes. Le bouton <em>Nom visible</em> la passe en manche mystère.',
+ 'Touche un thème pour l\'ouvrir, ou <em>+ Ajouter un thème</em>. Une nouvelle manche a 3 thèmes de 6 questions.',
+ '<b>Changer l\'ordre</b> : les flèches <em>Ordre</em> déplacent la manche. Pour un thème, tire la <b>poignée</b> (les 6 petits points).',
+ '<b>Supprimer</b> : <em>Supprimer la manche</em> sur son écran, ou la <b>corbeille</b> en haut d\'un thème.',
+ 'Pour revenir en arrière : le bouton <b>‹</b> en haut, ou le bouton retour du téléphone.'],
+ tip:'Tout s\'enregistre tout seul : regarde <b>Enregistré</b>, en haut à droite. Dès que la première manche est lancée, tu ne peux plus ajouter, déplacer ou supprimer une manche. Dans une manche lancée, l\'ordre des thèmes et des questions est bloqué.',img:['manche','questions']},
+{g:'Préparer',t:'Les types de questions',l:'Dans un thème, touche la ligne sous son nom. Choisis le support, puis l\'affichage et la réponse, et touche Valider.',ul:1,s:[
+ '<b>Musique</b> <b>Extrait</b> : 30 s de Deezer. Tu peux ajouter un effet : ralenti, voix aiguë ou à l\'envers.<br><b>Pochette floutée</b> : la pochette devient nette en 30 s, on devine seulement l\'artiste.',
+ '<b>Image</b> <b>Toutes d\'un coup</b>, ou <b>Carrousel</b> (une à la fois).<br><b>Progressif</b> : l\'image se dévoile par cases en 30 s.<br><b>Floutée</b> : elle devient nette en 30 s.',
+ '<b>Vidéo</b> Un extrait YouTube.',
+ '<b>Texte libre</b> <b>Suite des paroles</b> : tu donnes un vers, les équipes écrivent la suite.<br><b>Question</b> : une question écrite.',
+ '<b>Réponse : Champs</b> Coche Artiste, Titre et / ou Bonus. Le bonus seul suffit, avec l\'intitulé de ton choix : Année, Artiste original, Film… En texte libre, c\'est une réponse écrite.',
+ '<b>Réponse : QCM</b> 2 ou 4 réponses au choix. L\'app mélange l\'ordre pour les joueurs.',
+ '<b>Réponse : Buzzer</b> La première équipe qui buzze répond à voix haute.',
+ '<b>Temps par question</b> Aucun, 15, 20, 30, 45 ou 60 s (30 s conseillé).',
+ '<b>Thème graphique</b> « Comme la manche », ou un autre rien que pour ce thème.',
+ '<b>Nom du thème</b> Visible, ou Mystère (+30 pts à deviner).'],
+ tip:'Progressif, floutée et pochette floutée se jouent seulement avec Champs, et leur temps est toujours de 30 s.',img:['genres','options']},
+{g:'Préparer',t:'Remplir les questions',l:'Un thème a de 1 à 20 questions.',ul:1,s:[
+ '<b>Chercher sur Deezer</b> Touche la <b>loupe</b>, tape un titre ou un artiste, écoute, puis touche le bon morceau. L\'artiste et le titre se remplissent tout seuls. La loupe devient la pochette : touche-la pour changer ou retirer le morceau.',
+ '<b>Coller une liste</b> En musique ou en vidéo, une ligne « Artiste - Titre » par chanson, puis <em>Remplir les questions</em>. Il reste à lier chaque extrait avec la loupe.',
+ '<b>Photos</b> <em>Importer plusieurs photos</em> remplit les cases vides dans l\'ordre. Sur ordinateur, tu peux les glisser dans la page. Touche une photo pour la changer.',
+ '<b>QCM</b> La première case, en vert, est la <b>bonne réponse</b>. Les autres sont les mauvaises.',
+ '<b>Vidéo</b> Colle le <b>lien YouTube</b>, règle le <b>début</b> (ex. 0:45) et la <b>durée</b>, puis touche <em>Aperçu</em>.',
+ '<b>Texte libre</b> Écris le vers affiché et la suite à trouver, ou la question et sa réponse.',
+ '<b>Ajouter, déplacer, supprimer</b> <em>+ Ajouter une question</em> en bas, la <b>poignée</b> pour changer l\'ordre, la <b>croix</b> pour supprimer.'],
+ tip:'Une question musicale sans extrait marche aussi : tu lances la musique toi-même.',img:['deezer','coller-liste','photos','qcm','video']},
+{g:'Préparer',t:'Vérifier la soirée',l:'À faire la veille, ou juste avant.',s:[
+ 'Dans « Préparer », sous la liste des manches, touche <em>Lancer la vérification</em>.',
+ '<b>✓ vert</b> : tout est bon. <b>! jaune</b> : quelque chose manque, le détail est écrit dessous. <b>i bleu</b> : juste une information.',
+ 'L\'app contrôle les questions, les extraits Deezer, les liens vidéo et les images. Elle rappelle aussi le nombre d\'équipes et le réglage du son.',
+ 'Corrige, puis touche <em>Relancer la vérification</em>.'],
+ tip:'Pour les vidéos, elle vérifie seulement que le lien est rempli. Lance l\'<b>Aperçu</b> de chaque clip pour être sûr qu\'il marche.',img:['verifier']},
+{g:'Préparer',t:'Inviter les équipes',l:'En haut de « Préparer », case Joueurs.',s:[
+ '<em>QR code</em> : à montrer à la salle. Il s\'affiche aussi sur l\'écran projection avant la première manche.',
+ '<em>Partager</em> : envoie le lien par message, WhatsApp… Sur ordinateur, il peut être copié directement.',
+ '<em>Tester</em> : ouvre la page des joueurs, pour voir ce qu\'ils voient.'],
+ tip:'Si tu crées une équipe pour tester, supprime-la ensuite dans l\'onglet Équipes.',img:['qr']},
+{g:'Pendant la soirée',t:'Gérer les équipes',l:'Onglet « Équipes ». Chaque équipe apparaît dès qu\'elle rejoint la partie.',s:[
+ '<b>Renommer</b> : change le nom dans la case, puis touche <em>Renommer</em>.',
+ '<b>Supprimer</b> : efface l\'équipe, ses réponses et ses points.',
+ 'Tu vois aussi le total de points de chaque équipe.'],
+ tip:'Une équipe peut arriver en cours de soirée : elle scanne le QR code et joue à partir de là.',img:['equipes']},
+{g:'Pendant la soirée',t:'Animer la soirée',l:'Onglet « Soirée » : un seul écran à la fois, dans l\'ordre.',s:[
+ '<em>Ouvrir la manche</em>, puis <em>Ouvrir le thème 1</em>.',
+ 'Lance l\'extrait avec le gros bouton, puis touche <em>Suivant</em> pour la question d\'après. <em>Précédent</em> pour revenir.',
+ 'En haut, <b>« 2/4 réponses reçues »</b> te dit qui a répondu : les équipes en vert.',
+ 'La réponse est floutée : <b>maintiens le doigt</b> dessus pour la voir.',
+ 'À la dernière question : <em>Fermer le thème</em>. Ses réponses sont verrouillées et la projection annonce le prochain thème.',
+ 'Touche <em>Ouvrir le thème suivant</em>, et ainsi de suite.',
+ 'Après le dernier thème, <b>glisse</b> <em>Clôturer la manche</em> jusqu\'au bout. Les équipes ont <b>10 s</b> pour placer leur x2, puis la manche se ferme.'],
+ tip:'Une erreur ? Le bouton <b>Annuler</b> reste 2 s après chaque ouverture, fermeture de thème ou validation. Garde ton écran allumé : c\'est ton téléphone qui fait avancer la soirée.',img:['soiree-ouvrir','soiree','theme-ferme']},
+{g:'Pendant la soirée',t:'Le chrono et les images',l:'Le temps se règle dans chaque thème, avec « Temps par question ».',ul:1,s:[
+ '<b>Départ</b> Le chrono part quand la question s\'affiche. Pour un extrait Deezer ou une vidéo, il part quand tu lances la lecture.',
+ '<b>À zéro</b> Les cases des joueurs se verrouillent.',
+ '<b>Trop court ?</b> À zéro, touche <em>Relancer le chrono</em> : les équipes peuvent de nouveau répondre.',
+ '<b>Sans chrono</b> L\'écran affiche « Pas de chrono pour ce thème ». Tu passes à la suite quand tu veux.',
+ '<b>Images qui se dévoilent</b> Progressif, floutée et pochette floutée avancent <b>toutes seules en 30 s</b> : 10 pts jusqu\'à 12 s, 5 pts jusqu\'à 20 s, 3 pts jusqu\'à 25 s, puis 1 pt. Tu peux mettre en <em>Pause</em>, <em>Reprendre</em> ou <em>Rejouer</em>.',
+ '<b>À 30 s</b> « Temps écoulé » : l\'image se refloute chez les joueurs et sur la projection. Une réponse écrite mais pas validée se verrouille à 1 pt. Une case vide vaut 0.'],img:['soiree-image']},
+{g:'Pendant la soirée',t:'Le son et les vidéos',l:'D\'où sort le son, et comment le régler.',ul:1,s:[
+ '<b>Extraits Deezer</b> Le son sort de <b>ton appareil</b>, celui qui anime. Branche-le à la sono. L\'écran projection, lui, ne joue pas la musique.',
+ '<b>Équipes à distance</b> Active « Son aussi sur les téléphones des équipes » dans les Réglages.',
+ '<b>Vidéos</b> Touche <em>Lancer la vidéo</em>. L\'image passe sur la projection et sur les téléphones. Le son sort de l\'<b>écran projection</b> : touche une fois <em>Activer le son</em> dessus.',
+ '<b>Son sur les téléphones des joueurs</b> Un bouton sous la vidéo. À activer si tu n\'as pas de projection.',
+ '<b>Son sur mon téléphone</b> Coupé au départ, pour éviter l\'écho avec la salle.'],img:[]},
+{g:'Pendant la soirée',t:'Le buzzer',l:'Les équipes appuient sur un gros bouton. La plus rapide répond à voix haute, et toi tu donnes le point.',s:[
+ 'Dans le thème, choisis <em>Réponse : Buzzer</em>. Ça marche avec la musique, les vidéos, le texte libre et les images toutes d\'un coup ou en carrousel.',
+ 'Pendant la soirée, lance la question. Les équipes voient le bouton <b>Buzz</b>.',
+ 'Tu vois qui a la main, puis la file des autres équipes. La projection affiche aussi l\'équipe qui a la main.',
+ 'L\'extrait ne s\'arrête pas tout seul : mets-le sur pause pour entendre la réponse.',
  'Bonne réponse : touche <em>Bonne réponse</em>, l\'équipe gagne 2 pts. Sinon, touche <em>Au suivant</em> : la main passe à l\'équipe d\'après.',
- 'Une erreur ? <em>Annuler le point</em> ou <em>Remettre le buzzer à zéro</em>. Tu peux aussi corriger dans les corrections.'],
- tip:'Les heures de buzz viennent du serveur : pas de triche possible avec l\'horloge du téléphone.',img:['buzzer','buzzer-admin']},
-{t:'Thèmes mystère',l:'Le nom d\'un thème (ou d\'une manche) est caché. Les équipes doivent le deviner pour gagner des points en plus.',s:[
- 'Thème mystère : dans le genre du thème, choisis <em>Nom du thème : Mystère</em>. Manche mystère : touche <em>Nom mystère</em> à côté du nom de la manche.',
- 'Les équipes voient « Thème mystère » au lieu du nom, avec une case pour écrire leur proposition. Elles jouent les questions normalement. Le vrai nom n\'apparaît ni sur les téléphones ni sur la projection : seulement dans les réponses, après la correction.',
+ 'Une erreur ? <em>Annuler le point</em> ou <em>Remettre le buzzer à zéro</em>. Tu peux aussi changer le point dans les corrections.'],
+ tip:'Les heures de buzz viennent du serveur : pas de triche possible avec l\'horloge du téléphone.',img:['buzzer','buzzer-admin','projection-buzzer']},
+{g:'Pendant la soirée',t:'Thèmes et manches mystère',l:'Le nom est caché. Les équipes le devinent pour gagner des points en plus.',s:[
+ 'Thème mystère : dans le type du thème, choisis <em>Nom du thème : Mystère</em>. Manche mystère : touche <em>Nom visible</em> à côté de son nom, il devient « Nom mystère ».',
+ 'N\'oublie pas d\'écrire le vrai nom : c\'est la réponse à trouver.',
+ 'Les équipes voient « Thème mystère », avec une case pour leur proposition. Elles jouent les questions normalement.',
  'Elles peuvent changer leur proposition jusqu\'à la clôture de la manche.',
  'Bien deviné : <b>+30 pts</b> pour un thème, <b>+60 pts</b> pour une manche.',
- 'Aux corrections, les propositions proches du bon nom sont déjà cochées. Touche le bouton <b>+30</b> (ou <b>+60</b>) pour cocher ou décocher.',
+ 'Aux corrections, les propositions proches du bon nom sont déjà cochées. Touche <b>+30</b> ou <b>+60</b> pour cocher ou décocher.',
  'Après la validation, les équipes découvrent le nom et voient « Trouvé » ou « Raté ».'],
- tip:'Le <b>x2</b> double tout le thème, bonus du thème mystère compris. Exemple : 8 pts de questions + 30 pts de nom trouvé = 38 pts, avec le x2 : 76 pts. Le nom d\'une manche mystère (+60) n\'est pas doublé.',img:[]},
-{t:'Préparer les questions',l:'Une soirée = des manches, une manche = des thèmes, un thème = des questions. Chacun a son écran.',s:[
- '<b>La soirée</b> : la liste des manches avec leur état (Prête, À compléter). Touche une manche pour l\'ouvrir. <em>+ Ajouter une manche</em> en ajoute une avant la finale.',
- '<b>La manche</b> : son nom, son nom mystère, son thème graphique, puis ses thèmes. Touche un thème pour l\'ouvrir, ou <em>+ Ajouter un thème</em>.',
- '<b>Le thème</b> : son nom, son type (touche la ligne sous le nom), puis ses questions. En bas, <em>Thème suivant</em> passe au suivant.',
- 'Pour revenir en arrière : la flèche <b>‹</b> en haut, ou le bouton retour du téléphone.',
- 'Remplis les questions. Pour un blind test, la <b>loupe</b> cherche l\'extrait sur Deezer et le bouton <b>lecture</b> te le fait écouter.',
- 'Gagne du temps avec <em>Coller une liste</em> : une ligne « Artiste - Titre » par chanson.',
- 'Clip vidéo : colle le <b>lien YouTube</b>, règle le <b>début</b> (ex. 0:45) et la <b>durée</b>, puis <em>Aperçu</em>.'],
- tip:'Avant la soirée, touche <b>Vérifier la soirée</b> : l\'app contrôle les questions, les extraits, les images et les vidéos.',img:['manche','questions']},
-{t:'Animer la soirée',l:'Onglet « Soirée » : un seul écran à la fois, dans l\'ordre.',s:[
- '<em>Ouvrir la manche</em>, puis <em>Ouvrir le thème 1</em>.',
- 'Pour chaque question : lance l\'extrait (gros bouton), puis <em>Suivant</em>. <em>Précédent</em> pour revenir.',
- 'Le <b>chrono</b> part quand la question s\'affiche. Pour un extrait Deezer ou une vidéo, il part quand tu lances la lecture.',
- 'La réponse est floutée : <b>maintiens le doigt</b> dessus pour la voir.',
- 'En haut, <b>« 2/3 réponses reçues »</b> te dit qui a répondu.',
- 'Image progressive, floutée ou pochette : elle se dévoile <b>toute seule en 30 s</b> (10, 5, 3 puis 1 pt). À 30 s, <b>temps écoulé</b> : l\'image se refloute chez les joueurs et sur la projection, et une réponse écrite mais pas validée se verrouille toute seule à 1 pt, une case vide vaut 0. Toi, tu la vois toujours en clair.',
- 'À la dernière question : <em>Fermer le thème</em>. Les réponses de ce thème sont verrouillées. Le thème reste affiché chez les équipes et la projection annonce le prochain thème.',
- 'Puis <em>Ouvrir le thème suivant</em>. Après le dernier thème, <b>glisse</b> <em>Clôturer la manche</em> : les joueurs ont <b>10 s</b> pour placer leur x2.',
- 'Un thème sans chrono affiche « Pas de chrono pour ce thème ». Le chrono se règle dans « Temps par question ».',
- 'Chrono à zéro trop tôt ? Touche <em>Relancer le chrono</em> : les équipes peuvent de nouveau répondre.'],
- tip:'Une erreur ? Le bouton <b>Annuler</b> apparaît 2 s après chaque ouverture. La flèche ‹ en haut quitte le mode soirée (équipes, classement).',img:['soiree','soiree-image']},
-{t:'Côté joueurs',l:'Les équipes jouent sur leur téléphone.',s:[
- 'Elles scannent le QR code (ou ouvrent le lien) et choisissent un nom d\'équipe.',
- 'En mode soirée, elles voient <b>une seule question à la fois</b>, en grand, quel que soit le type.',
- 'Un <b>chrono</b> s\'affiche. Les 5 dernières secondes passent en rouge, le chrono grossit et le téléphone vibre. À zéro, la case se verrouille.',
- 'Au bout de chaque case, le <b>bouton vert ✓</b> verrouille la réponse. Il devient un <b>crayon</b> : on le touche pour modifier, puis ✓ pour revalider. Pas validée à la fin du chrono ? La case se verrouille telle quelle.',
- 'Les questions passées se rouvrent <b>à la fin du thème</b>, jusqu\'à ce que tu fermes le thème. Ensuite, plus rien ne bouge.',
- 'Le <b>x2</b> se place jusqu\'à la clôture de la manche.',
- 'Sans chrono, la dernière question du thème s\'affiche seule aussi. Le bouton <em>Revoir les réponses du thème</em> rouvre ensuite toutes les questions.',
- 'Le téléphone vibre à chaque nouvelle question.',
- 'Si une équipe actualise la page ou revient plus tard, elle reprend là où elle en était, même la réponse qu\'elle était en train d\'écrire.'],img:['joueur']},
-{t:'Corriger',l:'Après la clôture, les corrections s\'ouvrent.',s:[
- 'Les bonnes réponses sont <b>déjà cochées</b>. En orange : presque juste, à vérifier.',
- 'Touche <b>Artiste</b>, <b>Titre</b> ou <b>Bonus</b> pour cocher ou décocher.',
- '<b>Glisse</b> <em>Valider les corrections</em> : les points partent chez les joueurs.',
- 'Touche ensuite <em>Passer à la manche suivante</em>. Tu as changé une correction après coup ? Glisse <em>Revalider</em>.'],
- tip:'Les joueurs voient ensuite leurs bonnes réponses. En thème Scolaire, ça ressemble à une copie corrigée au stylo rouge.',img:['corrections','resultats']},
-{t:'Finale et tie break',l:'Les 2 meilleures équipes jouent la finale.',s:[
- 'Les finalistes sont choisis automatiquement après la dernière manche.',
- 'En cas d\'égalité à la fin : <b>tie break</b>. Touche <em>+1</em> pour l\'équipe qui trouve, <em>−1</em> pour corriger.',
- 'Quand une équipe passe devant, <b>glisse</b> <em>Valider le tie break</em>.'],img:['tiebreak']},
-{t:'Fin de soirée : stats et partage',l:'Quand la finale est validée, la soirée se termine avec le podium, les stats et une image à partager.',s:[
- 'Dans l\'onglet de la finale, la carte <em>Soirée terminée</em> a deux flèches. Elles changent ce que montre l\'écran projection.',
- 'Dans l\'ordre : le podium, les scores de chaque manche, puis les stats : meilleure manche, thème le plus facile, thème le plus dur, roi des mystères, x2 en or, main la plus rapide au buzzer, remontada.',
+ tip:'Le vrai nom n\'apparaît jamais sur les téléphones ni sur la projection avant la validation des corrections. Sur ton écran, il est visible : ne le montre pas.',img:['joueur-mystere','corrections-mystere']},
+{g:'Pendant la soirée',t:'Les points et le x2',l:'Combien rapporte chaque question.',ul:1,s:[
+ '<b>Artiste, Titre, Bonus</b> 1 pt par case trouvée.',
+ '<b>Images et pochettes qui se dévoilent</b> 10, 5, 3 ou 1 pt par case, selon le moment où l\'équipe valide.',
+ '<b>QCM</b> 1 pt par bonne réponse.',
+ '<b>Texte libre, réponse écrite</b> 2 pts.',
+ '<b>Buzzer</b> 2 pts.',
+ '<b>Nom mystère</b> 30 pts pour un thème, 60 pts pour une manche.',
+ '<b>Le x2</b> À chaque manche, chaque équipe le place sur <b>un thème</b> déjà ouvert. Il double tout le thème, nom mystère compris. Elle peut le déplacer jusqu\'à la clôture de la manche.'],
+ tip:'Exemple : 8 pts de questions + 30 pts de nom trouvé = 38 pts. Avec le x2 : 76 pts. Le nom d\'une manche mystère (+60) n\'est pas doublé.',img:['joueur-x2']},
+{g:'Pendant la soirée',t:'Côté joueurs',l:'Les équipes jouent sur leur téléphone, sans compte et sans rien installer.',s:[
+ 'Elles scannent le QR code (ou ouvrent le lien), écrivent un <b>nom d\'équipe</b> et touchent <em>C\'est parti</em>. Un seul téléphone par équipe suffit.',
+ 'Elles voient <b>une seule question à la fois</b>, en grand. Les images s\'agrandissent quand on les touche.',
+ 'Les réponses s\'enregistrent toutes seules. Au bout de la case, le <b>bouton vert ✓</b> verrouille la réponse. Il devient un <b>crayon</b> : on le touche pour modifier, puis ✓ pour revalider.',
+ 'Sur une image qui se dévoile, il faut toucher ✓ pour garder les points du moment. Le crayon rouvre la réponse, mais on revalide au tarif du moment.',
+ 'En QCM, on touche sa réponse. On peut changer d\'avis tant que la question est ouverte.',
+ 'Les 5 dernières secondes, le chrono passe en rouge et grossit. Le téléphone vibre, sauf sur iPhone.',
+ 'À la fin du thème, toutes les questions se rouvrent pour relire et corriger, jusqu\'à ce que tu <b>fermes le thème</b>. Sans chrono, on touche <em>Revoir les réponses du thème</em>. Les images qui se dévoilent et le buzzer ne se rouvrent pas.',
+ 'Après chaque manche, l\'équipe voit sa place, le classement et le bouton <em>Voir les bonnes réponses</em>.'],
+ tip:'Orthographe, accents, majuscules : pas de panique. L\'app reconnaît les réponses presque justes.',img:['rejoindre','joueur','joueur-valide','joueur-image','joueur-qcm']},
+{g:'Pendant la soirée',t:'Corriger',l:'Après la clôture, les corrections s\'ouvrent.',s:[
+ 'Les bonnes réponses sont <b>déjà cochées</b>, en vert. Entourées en orange, avec « À vérifier » : presque justes, regarde-les.',
+ 'Touche <b>Artiste</b>, <b>Titre</b>, <b>Bonus</b> ou <b>Juste</b> pour cocher ou décocher.',
+ 'En bas de chaque thème, tu vois les points de chaque équipe, x2 compris.',
+ '<b>Glisse</b> <em>Valider les corrections</em> : les points partent chez les joueurs et le classement s\'affiche sur la projection.',
+ 'Touche ensuite <em>Passer à la manche suivante</em>.',
+ 'Tu as changé une correction après coup ? Reviens sur la manche avec les numéros en haut, corrige, puis glisse <em>Revalider les corrections</em>.'],img:['corrections','joueur-scores','resultats']},
+{g:'Pendant la soirée',t:'Le classement',l:'Onglet « Classement ». Il se met à jour à chaque manche validée.',s:[
+ 'Tu vois la place, le total et, entre parenthèses, les points de la dernière manche.',
+ 'À partir de la 2e manche, une flèche montre qui monte (▲) et qui descend (▼).',
+ 'Les équipes voient le même classement sur leur téléphone.'],img:['classement','projection-classement']},
+{g:'La fin',t:'Finale et tie break',l:'Les 2 meilleures équipes jouent la finale. En cas d\'égalité, il peut y en avoir plus.',s:[
+ 'Les finalistes sont choisis automatiquement après la validation de la dernière manche. Les autres équipes regardent.',
+ 'La finale se joue et se corrige comme une manche. Ses points s\'ajoutent au total.',
+ '<b>Pas d\'égalité</b> : sous les corrections, touche <em>Clôturer la soirée</em>. Le podium s\'affiche partout.',
+ '<b>Égalité</b> : l\'app propose <em>Aller au tie break</em>. Pose une question à voix haute.',
+ 'Touche <em>+1</em> pour l\'équipe qui trouve, <em>−1</em> pour corriger. Tout le monde suit le score en direct.',
+ 'Quand une équipe passe devant, <b>glisse</b> <em>Valider le tie break</em> : la soirée est terminée.'],
+ tip:'Tu as fermé la fenêtre « Égalité ! » ? Le bouton <em>Aller au tie break</em> est aussi sous les corrections de la finale.',img:['fin-soiree','egalite','tiebreak','joueur-tiebreak']},
+{g:'La fin',t:'Stats et partage',l:'Quand la soirée est clôturée, place au podium, aux stats et à l\'image à partager.',s:[
+ 'Dans l\'onglet de la finale (F), la carte <em>Soirée terminée</em> a deux flèches. Elles changent ce que montre la projection.',
+ 'Dans l\'ordre : le podium, les scores par manche, puis les stats : meilleure manche, thème le plus facile, thème le plus dur, roi des mystères, x2 en or, main la plus rapide au buzzer, remontada.',
  'Les stats qui ne servent pas (pas de mystère, pas de buzzer…) ne s\'affichent pas.',
- 'Chaque équipe voit sur son téléphone <b>Tes stats</b> : ses points et sa place à chaque manche, et les titres qu\'elle a gagnés.',
- 'Le bouton <em>Partager le classement</em> crée une image au format story, aux couleurs du thème graphique. La ligne de l\'équipe est mise en avant, avec une couronne or, argent ou bronze pour le podium.'],
- tip:'Sur ordinateur, l\'image est téléchargée. Sur téléphone, tu peux l\'envoyer directement dans une story ou une conversation.',img:['stats-admin','stats-joueur']},
-{t:'Écran projection',l:'Pour un vidéoprojecteur ou une TV.',s:[
- 'Dans « Préparer », case <b>Projection</b> : <em>Ouvrir</em> sur l\'ordinateur branché à l\'écran.',
+ 'Chaque équipe voit sur son téléphone <b>Tes stats</b> : ses points et sa place à chaque manche, et les titres qu\'elle a gagnés. Elle peut aussi revoir toutes les bonnes réponses.',
+ 'Le bouton <em>Partager le classement</em> crée une image au format story, aux couleurs du thème graphique. La ligne de l\'équipe est mise en avant.'],
+ tip:'Sur ordinateur, l\'image est téléchargée. Sur téléphone, on peut l\'envoyer directement dans une story ou une conversation.',img:['stats-admin','stats-joueur','partage','projection-podium','projection-scores','projection-stat']},
+{g:'Projection',t:'Écran projection',l:'Pour un vidéoprojecteur ou une TV. Il suit la soirée tout seul.',s:[
+ 'Dans « Préparer », case <b>Projection</b> : <em>Ouvrir</em> sur l\'ordinateur branché à l\'écran. Ou <em>Partager</em>, pour envoyer le lien à cet ordinateur.',
  'Passe la page en <b>plein écran</b>.',
- 'Elle suit la soirée toute seule : QR code, question, image, compte à rebours, classement, podium.',
- 'Le chrono de la question est un anneau en haut à droite. Il devient rouge et grossit sur les 5 dernières secondes.',
- 'Quand la musique passe, l\'égaliseur prend le style du thème graphique : néon, Memphis, vu-mètre, vinyle, stylo, colonnes de lumière, tableau de score ou mur de LED.',
- 'Disco, Plateau télé, Radio, Festival, Cinéma, Sport et Art ont un <b>décor animé</b> : boule à facettes, projecteurs et ampoules, voyant ON AIR, foule qui danse, rideaux rouges, stade de nuit, galerie et formes découpées.',
- 'Si une manche ou un thème a son propre thème graphique, l\'écran change tout seul quand il commence.',
- 'Quand tu fermes un thème, l\'écran affiche en grand le nom du <b>prochain thème</b>. Il s\'affiche aussi 3 s à son ouverture. Un thème mystère reste « Thème mystère ».',
- 'Le classement final montre le podium en grand, puis les autres équipes en dessous.',
- 'En thème Sport, le podium final affiche des médailles d\'or, d\'argent et de bronze.'],
- tip:'Elle n\'affiche jamais les réponses avant les corrections. Pour une vidéo, touche une fois « Activer le son ».',img:['projection'],wide:1},
-{t:'En cas de souci',l:'Les réponses aux questions les plus courantes.',s:[
- '<b>Coupure ou téléphone verrouillé</b> : rouvre l\'app, tu reviens au même endroit. Rien n\'est perdu.',
- '<b>Une équipe a perdu sa page</b> (actualisation, autre appli, autre téléphone) : elle rescanne le QR code et touche le nom de son équipe sous « Ton équipe existe déjà ? ». Elle retrouve ses réponses et ses points, sans recréer d\'équipe.',
- '<b>Extrait Deezer indisponible</b> : « Vérifier la soirée » le signale, choisis un autre extrait avec la loupe.',
- '<b>Vidéo bloquée</b> : certaines vidéos YouTube refusent d\'être lues ailleurs que sur YouTube. Choisis-en une autre.',
- '<b>« Ce compte Google n\'a pas accès »</b> : tu as choisi un autre compte que celui autorisé. Réessaie avec le bon, ou demande à Boris.'],img:[]}
+ '<b>Avant de jouer</b> : le QR code, en grand.',
+ '<b>Quand un thème s\'ouvre</b> : son nom en grand pendant 3 s. Quand tu le fermes, le nom du prochain.',
+ '<b>Pendant une question</b> : l\'image, la vidéo, le texte ou l\'égaliseur, le chrono en anneau et le nombre de réponses reçues. Pour un QCM, les réponses possibles.',
+ '<b>Entre les manches</b> : « Corrections en cours », puis le classement, du dernier au premier.',
+ '<b>À la fin</b> : le podium, puis les stats que tu fais défiler.',
+ 'Le décor et l\'égaliseur changent selon le thème graphique.'],
+ tip:'Les bonnes réponses n\'apparaissent jamais sur cet écran. Pour une vidéo, touche une fois « Activer le son ».',img:['projection-qr','projection-theme','projection','projection-image','projection-qcm','projection-suivant']},
+{g:'En cas de besoin',t:'Piloter à la main',l:'Pour sortir de l\'écran « un pas après l\'autre » pendant une manche.',s:[
+ 'La flèche <b>‹</b> en haut quitte le mode soirée. Tu retrouves les onglets : équipes, classement, préparation.',
+ 'Dans « Pilotage », tu peux <em>Ouvrir</em> ou <em>Clore</em> n\'importe quel thème, dans l\'ordre que tu veux. Ouvert de cette façon, un thème montre toutes ses questions d\'un coup, sans chrono.',
+ '<em>Clôturer la manche</em> ferme ici la manche <b>tout de suite</b>, sans les 10 s pour le x2.',
+ '<em>Écran d\'attente</em> remet les téléphones en pause et réaffiche le QR code sur la projection.',
+ '<em>Revenir au mode soirée</em> reprend là où tu en étais.'],img:['pilotage']},
+{g:'En cas de besoin',t:'Recommencer ou effacer',l:'Du plus léger au plus radical. Rien de tout ça ne se récupère.',ul:1,s:[
+ '<b>Réinitialiser cette manche</b> Dans l\'onglet Soirée, bloc Pilotage. Efface les réponses, les x2 et les points de cette manche, pour la rejouer.',
+ '<b>Effacer les équipes</b> Dans « Préparer », tout en bas, <em>Zone sensible</em>. Supprime les équipes, leurs réponses et leurs points.',
+ '<b>Tout réinitialiser</b> Même endroit. La soirée repart de zéro, sans équipes. Tes questions sont gardées.',
+ '<b>Supprimer la session</b> Même endroit. Tout disparaît, questions comprises.'],
+ tip:'Tu as fait un essai avant la soirée ? <b>Tout réinitialiser</b> remet tout propre pour le vrai départ.',img:['zone-sensible']},
+{g:'En cas de besoin',t:'En cas de souci',l:'Les réponses aux questions les plus courantes.',ul:1,s:[
+ '<b>Coupure ou téléphone verrouillé</b> Rouvre l\'app, tu reviens au même endroit. Pareil pour les équipes : leurs réponses sont gardées, même celle en train d\'être écrite.',
+ '<b>Une équipe a perdu sa page</b> Elle rescanne le QR code et touche le nom de son équipe sous « Ton équipe existe déjà ? ». Elle retrouve ses réponses et ses points. Pareil pour changer de téléphone.',
+ '<b>« On crée ton équipe… » reste affiché</b> Le réseau est lent. Il faut garder la page ouverte, l\'app réessaie toute seule.',
+ '<b>« Équipe introuvable »</b> L\'équipe a été supprimée ou la soirée remise à zéro. Touche <em>Rejoindre à nouveau</em>.',
+ '<b>Pas de musique</b> Vérifie le volume et le mode silencieux, puis touche encore le bouton de lecture.',
+ '<b>Extrait Deezer indisponible</b> « Vérifier la soirée » le signale. Choisis un autre extrait avec la loupe.',
+ '<b>Vidéo bloquée</b> Certaines vidéos YouTube refusent d\'être lues ailleurs que sur YouTube. Choisis-en une autre.',
+ '<b>« Enregistrement impossible »</b> Vérifie ton réseau et garde la page ouverte : l\'app réessaie toute seule.',
+ '<b>« Session archivée »</b> Sa date est passée, donc tout est en lecture seule. Duplique-la pour la rejouer.',
+ '<b>« Ce compte Google n\'a pas accès »</b> Tu as choisi un autre compte que celui autorisé. Réessaie avec le bon, ou demande à Boris.',
+ '<b>« La fenêtre Google a été bloquée »</b> Autorise les fenêtres pour ce site dans ton navigateur, puis réessaie.'],img:[]}
 ];
+/* Légende de chaque capture */
+const LEG={'connexion':'L\'écran de connexion',
+ 'sessions':'La liste des sessions',
+ 'archives':'Le volet Archives',
+ 'nouvelle-session':'Créer une soirée',
+ 'themes':'Les thèmes par genre',
+ 'themes-recherche':'La recherche',
+ 'preparer':'Préparer, écran de la soirée',
+ 'reglages':'Les réglages ouverts',
+ 'manche':'L\'écran d\'une manche',
+ 'questions':'L\'écran d\'un thème',
+ 'genres':'1. Le support',
+ 'options':'2. L\'affichage et la réponse',
+ 'deezer':'Chercher un extrait',
+ 'coller-liste':'Coller une liste',
+ 'photos':'Un thème en photos',
+ 'qcm':'Un QCM',
+ 'video':'Un clip vidéo',
+ 'verifier':'Le résultat de la vérification',
+ 'qr':'Le QR code des équipes',
+ 'equipes':'L\'onglet Équipes',
+ 'soiree-ouvrir':'Avant la manche',
+ 'soiree':'Pendant une question',
+ 'theme-ferme':'Entre deux thèmes',
+ 'soiree-image':'Une image progressive, côté animateur',
+ 'buzzer':'Côté joueurs',
+ 'buzzer-admin':'Côté animateur',
+ 'projection-buzzer':'Sur la projection',
+ 'joueur-mystere':'Côté joueurs',
+ 'corrections-mystere':'Dans les corrections',
+ 'joueur-x2':'Le x2 pendant les 10 s',
+ 'rejoindre':'Choisir un nom',
+ 'joueur':'Écrire sa réponse',
+ 'joueur-valide':'Réponse validée',
+ 'joueur-image':'Image progressive',
+ 'joueur-qcm':'QCM',
+ 'corrections':'Les corrections',
+ 'joueur-scores':'Après la validation, côté joueurs',
+ 'resultats':'Les bonnes réponses, thème Scolaire',
+ 'classement':'L\'onglet Classement',
+ 'projection-classement':'Sur la projection',
+ 'fin-soiree':'Clôturer la soirée',
+ 'egalite':'En cas d\'égalité',
+ 'tiebreak':'Tie break, côté animateur',
+ 'joueur-tiebreak':'Tie break, côté joueurs',
+ 'stats-admin':'Les flèches des stats',
+ 'stats-joueur':'Tes stats, côté joueurs',
+ 'partage':'L\'image à partager',
+ 'projection-podium':'Le podium',
+ 'projection-scores':'Les scores par manche',
+ 'projection-stat':'Une stat de la soirée',
+ 'projection-qr':'Avant de jouer',
+ 'projection-theme':'Un thème s\'ouvre',
+ 'projection':'Un extrait en cours',
+ 'projection-image':'Une image progressive',
+ 'projection-qcm':'Un QCM',
+ 'projection-suivant':'Le prochain thème',
+ 'pilotage':'Le pilotage à la main',
+ 'zone-sensible':'La zone sensible ouverte'};
 const $=id=>document.getElementById(id),out=$('out');let mode='all',cur=0;
 const txt=c=>(c.t+' '+c.l+' '+c.s.join(' ')+' '+(c.tip||'')).replace(/<[^>]+>/g,'');
 const nrm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function hl(html,q){if(!q)return html;const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return html.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,t)=>tag||t.replace(re,'<mark>$1</mark>'))}
-function card(c,i,q){const L=c.ul?'ul':'ol';const imgs=c.img.map(n=>`<img class="shot ${c.wide?'wide':''}" src="aide/${n}.jpg" alt="Capture : ${c.t}" loading="lazy">`).join('');
- return`<section class="ch" id="c${i}"><h2><i>${i+1}</i>${hl(c.t,q)}</h2><p class="lead">${hl(c.l,q)}</p><${L} class="${c.ul?'gl':''}">${c.s.map(x=>`<li>${hl(x,q)}</li>`).join('')}</${L}>${c.tip?`<p class="tip">${hl(c.tip,q)}</p>`:''}${imgs?(c.img.length>1?`<div class="shots">${imgs}</div>`:imgs):''}</section>`}
+function card(c,i,q){const L=c.ul?'ul':'ol';const fig=n=>`<figure><img class="shot" src="aide/${n}.jpg" alt="Capture : ${LEG[n]}" loading="lazy"><figcaption>${LEG[n]}</figcaption></figure>`,W=n=>n.startsWith('projection'),
+  row=(L,k)=>L.length?`<div class="shots ${k}" ${L.length>1?'tabindex="0" role="group" aria-label="Captures, à faire glisser"':''}>${L.map(fig).join('')}</div>`:'',imgs=row(c.img.filter(n=>!W(n)),'')+row(c.img.filter(W),'wide');
+ return`<section class="ch" id="c${i}"><h2><i>${i+1}</i>${hl(c.t,q)}</h2><p class="lead">${hl(c.l,q)}</p><${L} class="${c.ul?'gl':''}">${c.s.map(x=>`<li>${hl(x,q)}</li>`).join('')}</${L}>${c.tip?`<p class="tip">${hl(c.tip,q)}</p>`:''}${imgs}</section>`}
 function render(){const q=$('q').value.trim();$('qx').hidden=!q;
  $('mAll').classList.toggle('on',mode==='all');$('mStep').classList.toggle('on',mode==='step');
  if(q){const n=nrm(q),hit=CH.map((c,i)=>[c,i]).filter(([c])=>nrm(txt(c)).includes(n));
   out.innerHTML=hit.length?hit.map(([c,i])=>card(c,i,q)).join(''):`<p class="none">Rien trouvé pour « ${q.replace(/</g,'&lt;')} ». Essaie un autre mot.</p>`;return}
- if(mode==='all'){out.innerHTML=`<p class="intro">Tout ce qu'il faut savoir pour préparer et animer une soirée, en ${CH.length} chapitres courts.</p><nav class="toc" aria-label="Sommaire">${CH.map((c,i)=>`<a href="#c${i}"><i>${i+1}</i>${c.t}</a>`).join('')}</nav>`+CH.map((c,i)=>card(c,i)).join('');return}
+ if(mode==='all'){out.innerHTML=`<p class="intro">Tout ce qu'il faut savoir pour préparer et animer une soirée, en ${CH.length} chapitres courts.</p><nav class="toc" aria-label="Sommaire">${[...new Set(CH.map(c=>c.g))].map(g=>`<h2>${g}</h2><div>${CH.map((c,i)=>c.g===g?`<a href="#c${i}"><i>${i+1}</i>${c.t}</a>`:'').join('')}</div>`).join('')}</nav>`+CH.map((c,i)=>card(c,i)).join('');return}
  out.innerHTML=card(CH[cur],cur)+`<div class="step"><button class="btn gh" id="pv" ${cur?'':'disabled'}>‹ Précédent</button><button class="btn" id="nx" ${cur<CH.length-1?'':'disabled'}>Suivant ›</button></div><div class="dots">${CH.map((c,i)=>`<button class="${i===cur?'on':''}" data-i="${i}" aria-label="Chapitre ${i+1} : ${c.t}"></button>`).join('')}</div>`;
  $('pv').onclick=()=>{cur--;render();scrollTo(0,0)};$('nx').onclick=()=>{cur++;render();scrollTo(0,0)};
  out.querySelectorAll('.dots button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render();scrollTo(0,0)})}
