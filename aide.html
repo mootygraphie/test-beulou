@@ -75,8 +75,8 @@ mark{background:var(--y);color:var(--n);border-radius:3px;padding:0 2px}
 /* Chaque chapitre : titre, phrase d'intro, étapes, astuce, captures (dossier aide/). */
 const CH=[
 {t:'Se connecter',l:'L\'accueil de l\'app est l\'écran de connexion.',s:[
- 'Tape ton <b>pseudo</b> et ton <b>mot de passe</b>, puis <em>Se connecter</em>.',
- 'Première connexion : tape le <b>mot de passe de départ</b>, puis choisis <b>ton propre mot de passe</b> (6 caractères minimum).',
+ 'Touche <em>Se connecter avec Google</em>, puis choisis ton compte.',
+ 'Seuls les comptes Google autorisés par Boris peuvent entrer.',
  'Ensuite, l\'app te reconnaît : tu arrives directement sur tes sessions.',
  'Pour quitter : le bouton <b>de sortie</b> en haut à droite de la liste des sessions.'],
  tip:'Tu peux installer l\'app sur ton téléphone : la carte « Installer l\'appli » sur la liste des sessions explique comment.',img:['connexion']},
@@ -186,7 +186,7 @@ const CH=[
  '<b>Une équipe a perdu sa page</b> (actualisation, autre appli, autre téléphone) : elle rescanne le QR code et touche le nom de son équipe sous « Ton équipe existe déjà ? ». Elle retrouve ses réponses et ses points, sans recréer d\'équipe.',
  '<b>Extrait Deezer indisponible</b> : « Vérifier la soirée » le signale, choisis un autre extrait avec la loupe.',
  '<b>Vidéo bloquée</b> : certaines vidéos YouTube refusent d\'être lues ailleurs que sur YouTube. Choisis-en une autre.',
- '<b>Mot de passe oublié</b> : demande à Boris. Il te redonne un mot de passe de départ, et tu en choisis un nouveau en te connectant.'],img:[]}
+ '<b>« Ce compte Google n\'a pas accès »</b> : tu as choisi un autre compte que celui autorisé. Réessaie avec le bon, ou demande à Boris.'],img:[]}
 ];
 const $=id=>document.getElementById(id),out=$('out');let mode='all',cur=0;
 const txt=c=>(c.t+' '+c.l+' '+c.s.join(' ')+' '+(c.tip||'')).replace(/<[^>]+>/g,'');

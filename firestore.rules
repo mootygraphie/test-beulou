@@ -4,11 +4,21 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
 
-    // Les deux comptes admin, créés à la main dans la console (Authentication > Utilisateurs).
+    // Admin = connecté avec Google, et son adresse est le nom d'un document de bt_admins.
+    // Cette liste se remplit à la main dans la console : aucune adresse ici, le dépôt est public.
     function admin() {
+      return google()
+        && exists(/databases/$(db)/documents/bt_admins/$(request.auth.token.email));
+    }
+    function google() {
       return request.auth != null
-        && request.auth.token.firebase.sign_in_provider == 'password'
-        && request.auth.token.email in ['boris@beulou-test.firebaseapp.com', 'pauline@beulou-test.firebaseapp.com'];
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Chacun ne peut lire que sa propre fiche ; personne ne peut en ajouter depuis l'app.
+    match /bt_admins/{email} {
+      allow get: if google() && request.auth.token.email == email;
     }
 
     match /bt_sessions/{sid} {
