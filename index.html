@@ -1415,7 +1415,6 @@ fieldset:disabled .okb,.lkf .okb{display:none}.okh{margin:6px 0 0;font:600 12px 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const CFG={apiKey:"AIzaSyB5Fozxa9grXSkPTwCZwBaWtWsD2dNfj6c",authDomain:"beulou-test.firebaseapp.com",projectId:"beulou-test",appId:"1:789329554038:web:7ed8ccdb6eae677f59cd57"};
-const SALT="beulou-test-v1:",HASH="1d265c88f523d9e63f2a2df03ccf8b9a90a470c920d8602ac5ffa815fb82302e"; // empreinte du code admin
 const BT=30,BR=60,QMAX=20,BO=20,MB=40; // QMAX questions max par thème ; BO : réponses bonus ; MB : marques bonus
 const TVM=new URLSearchParams(location.search).has('tv'); // écran projection : ?s=…&tv
 const ADMIN=location.hash==='#admin'||!new URLSearchParams(location.search).get('s'); // sans lien de session : écran de connexion puis admin
@@ -1427,23 +1426,13 @@ if(ADMIN){const lm=document.createElement('link');lm.rel='manifest';lm.href='man
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;window.__rr&&window.__rr()});
  addEventListener('appinstalled',()=>{BIP=null;window.__inst=1;window.__rr&&window.__rr()})}
 const app=document.getElementById('app');
-function askPin(){try{if(localStorage.getItem('bt_admin')===HASH)return Promise.resolve(true)}catch(x){}
- return new Promise(res=>{const o=document.createElement('div');o.className='ov';
- o.innerHTML='<div class="md"><h2>Accès admin</h2><input class="in" type="password" id="pin" placeholder="Code" autocomplete="current-password"><p class="er" id="pe"></p><button class="btn blk" id="pb">Entrer</button></div>';
- document.body.appendChild(o);const pin=o.querySelector('#pin'),pe=o.querySelector('#pe'),md=o.querySelector('.md');
- const go=async()=>{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+pin.value));
-  const x=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  if(x===HASH){try{localStorage.setItem('bt_admin',HASH)}catch(e){}o.remove();res(true)}else{pe.textContent='Code incorrect';pin.value='';md.classList.remove('sh');void md.offsetWidth;md.classList.add('sh')}};
- o.querySelector('#pb').onclick=go;pin.onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>pin.focus(),50)})}
 if(!CFG.apiKey){app.innerHTML='<div class="c"><h2>Config Firebase manquante</h2></div>'}
 else (async()=>{
 firebase.initializeApp(CFG);
 const fs=firebase.firestore(),FV=firebase.firestore.FieldValue;
-/* comptes admin : pseudo + mot de passe. Seules les empreintes sont stockées (jamais le mot de passe).
-   Les comptes de départ sont ici ; dès qu'un mot de passe est changé, la nouvelle empreinte vit dans bt_users. */
-const USERS={boris:{name:'Boris',h:'5f82090e65b3dc6b854624529482c6fa22754139a0715947ceb5e9aace3463e7'},pauline:{name:'Pauline',h:'3aa725b9a35f25984b7cf70223284999441d481d4e6c6b1078098326d0ce277e',mc:1}};
-const hpw=async(id,pw)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+id+':'+pw)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-async function userRec(id){if(!id)return null;try{const d=await fs.collection('bt_users').doc(id).get();if(d.exists)return d.data()}catch(e){}const u=USERS[id];return u?{name:u.name,h:u.h,mc:u.mc||0}:null}
+/* comptes admin : gérés par Firebase Authentication, aucun mot de passe ni empreinte dans le code.
+   Le pseudo devient l'adresse pseudo@AUTHD. Les droits sont dans firestore.rules. */
+const USERS={boris:'Boris',pauline:'Pauline'},AUTHD='@beulou-test.firebaseapp.com';
 /* identités : logo et nom affichés dans une session (choisis à la création, selon le compte) */
 const IDN={bt:['Beulou Test','logo.png'],mbt:['Mooty BlindTest','logo-mbt.webp'],mqz:['Mooty Quizz','logo-mqz.webp']};
 const IDS={boris:['mbt','mqz']};
@@ -1451,21 +1440,32 @@ const idt=x=>IDN[x?.lg]||IDN.bt,idn=x=>idt(x)[0];
 const LOGO=(x,fb)=>{const[n,src]=idt(x);return`<img src="${src}" class="${x?.lg?'sq':''}" alt="${n}" onerror="this.outerHTML='<${fb}>${n.toUpperCase()}</${fb.split(' ')[0]}>'">`};
 let USER=null;
 async function login(){
- try{const s=JSON.parse(localStorage.getItem('bt_user')||'null');if(s){const r=await userRec(s.id);if(r&&r.h===s.h&&!r.mc){USER={id:s.id,name:r.name};return true}}}catch(x){}
- return new Promise(res=>{const show=(step,rec,id)=>{app.innerHTML=`<div class="lgw">`+BRAND(true)+(step==='in'?`<form class="c lg" id="lgf"><h1 class="lg-t">Accès admin</h1><p class="lg-s">Connecte-toi pour préparer et animer tes soirées.</p><label for="lgu">Pseudo</label><input class="in" id="lgu" autocomplete="username" autocapitalize="none" required><label for="lgp">Mot de passe</label><input class="in" id="lgp" type="password" autocomplete="current-password" required><p class="er" id="lge"></p><button class="btn blk">Se connecter</button></form>`+'</div>'
-   :`<form class="c lg" id="lgf"><h1 class="lg-t">Bonjour ${String(rec.name).replace(/[&<>"]/g,'')}</h1><p class="lg-s">Première connexion : choisis ton propre mot de passe (6 caractères minimum).</p><label for="lgn">Nouveau mot de passe</label><input class="in" id="lgn" type="password" autocomplete="new-password" minlength="6" required><label for="lgc">Confirme-le</label><input class="in" id="lgc" type="password" autocomplete="new-password" required><p class="er" id="lge"></p><button class="btn blk">Enregistrer et continuer</button></form></div>`);
+ try{localStorage.removeItem('bt_user');localStorage.removeItem('bt_admin')}catch(x){} // anciennes empreintes gardées sur l'appareil
+ if(!firebase.auth)await new Promise((ok,ko)=>{const e=document.createElement('script');e.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';e.onload=ok;e.onerror=()=>{e.remove();ko(Error('Connexion impossible : vérifie ton réseau'))};document.head.appendChild(e)});
+ const au=firebase.auth(),uid=u=>{const[n,d]=(u?.email||'').split('@');return'@'+d===AUTHD&&Object.hasOwn(USERS,n)?n:null};
+ const msg=x=>({'auth/too-many-requests':'Trop d\'essais : attends quelques minutes','auth/network-request-failed':'Pas de réseau : réessaie','auth/weak-password':'Mot de passe trop simple'})[x.code]||(/invalid|user-not-found|wrong-password/.test(x.code||'')?'Pseudo ou mot de passe incorrect':'Connexion impossible : '+(x.message||x));
+ // displayName vide = compte tout juste créé dans la console : il reste à choisir son mot de passe
+ const u0=await new Promise(ok=>{const un=au.onAuthStateChanged(u=>{un();ok(u)})});
+ if(uid(u0)&&u0.displayName){USER={id:uid(u0),name:USERS[uid(u0)]};return true}
+ if(u0)await au.signOut();
+ return new Promise(res=>{const show=(step,id,pw0)=>{app.innerHTML=`<div class="lgw">`+BRAND(true)+(step==='in'?`<form class="c lg" id="lgf"><h1 class="lg-t">Accès admin</h1><p class="lg-s">Connecte-toi pour préparer et animer tes soirées.</p><label for="lgu">Pseudo</label><input class="in" id="lgu" autocomplete="username" autocapitalize="none" required><label for="lgp">Mot de passe</label><input class="in" id="lgp" type="password" autocomplete="current-password" required><p class="er" id="lge"></p><button class="btn blk">Se connecter</button></form>`+'</div>'
+   :`<form class="c lg" id="lgf"><h1 class="lg-t">Bonjour ${USERS[id]}</h1><p class="lg-s">Première connexion : choisis ton propre mot de passe (6 caractères minimum).</p><label for="lgn">Nouveau mot de passe</label><input class="in" id="lgn" type="password" autocomplete="new-password" minlength="6" required><label for="lgc">Confirme-le</label><input class="in" id="lgc" type="password" autocomplete="new-password" required><p class="er" id="lge"></p><button class="btn blk">Enregistrer et continuer</button></form></div>`);
    const f=document.getElementById('lgf'),er=document.getElementById('lge');setTimeout(()=>f.querySelector('input').focus(),50);
    f.onsubmit=async e=>{e.preventDefault();er.textContent='';
-    if(step==='in'){const uid=document.getElementById('lgu').value.trim().toLowerCase(),pw=document.getElementById('lgp').value,r=await userRec(uid);
-     if(!r||r.h!==await hpw(uid,pw)){er.textContent='Pseudo ou mot de passe incorrect';document.getElementById('lgp').value='';return}
-     if(r.mc)return show('chg',r,uid);done(uid,r.name,r.h)}
-    else{const a=document.getElementById('lgn').value,b=document.getElementById('lgc').value;
-     if(a.length<6){er.textContent='6 caractères minimum';return}if(a!==b){er.textContent='Les deux mots de passe ne sont pas identiques';return}
-     const h=await hpw(id,a);if(h===rec.h){er.textContent='Choisis un mot de passe différent de celui de départ';return}
-     try{await fs.collection('bt_users').doc(id).set({name:rec.name,h,mc:0})}catch(x){er.textContent='Enregistrement impossible : '+(x.message||x);return}done(id,rec.name,h)}}};
-  const done=(id,name,h)=>{try{localStorage.setItem('bt_user',JSON.stringify({id,h}))}catch(x){}USER={id,name};res(true)};
+    const bt=f.querySelector('button');if(bt.disabled)return;bt.disabled=true;
+    try{
+     if(step==='in'){const n=document.getElementById('lgu').value.trim().toLowerCase(),pw=document.getElementById('lgp').value;
+      if(!Object.hasOwn(USERS,n)){er.textContent='Pseudo ou mot de passe incorrect';return}
+      const u=(await au.signInWithEmailAndPassword(n+AUTHD,pw)).user;
+      if(!u.displayName)return show('chg',n,pw);done(n)}
+     else{const a=document.getElementById('lgn').value,b=document.getElementById('lgc').value;
+      if(a.length<6){er.textContent='6 caractères minimum';return}if(a!==b){er.textContent='Les deux mots de passe ne sont pas identiques';return}
+      if(a===pw0){er.textContent='Choisis un mot de passe différent de celui de départ';return}
+      await au.currentUser.updatePassword(a);await au.currentUser.updateProfile({displayName:USERS[id]});done(id)}
+    }catch(x){er.textContent=msg(x);if(step==='in')document.getElementById('lgp').value=''}finally{bt.disabled=false}}};
+  const done=id=>{USER={id,name:USERS[id]};res(true)};
   show('in')})}
-if(ADMIN){if(!await login())return;app.innerHTML=BRAND(true)}
+if(ADMIN){try{await login()}catch(x){app.innerHTML=`<div class="c"><h2>${x.message}</h2><button class="btn blk" onclick="location.reload()">Réessayer</button></div>`;return}app.innerHTML=BRAND(true)}
 const sdoc=()=>fs.collection('bt_sessions').doc(sid),tcol=()=>sdoc().collection('teams');
 const Q=new URLSearchParams(location.search);
 let sessions=[],sready=false,sid=null,view='list',g=null,gl=false,teams=[],tready=false,unG,unT,cfg=null,cfgI=null,tab='prep',draft={},mk={},gk={},exp={},me=null;
@@ -2683,7 +2683,7 @@ document.addEventListener('click',async e=>{
  if(window.__noClick){window.__noClick=0;return} // fin d'un glisser d'onglet : pas de clic
  const b=e.target.closest('button[data-a]');if(!b)return;
  const a=b.dataset.a,r=+b.dataset.r,t=+b.dataset.t;
- if(a==='logout'&&confirm('Se déconnecter de l\'admin sur cet appareil ?')){try{localStorage.removeItem('bt_user');localStorage.removeItem('bt_admin')}catch(x){}location.reload()}
+ if(a==='logout'&&confirm('Se déconnecter de l\'admin sur cet appareil ?')){await firebase.auth().signOut().catch(()=>{});location.reload()}
  if(a==='zoom'&&b.dataset.id){zoomId=b.dataset.id;render()}
  if(a==='zoomx'){zoomId=null;render()}
  if(a==='isel'){isel[b.dataset.key]=+b.dataset.j;render()}
