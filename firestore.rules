@@ -1,0 +1,51 @@
+rules_version = '2';
+// Règles d'accès de Beulou Test. À coller dans la console Firebase :
+// Firestore Database > Règles > Publier.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // Admin = connecté avec Google, et son adresse est le nom d'un document de bt_admins.
+    // Cette liste se remplit à la main dans la console : aucune adresse ici, le dépôt est public.
+    function admin() {
+      return google()
+        && exists(/databases/$(db)/documents/bt_admins/$(request.auth.token.email));
+    }
+    function google() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Chacun ne peut lire que sa propre fiche ; personne ne peut en ajouter depuis l'app.
+    match /bt_admins/{email} {
+      allow get: if google() && request.auth.token.email == email;
+    }
+
+    match /bt_sessions/{sid} {
+      allow get: if true;          // il faut connaître le lien de la soirée
+      allow list, write: if admin();
+
+      match /imgs/{img} {
+        allow get: if true;
+        allow list, write: if admin();
+      }
+
+      match /teams/{team} {
+        allow read: if true;
+        allow delete: if admin();
+        // Un joueur crée son équipe sans points, dans une soirée qui existe.
+        allow create: if admin() || (
+          exists(/databases/$(db)/documents/bt_sessions/$(sid))
+          && request.resource.data.keys().hasOnly(['name', 'answers', 'done', 'x2', 'guess'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 40);
+        // Ensuite il n'envoie que ses réponses : ni nom, ni corrections (marks), ni bonus validés (gok).
+        allow update: if admin() || request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['answers', 'done', 'x2', 'guess', 'qa', 'ok', 'lk', 'bzz']);
+      }
+    }
+
+    // Tout le reste est fermé, y compris l'ancienne liste bt_users.
+  }
+}
