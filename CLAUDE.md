@@ -12,3 +12,9 @@ La page `aide.html` (bouton « Aide » sur la liste des sessions) doit rester à
 - changer la date « Aide mise à jour le … » en bas de la page.
 
 Rester simple : phrases courtes, tutoiement, pas de jargon technique.
+
+## Tests
+
+`tests/soiree/` joue une soirée complète avec une fausse base (voir son README). À lancer avant de mettre en ligne un changement du jeu, des points ou du chrono :
+`node tests/soiree/soiree.js 4 7 sport --imprevus --ecrans` et `node tests/soiree/chrono.js`.
+Ne jamais y mettre de mot de passe, d'empreinte de compte ou de vraie donnée : le dépôt est public.
